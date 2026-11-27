@@ -40,8 +40,7 @@ export function GigPreview({ gig, shouldShowActionBtns }) {
 
         <Link to={`/gig/${gig._id}`}>
           <p href="" className="gig-link">
-            {gig.title + ' '} 
-            {gig.description}
+            {gig.title + ' ' + gig.description}
           </p>
         </Link>
 

@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react"
+import { setFilterBy } from "../store/actions/gig.actions"
 
 import { sortGigTags } from "../services/gig/gig.service.local"
 
 
-export function Categories({setFilterBy}){
+export function Categories({filterBy}){
     
     const [ tags,setTags ] = useState(null)
     
@@ -12,7 +13,8 @@ export function Categories({setFilterBy}){
     }
 
     function handelTagFilter(chosenTag){
-       setFilterBy(prev=>({...prev,tag:chosenTag}))
+        console.log('chosenTag',chosenTag)
+       setFilterBy(({...filterBy,tag:chosenTag}))
     }
 
 

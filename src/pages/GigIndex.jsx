@@ -45,11 +45,6 @@ export function GigIndex() {
 
   }, [filterBy])
 
-  // useEffect(() => {
-  //   loadMostPopular()
-  //   loadTopRated()
-  // }, [gigs])
-
   function pullParams() {
     const txt = params.get('txt') || ''
     const tag = params.get('tag') || ''
@@ -99,7 +94,7 @@ export function GigIndex() {
   return (
     <section className="gig-index">
 
-      <Categories setFilterBy={setFilterBy} />
+      <Categories filterBy={filterBy} />
       <button className='add-button' onClick={onAddGig}>
         Add a Gig
       </button>

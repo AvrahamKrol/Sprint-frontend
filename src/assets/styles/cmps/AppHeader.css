@@ -28,6 +28,15 @@
         border-radius: var(--space-sm);
     }
 
+    & .become-a-seller{
+        background-color: transparent;
+        color: var(--clr-black);
+
+        &:hover {
+        background-color: var(--clr-gray-hov);
+        }
+    }
+
     & .auth-actions {
         display: flex;
         margin-inline-start: auto;
