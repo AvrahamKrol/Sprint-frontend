@@ -67,6 +67,9 @@ export function AppHeader() {
       {showHeaderSearch && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
+      
+      {user && <NavLink to="seller" ><button className='become-a-seller'>Become a Seller</button></NavLink>}
+      
       {!user && (
         <div className="auth-actions">
           <NavLink to="auth/login" className="signin-link">

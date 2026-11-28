@@ -1,0 +1,43 @@
+import { useSelector } from "react-redux"
+
+export function SellerGigs(){
+
+    const gigs = useSelector((storeState) => storeState.gigModule.gigs)
+    
+    async function onAddGig() {
+        const gig = { price: 0, owner: {} }
+        try {
+          const savedGig = await addGig(gig)
+          showSuccessMsg(`Gig added (id: ${savedGig._id})`)
+        } catch (err) {
+          showErrorMsg('Cannot add gig')
+        }
+    }
+
+    return <section>
+
+    <button className='add-button' onClick={onAddGig}>
+        Add a Gig
+    </button>
+
+    <h1>Gigs</h1>
+    <ul className="seller-gigs-list">
+        <li style={{backgroundColor:'#efeff0'}} className="seller-gig">
+        <p>Gig</p>
+        <p>Impressins</p>
+        <p>Clicks</p>
+        <p>Orders</p>
+        <p>Cancellations</p>
+        </li>
+    {gigs.map(gig=>{
+        return <li key={gig._id} className="seller-gig">
+            <div className="seller-gig-div"><img src={gig.imgUrls[0]} alt="" /><p>{gig.title}</p></div>
+            <p>0</p>
+            <p>0</p>
+            <p>0</p>
+            <p>0%</p>
+        </li>
+    })}
+    </ul>
+    </section>
+}

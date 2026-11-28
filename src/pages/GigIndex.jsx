@@ -19,16 +19,17 @@ import { GigList } from '../cmps/GigList'
 import { Categories } from '../cmps/Categories'
 import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
 
-
 export function GigIndex() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
+  const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  
   const popularGigs = gigs.filter((gig) => gig.likedByUsers?.length > 0)
   const topRatedGigs = gigs.filter((gig) => gig.owner?.level === 'top rated')
 
   const [params, setParams] = useSearchParams()
   
-  const loggedInUser = false
+  //console.log('U',loggedInUser)
 
   useEffect(() => {
     const { txt, tag, minPrice } = pullParams()
@@ -44,11 +45,6 @@ export function GigIndex() {
     loadGigs(filterBy)
 
   }, [filterBy])
-
-  // useEffect(() => {
-  //   loadMostPopular()
-  //   loadTopRated()
-  // }, [gigs])
 
   function pullParams() {
     const txt = params.get('txt') || ''
@@ -76,16 +72,6 @@ export function GigIndex() {
     }
   }
 
-  async function onAddGig() {
-    const gig = { price: 0, owner: {} }
-    try {
-      const savedGig = await addGig(gig)
-      showSuccessMsg(`Gig added (id: ${savedGig._id})`)
-    } catch (err) {
-      showErrorMsg('Cannot add gig')
-    }
-  }
-
   async function onUpdateGig(gig) {
     try {
       const savedGig = await updateGig(gig)
@@ -99,10 +85,8 @@ export function GigIndex() {
   return (
     <section className="gig-index">
 
-      <Categories setFilterBy={setFilterBy} />
-      <button className='add-button' onClick={onAddGig}>
-        Add a Gig
-      </button>
+      <Categories filterBy={filterBy} />
+
       {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
       {loggedInUser && <UserPreviewGigs
@@ -111,10 +95,11 @@ export function GigIndex() {
         onRemoveGig={onRemoveGig}
         onUpdateGig={onUpdateGig}
         popularGigs={popularGigs}
+        loggedInUser={loggedInUser}
         topRatedGigs={topRatedGigs}
       />}
       
-      {loggedInUser || <GigList
+      {!loggedInUser && <GigList
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}

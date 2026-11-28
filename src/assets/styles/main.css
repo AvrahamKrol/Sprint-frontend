@@ -29,6 +29,9 @@
 @import "cmps/gig/GigPackages";
 @import "cmps/gig/Categories";
 @import "cmps/gig/Carousel";
+@import "cmps/gig/SellerGigs";
+
+@import "cmps/order/Orders";
 
 @import "cmps/review/ReviewEdit";
 @import "cmps/review/ReviewList";
