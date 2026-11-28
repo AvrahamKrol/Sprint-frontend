@@ -1,14 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { SearchSuggestions } from './SearchSuggestions'
+import { debounce } from '../services/util.service'
 
 import searchIcon from '../../public/icons/search-icon.svg'
 
 export function GigFilter({ cmpStl = 'header', filterBy, setFilterBy }) {
   const [filterToEdit, setFilterToEdit] = useState(structuredClone(filterBy))
 
+  const setFilterByRef = useRef(setFilterBy)
+  setFilterByRef.current = setFilterBy
+
+  const debouncedSetFilterBy = useRef(
+    debounce((filter) => setFilterByRef.current(filter), 500),
+  ).current
+
   useEffect(() => {
-    setFilterBy(filterToEdit)
-  }, [filterToEdit])
+    debouncedSetFilterBy(filterToEdit)
+  }, [filterToEdit, debouncedSetFilterBy])
 
   function handleChange(ev) {
     const { name, value } = ev.target

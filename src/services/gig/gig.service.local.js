@@ -56,13 +56,20 @@ async function query(filterBy = { txt: '', minPrice: 0 }) {
   const { txt, minPrice, tag } = filterBy
 
   if (txt) {
-    const term = txt.trim().toLowerCase()
-    gigs = gigs.filter(
-      (gig) =>
-        gig.owner?.fullName?.toLowerCase().includes(term) ||
-        gig.description?.toLowerCase().includes(term) ||
-        gig.tags?.some((t) => t.toLowerCase().includes(term)),
-    )
+    const words = txt.trim().toLowerCase().split(/\s+/)
+
+    gigs = gigs.filter((gig) => {
+      const searchable = [
+        gig.title,
+        gig.owner?.fullName,
+        gig.description,
+        ...(gig.tags || []),
+      ]
+        .join(' ')
+        .toLowerCase()
+
+      return words.every((word) => searchable.includes(word))
+    })
   }
 
   if (minPrice) {
@@ -97,17 +104,15 @@ async function remove(gigId) {
 async function save(gig) {
   var savedGig
   if (gig._id) {
-       const price = +prompt('New price?', gig.price) || 0
-        if (price === 0 || price === gig.price) return
-        
-        const fullName = prompt('New name?', gig.owner.fullName)
-        const owner = {...gig.owner,fullName}
-        const gigToSave = { ...gig, price ,owner }
+    const price = +prompt('New price?', gig.price) || 0
+    if (price === 0 || price === gig.price) return
 
+    const fullName = prompt('New name?', gig.owner.fullName)
+    const owner = { ...gig.owner, fullName }
+    const gigToSave = { ...gig, price, owner }
 
     savedGig = await storageService.put(STORAGE_KEY, gigToSave)
   } else {
-
     gig.owner.fullName = prompt('Name:')
     gig.price = prompt('price:')
     gig.imgUrl = prompt('Img-url:')
@@ -123,18 +128,18 @@ async function save(gig) {
       },
       likedByUsers: ['Dany'],
       level: 'top rated',
-      imgUrls:[
-        gig.imgUrl || "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp",
-        "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
-        "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+      imgUrls: [
+        gig.imgUrl ||
+          'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
+        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
-      tags:[],
+      tags: [],
     }
 
-    savedGig= await storageService.post(STORAGE_KEY, gigToSave)
+    savedGig = await storageService.post(STORAGE_KEY, gigToSave)
   }
   return savedGig
-
 }
 
 async function addGigMsg(gigId, txt) {

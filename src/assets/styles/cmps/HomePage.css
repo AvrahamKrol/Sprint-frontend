@@ -67,69 +67,28 @@
       border-radius: 16px;
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.3);
+      /* border: 1px solid #ffffff4d */
+    }
 
-      .search-suggestions {
-        width: 100%;
-        color: white;
+    .trusted-by {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-lg);
+      color: var(--clr-white-dark);
+      font-weight: 200;
+      padding-block-start: 50px;
 
-        .suggestion-tabs {
-          display: flex;
-          justify-content: center;
-          gap: 40px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      & ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
 
-          button {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 20px;
-            background: transparent;
-            color: white;
-            border: none;
-            border-bottom: 3px solid transparent;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-
-            &.active {
-              border-bottom-color: white;
+        & li {
+          & img {
+            & svg {
+              stroke: white
             }
-          }
-        }
-
-        .suggestion-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-
-          li {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-
-            &:last-child {
-              border-bottom: none;
-            }
-
-            button {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              width: 100%;
-              padding: 20px 12px;
-              background: transparent;
-              border: none;
-              color: white;
-              text-align: start;
-              font-size: 17px;
-              cursor: pointer;
-
-              &:hover {
-                background: rgba(255, 255, 255, 0.1);
-              }
-            }
-          }
-
-          .suggestion-arrow {
-            font-size: 24px;
           }
         }
       }

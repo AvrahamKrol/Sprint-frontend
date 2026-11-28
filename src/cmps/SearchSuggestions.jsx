@@ -1,7 +1,7 @@
 const suggestions = [
-  'Develop WordPress website for a real estate agency',
-  'WhatsApp AI chatbot for E-commerce',
-  'Minimal feel logo and brand kit for a new fitness studio',
+  'Compose original background music',
+  'Translate your content into French',
+  'Build a custom WordPress',
 ]
 
 export function SearchSuggestions({ onSelect }) {

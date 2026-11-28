@@ -19,6 +19,7 @@
 @import "cmps/AppHeader";
 @import "cmps/AppFooter";
 @import "cmps/UserMsg";
+@import "cmps/SearchSuggestions";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";

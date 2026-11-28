@@ -24,7 +24,7 @@ export function AppHeader() {
       return
     }
 
-    const heroSearch = document.querySelector('.search-bar--hero')
+    const heroSearch = document.querySelector('.hero')
 
     if (!heroSearch) {
       setIsHeroSearchVisible(false)
