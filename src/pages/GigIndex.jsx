@@ -72,16 +72,6 @@ export function GigIndex() {
     }
   }
 
-  async function onAddGig() {
-    const gig = { price: 0, owner: {} }
-    try {
-      const savedGig = await addGig(gig)
-      showSuccessMsg(`Gig added (id: ${savedGig._id})`)
-    } catch (err) {
-      showErrorMsg('Cannot add gig')
-    }
-  }
-
   async function onUpdateGig(gig) {
     try {
       const savedGig = await updateGig(gig)
@@ -96,9 +86,7 @@ export function GigIndex() {
     <section className="gig-index">
 
       <Categories filterBy={filterBy} />
-      <button className='add-button' onClick={onAddGig}>
-        Add a Gig
-      </button>
+
       {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
       {loggedInUser && <UserPreviewGigs
