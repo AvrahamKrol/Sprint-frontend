@@ -21,6 +21,17 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
     
      <div>
       <h1>{filterBy.tag}</h1> 
+      
+      <div>
+      <select className='budget'>
+        <option>Budget</option>
+        <option>Value</option>
+        <option>Mid-range</option>
+        <option>Hige-end</option>
+        <option>Custom</option>
+      </select>
+      </div>
+      
       <ul className="gig-list">
         {gigs.map((gig) => (
           <li key={gig._id}>

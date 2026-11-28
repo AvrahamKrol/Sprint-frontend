@@ -19,16 +19,17 @@ import { GigList } from '../cmps/GigList'
 import { Categories } from '../cmps/Categories'
 import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
 
-
 export function GigIndex() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
+  const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  
   const popularGigs = gigs.filter((gig) => gig.likedByUsers?.length > 0)
   const topRatedGigs = gigs.filter((gig) => gig.owner?.level === 'top rated')
 
   const [params, setParams] = useSearchParams()
   
-  const loggedInUser = false
+  //console.log('U',loggedInUser)
 
   useEffect(() => {
     const { txt, tag, minPrice } = pullParams()
@@ -106,10 +107,11 @@ export function GigIndex() {
         onRemoveGig={onRemoveGig}
         onUpdateGig={onUpdateGig}
         popularGigs={popularGigs}
+        loggedInUser={loggedInUser}
         topRatedGigs={topRatedGigs}
       />}
       
-      {loggedInUser || <GigList
+      {!loggedInUser && <GigList
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}

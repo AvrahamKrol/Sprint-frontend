@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { Carousel } from './Caruosel'
 
-export function GigPreview({ gig, shouldShowActionBtns }) {
+export function GigPreview({ gig }) {
   return (
     <article className="gig-preview">
         <Carousel gig={gig} />
@@ -50,7 +50,7 @@ export function GigPreview({ gig, shouldShowActionBtns }) {
         </div>
         <div className='card-end'>
         <p className='price'>From <div className='flex'><img src="/icons/shekel-icon.png" alt="" />{gig.price}</div></p>
-        {shouldShowActionBtns(gig) && (
+        {(
               <div className="actions">
                 <button onClick={() => onUpdateGig(gig)}>Edit</button>
                 <button onClick={() => onRemoveGig(gig._id)}>x</button>
