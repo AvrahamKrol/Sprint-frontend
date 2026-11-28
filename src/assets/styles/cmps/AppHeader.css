@@ -1,6 +1,7 @@
 .app-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-md);
 
     margin-block: 5px;
@@ -28,12 +29,12 @@
         border-radius: var(--space-sm);
     }
 
-    & .become-a-seller{
+    & .become-a-seller {
         background-color: transparent;
         color: var(--clr-black);
 
         &:hover {
-        background-color: var(--clr-gray-hov);
+            background-color: var(--clr-gray-hov);
         }
     }
 
