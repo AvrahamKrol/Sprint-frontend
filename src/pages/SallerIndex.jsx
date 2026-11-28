@@ -3,7 +3,7 @@ import { SellerGigs } from "../cmps/SellerGigs"
 
 export function SellerIndex(){
     return <section>
-    {/* <Orders /> */}
+    <Orders />
     <SellerGigs />
     </section>
 }
