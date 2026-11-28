@@ -7,10 +7,10 @@
 		"gig": {              
 			"_id": "i101",
 			"name": "Design Logo",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422971/4dd72d2f82f4bae0576e43c8227c41dd8cd0cdb4.jpg",
 			"price": 20
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1226",
@@ -19,10 +19,10 @@
 		"gig": {
 			"_id": "i102",
 			"name": "Create Landing Page",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022951/ef02f7ab4038b804f0b8ece8bc83275725d9e338.webp",
 			"price": 45
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1227",
@@ -31,10 +31,10 @@
 		"gig": {
 			"_id": "i103",
 			"name": "Edit Video",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022950/c4ee9ea05d4c1f6328eb4c7fea482faf448c7843.webp",
 			"price": 35
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1228",
@@ -43,10 +43,10 @@
 		"gig": {
 			"_id": "i104",
 			"name": "Write Blog Post",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022950/7ccd4f3719f3f216b45b8d1d72250f6c68d7de0c.webp",
 			"price": 25
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1229",
@@ -55,10 +55,10 @@
 		"gig": {
 			"_id": "i105",
 			"name": "Translate Article",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795423028/93967478ad27e7508c490a6304978954d989955b.webp",
 			"price": 30
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1230",
@@ -67,10 +67,10 @@
 		"gig": {
 			"_id": "i106",
 			"name": "Build Presentation",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422982/f341da737cc9a77ba0517cd7053e03109bf8c668.jpg",
 			"price": 40
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1231",
@@ -79,10 +79,10 @@
 		"gig": {
 			"_id": "i107",
 			"name": "Create Social Media Post",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422969/0aec64877387a639b31828139fc3ac810ced2219.jpg",
 			"price": 15
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1232",
@@ -91,10 +91,10 @@
 		"gig": {
 			"_id": "i108",
 			"name": "Record Voice Over",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422945/3155c103f803bf0386c326f89b26232f2c5788ee.jpg",
 			"price": 50
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1233",
@@ -103,10 +103,10 @@
 		"gig": {
 			"_id": "i109",
 			"name": "Fix Website Bug",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022949/255281b78dc2dfbd80064ff23f9b459869a77dae.jpg",
 			"price": 60
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	},
 	{
 		"_id": "o1234",
@@ -115,9 +115,9 @@
 		"gig": {
 			"_id": "i110",
 			"name": "Design Banner",
-			"imgUrl": "",
+			"imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022949/23e862369df8a2e891513eedff1ae1d3c10001c9.webp",
 			"price": 22
 		},
-		"status": "pending / approved / rejected"
+		"status": "Pending"
 	}
 ]
