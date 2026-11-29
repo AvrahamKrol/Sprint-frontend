@@ -80,7 +80,7 @@ export function AppHeader() {
       <NavLink to="/" className="logo">
         <img className="logo logo-img" src={logo} alt="logo image" />
       </NavLink>
-      {showHeaderSearch && page !=='seller' && (
+      {showHeaderSearch && page !=='/seller' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
 
