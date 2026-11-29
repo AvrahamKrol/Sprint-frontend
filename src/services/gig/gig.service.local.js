@@ -113,7 +113,11 @@ async function save(gig) {
 
     savedGig = await storageService.put(STORAGE_KEY, gigToSave)
   } else {
-    gig.owner.fullName = prompt('Name:')
+    var owner = userService.getLoggedinUser()
+
+    delete owner.username
+    delete owner.password
+
     gig.price = prompt('price:')
     gig.imgUrl = prompt('Img-url:')
 
@@ -122,15 +126,12 @@ async function save(gig) {
       description: 'I love this app',
       price: gig.price,
       // Later, owner is set by the backend
-      owner: userService.getLoggedinUser() || {
-        fullName: gig.owner.fullName,
-        rate: getRandomIntInclusive(1, 5),
-      },
+      owner,
       likedByUsers: ['Dany'],
-      level: 'top rated',
+      level: 'Top Rated',
       imgUrls: [
         gig.imgUrl ||
-          'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
@@ -140,7 +141,8 @@ async function save(gig) {
     savedGig = await storageService.post(STORAGE_KEY, gigToSave)
   }
   return savedGig
-}
+ }
+
 
 async function addGigMsg(gigId, txt) {
   // Later, this is all done by the backend
@@ -156,6 +158,7 @@ async function addGigMsg(gigId, txt) {
 
   return msg
 }
+
 
 function _createGigs(data) {
   if (!data || !data.length) return

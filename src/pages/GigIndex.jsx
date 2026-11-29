@@ -5,7 +5,6 @@ import { useSearchParams } from 'react-router-dom'
 
 import {
   loadGigs,
-  addGig,
   setFilterBy,
   updateGig,
   removeGig,

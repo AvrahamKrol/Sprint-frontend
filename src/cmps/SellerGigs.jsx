@@ -1,8 +1,18 @@
+import { useEffect } from "react"
 import { useSelector } from "react-redux"
+
+import { showSuccessMsg,showErrorMsg } from "../services/event-bus.service"
+
+import { addGig,loadGigs } from "../store/actions/gig.actions"
 
 export function SellerGigs(){
 
     const gigs = useSelector((storeState) => storeState.gigModule.gigs)
+    const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+
+    useEffect(() => { 
+        loadGigs({ txt: '', tag: '', minPrice: 0 })
+      }, [])
     
     async function onAddGig() {
         const gig = { price: 0, owner: {} }
@@ -29,7 +39,7 @@ export function SellerGigs(){
         <p>Orders</p>
         <p>Cancellations</p>
         </li>
-    {gigs.map(gig=>{
+    {gigs.filter(gig=>gig.owner._id=== loggedInUser._id).map(gig=>{
         return <li key={gig._id} className="seller-gig">
             <div className="seller-gig-div"><img src={gig.imgUrls[0]} alt="" /><p>{gig.title}</p></div>
             <p>0</p>
