@@ -12,10 +12,14 @@ import { GigFilter } from './GigFilter'
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
+  
+  
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
   const isHome = pathname === '/'
+  
+  const [ status,setStatus ] = useState('client')
   const [isHeroSearchVisible, setIsHeroSearchVisible] = useState(true)
 
   useEffect(() => {
@@ -59,6 +63,16 @@ export function AppHeader() {
     }
   }
 
+  function onSellerBtn(){
+      setStatus('seller')
+      navigate('/seller')
+  }
+
+   function onClientBtn(){
+      setStatus('client')
+      navigate('/gig')
+  }
+
   return (
     <header className={`app-header full ${isHome ? 'sticky' : ''}`}>
       <NavLink to="/" className="logo">
@@ -68,8 +82,14 @@ export function AppHeader() {
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
       
-      {user && <NavLink to="seller" ><button className='become-a-seller'>Become a Seller</button></NavLink>}
+      {user && 
+      status === 'client' ? 
+      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> :
+      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button>
+    }
       
+
+
       {!user && (
         <div className="auth-actions">
           <NavLink to="auth/login" className="signin-link">
