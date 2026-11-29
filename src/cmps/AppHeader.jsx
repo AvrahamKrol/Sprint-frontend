@@ -19,8 +19,10 @@ export function AppHeader() {
 
   const isHome = pathname === '/'
   
-  const [ status,setStatus ] = useState('client')
+  const [page,setPage] = useState(pathname)
   const [isHeroSearchVisible, setIsHeroSearchVisible] = useState(true)
+
+  console.log('P',pathname)
 
   useEffect(() => {
     if (!isHome) {
@@ -64,12 +66,12 @@ export function AppHeader() {
   }
 
   function onSellerBtn(){
-      setStatus('seller')
+      setPage('/seller')
       navigate('/seller')
   }
 
    function onClientBtn(){
-      setStatus('client')
+      setPage('/gig')
       navigate('/gig')
   }
 
@@ -78,15 +80,27 @@ export function AppHeader() {
       <NavLink to="/" className="logo">
         <img className="logo logo-img" src={logo} alt="logo image" />
       </NavLink>
-      {showHeaderSearch && (
+      {showHeaderSearch && page !=='seller' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
+
+      {user && page==='/seller' &&
+           <div>
+            <button>Orders</button>
+            <button>Gigs</button>
+           </div>
+      }
+
+      {user &&
+      page === '/seller' &&
+      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button> 
+      }
+
+      {user &&
+      page === '/gig' &&
+      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> 
+      }
       
-      {user && 
-      status === 'client' ? 
-      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> :
-      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button>
-    }
       
 
 
