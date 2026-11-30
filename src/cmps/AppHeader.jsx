@@ -12,11 +12,17 @@ import { GigFilter } from './GigFilter'
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
+  
+  
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
   const isHome = pathname === '/'
+  
+  const [page,setPage] = useState(pathname)
   const [isHeroSearchVisible, setIsHeroSearchVisible] = useState(true)
+
+  console.log('P',pathname)
 
   useEffect(() => {
     if (!isHome) {
@@ -59,17 +65,45 @@ export function AppHeader() {
     }
   }
 
+  function onSellerBtn(){
+      setPage('/seller')
+      navigate('/seller')
+  }
+
+   function onClientBtn(){
+      setPage('/gig')
+      navigate('/gig')
+  }
+
   return (
     <header className={`app-header full ${isHome ? 'sticky' : ''}`}>
       <NavLink to="/" className="logo">
         <img className="logo logo-img" src={logo} alt="logo image" />
       </NavLink>
-      {showHeaderSearch && (
+      {showHeaderSearch && page !=='/seller' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
+
+      {user && page==='/seller' &&
+           <div>
+            <button>Orders</button>
+            <button>Gigs</button>
+           </div>
+      }
+
+      {user &&
+      page === '/seller' &&
+      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button> 
+      }
+
+      {user &&
+      page === '/gig' &&
+      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> 
+      }
       
-      {user && <NavLink to="seller" ><button className='become-a-seller'>Become a Seller</button></NavLink>}
       
+
+
       {!user && (
         <div className="auth-actions">
           <NavLink to="auth/login" className="signin-link">
