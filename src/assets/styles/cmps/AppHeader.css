@@ -15,12 +15,12 @@
         background-color: white;
     }
 
-    & .logo {
+    .logo {
         height: 2.8rem;
         margin-inline-end: 1em;
     }
 
-    & button {
+    button {
         margin: 0;
         padding: 12px 30px;
         min-width: 88px;
@@ -29,7 +29,7 @@
         border-radius: var(--space-sm);
     }
 
-    & .become-a-seller {
+    .become-a-seller {
         background-color: transparent;
         color: var(--clr-black);
 
@@ -38,12 +38,12 @@
         }
     }
 
-    & .auth-actions {
+    .auth-actions {
         display: flex;
         margin-inline-start: auto;
         gap: var(--space-sm);
 
-        & .signin-link button {
+        .signin-link {
             background-color: transparent;
             color: var(--clr-black);
 
@@ -52,26 +52,10 @@
             }
         }
 
-        & .join-link button {
+        .join-link {
             border: 1px solid #000;
         }
     }
-
-
-
-    /* & nav {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        gap: 1em;
-
-        font-size: 1.3em;
-
-        .active {
-            color: var(--clr1);
-        }
-
-    } */
 
     .user-info {
         display: flex;

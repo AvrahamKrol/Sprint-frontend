@@ -1,50 +1,25 @@
-import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
-import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { logout } from '../store/actions/user.actions'
 import { setFilterBy } from '../store/actions/gig.actions'
-
-import logo from '../../public/img/logo.png'
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+import { useHeroVisible } from '../customHooks/useHeroVisible.js'
 import { GigFilter } from './GigFilter'
+import { AuthModal } from './AuthModal'
 
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
-  
-  
+  const [modalMode, setModalMode] = useState(null) // null | 'login' | 'signup'
+
   const navigate = useNavigate()
   const { pathname } = useLocation()
-
   const isHome = pathname === '/'
-  
-  const [page,setPage] = useState(pathname)
-  const [isHeroSearchVisible, setIsHeroSearchVisible] = useState(true)
 
-  console.log('P',pathname)
-
-  useEffect(() => {
-    if (!isHome) {
-      setIsHeroSearchVisible(false)
-      return
-    }
-
-    const heroSearch = document.querySelector('.hero')
-
-    if (!heroSearch) {
-      setIsHeroSearchVisible(false)
-      return
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsHeroSearchVisible(entry.isIntersecting)
-      },
-      { threshold: 0, rootMargin: '-80px 0px 0px 0px' },
-    )
-    observer.observe(heroSearch)
-    return () => observer.disconnect()
-  }, [isHome])
+  const [page, setPage] = useState(pathname)
+  const isHeroSearchVisible = useHeroVisible(isHome)
 
   const showHeaderSearch = !isHome || !isHeroSearchVisible
 
@@ -59,61 +34,62 @@ export function AppHeader() {
     try {
       await logout()
       navigate('/')
-      showSuccessMsg(`Bye now`)
+      showSuccessMsg('Bye now')
     } catch (err) {
       showErrorMsg('Cannot logout')
     }
   }
 
-  function onSellerBtn(){
-      setPage('/seller')
-      navigate('/seller')
+  function onSellerBtn() {
+    setPage('/seller')
+    navigate('/seller')
   }
 
-   function onClientBtn(){
-      setPage('/gig')
-      navigate('/gig')
+  function onClientBtn() {
+    setPage('/gig')
+    navigate('/gig')
   }
 
   return (
     <header className={`app-header full ${isHome ? 'sticky' : ''}`}>
       <NavLink to="/" className="logo">
-        <img className="logo logo-img" src={logo} alt="logo image" />
+        <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
       </NavLink>
-      {showHeaderSearch && page !=='/seller' && (
+
+      {showHeaderSearch && page !== '/seller' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
 
-      {user && page==='/seller' &&
-           <div>
+      {user && page === '/seller' && (
+        <>
+          <div>
             <button>Orders</button>
             <button>Gigs</button>
-           </div>
-      }
+          </div>
+          <button className="become-a-seller" onClick={onClientBtn}>
+            Switch to Buying
+          </button>
+        </>
+      )}
 
-      {user &&
-      page === '/seller' &&
-      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button> 
-      }
-
-      {user &&
-      page === '/gig' &&
-      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> 
-      }
-      
-      
-
+      {user && page === '/gig' && (
+        <button className="become-a-seller" onClick={onSellerBtn}>
+          Become a Seller
+        </button>
+      )}
 
       {!user && (
         <div className="auth-actions">
-          <NavLink to="auth/login" className="signin-link">
-            <button className="signin-link">Sign in</button>
-          </NavLink>
-          <NavLink to="auth/login">
-            <button className="join-link">Join</button>
-          </NavLink>
+          <button className="signin-link" onClick={() => setModalMode('login')}>
+            Sign in
+          </button>
+          <button className="join-link" onClick={() => setModalMode('signup')}>
+            Join
+          </button>
         </div>
       )}
+
+      <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
     </header>
   )
 }

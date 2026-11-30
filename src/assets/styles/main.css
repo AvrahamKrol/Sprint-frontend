@@ -22,6 +22,8 @@
 @import "cmps/SearchSuggestions";
 @import "cmps/Talents";
 @import "cmps/TalentImgCard";
+@import "cmps/Modal";
+@import "cmps/SignupEmailForm";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";
