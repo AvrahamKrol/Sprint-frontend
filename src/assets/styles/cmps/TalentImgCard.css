@@ -1,0 +1,36 @@
+.talent-img-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  color: white;
+
+  & .talent-card__image {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    background-size: cover;
+    background-position: center;
+  }
+
+
+  & .talent-card__info {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1.25rem;
+    z-index: 1;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+  }
+
+  & h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  & .talent-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+}

@@ -20,6 +20,8 @@
 @import "cmps/AppFooter";
 @import "cmps/UserMsg";
 @import "cmps/SearchSuggestions";
+@import "cmps/Talents";
+@import "cmps/TalentImgCard";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";
