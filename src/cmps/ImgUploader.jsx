@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { uploadService } from '../services/upload.service'
 
-export function ImgUploader({ onUploaded = null }) {
+export function ImgUploader({ onUploaded = null,handleImgChange }) {
   const [imgData, setImgData] = useState({
     imgUrl: null,
     height: 500,
@@ -15,6 +15,7 @@ export function ImgUploader({ onUploaded = null }) {
   async function uploadImg(ev) {
     setIsUploading(true)
     const { secure_url, height, width } = await uploadService.uploadImg(ev)
+    handleImgChange(secure_url)
     setImgData({ imgUrl: secure_url, width, height })
     setIsUploading(false)
     onUploaded && onUploaded(secure_url)
