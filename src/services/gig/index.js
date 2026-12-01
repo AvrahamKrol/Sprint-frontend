@@ -22,8 +22,17 @@ function getDefaultFilter() {
   }
 }
 
+function getGigDetails() {
+  return {
+    title: '',
+    description: '',
+    imgUrl: '',
+    price: 0
+  }
+}
+
 const service = VITE_LOCAL === 'true' ? local : remote
-export const gigService = { getEmptyGig, getDefaultFilter, ...service }
+export const gigService = { getEmptyGig, getDefaultFilter, getGigDetails, ...service }
 
 // Easy access to this service from the dev tools console
 // when using script - dev / dev:local

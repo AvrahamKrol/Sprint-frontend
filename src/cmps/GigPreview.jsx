@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 
 import { Carousel } from './Caruosel'
 
-export function GigPreview({ gig }) {
+export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
   return (
     <article className="gig-preview">
         <Carousel gig={gig} />
 
         <div>
-        {gig.owner && (
+        {gig.owner && ( 
           <div className="owner-name-div">
             
             <div className='owner-name-img'>

@@ -102,6 +102,7 @@ async function remove(gigId) {
 }
 
 async function save(gig) {
+  console.log('G',gig)
   var savedGig
   if (gig._id) {
     const price = +prompt('New price?', gig.price) || 0
@@ -118,16 +119,13 @@ async function save(gig) {
     delete owner.username
     delete owner.password
 
-    gig.price = prompt('price:')
-    gig.imgUrl = prompt('Img-url:')
-
     const gigToSave = {
-      title: 'I will do your gig',
-      description: 'I love this app',
+      title: gig.title,
+      description: gig.description,
       price: gig.price,
       // Later, owner is set by the backend
       owner,
-      likedByUsers: ['Dany'],
+      likedByUsers: [],
       level: 'Top Rated',
       imgUrls: [
         gig.imgUrl ||

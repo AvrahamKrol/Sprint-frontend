@@ -88,7 +88,7 @@ export function GigIndex() {
 
       {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
-      {loggedInUser && <UserPreviewGigs
+      {loggedInUser && !filterBy.tag && <UserPreviewGigs
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}
@@ -98,7 +98,7 @@ export function GigIndex() {
         topRatedGigs={topRatedGigs}
       />}
       
-      {!loggedInUser && <GigList
+      {(!loggedInUser || filterBy.tag) && <GigList
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}

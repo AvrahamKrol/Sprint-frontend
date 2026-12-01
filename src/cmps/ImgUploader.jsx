@@ -9,9 +9,6 @@ export function ImgUploader({ onUploaded = null,handleImgChange }) {
   })
   const [isUploading, setIsUploading] = useState(false)
 
-  console.log('url',imgData.imgUrl)
-
-
   async function uploadImg(ev) {
     setIsUploading(true)
     const { secure_url, height, width } = await uploadService.uploadImg(ev)

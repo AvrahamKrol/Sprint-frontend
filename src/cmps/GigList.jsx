@@ -35,7 +35,8 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
       <ul className="gig-list">
         {gigs.map((gig) => (
           <li key={gig._id}>
-            <GigPreview gig={gig} shouldShowActionBtns={shouldShowActionBtns} />
+            <GigPreview gig={gig} onUpdateGig={onUpdateGig} 
+            onRemoveGig={onRemoveGig} shouldShowActionBtns={shouldShowActionBtns} />
           </li>
         ))}
       </ul></div>
