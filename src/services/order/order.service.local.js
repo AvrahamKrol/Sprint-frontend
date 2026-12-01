@@ -4,12 +4,14 @@ import { storageService } from "../async-storage.service"
 import { saveToStorage } from '../util.service'
 
 export const orderService = {
-    query
+    query,
+    getById,
+    update,
 }
 
 const STORAGE_KEY = 'orders'
 
-export async function query() {
+async function query() {
   var orders = await storageService.query(STORAGE_KEY) || data
   //console.log('S-O',orders)
   if (!orders || !orders.length) {
@@ -18,9 +20,18 @@ export async function query() {
   return orders
 }
 
+async function getById(orderId) {
+   return await storageService.get(STORAGE_KEY,orderId)
+}
+
+async function update(order){
+  return await storageService.put(STORAGE_KEY,order)
+}
+
 function _createOrders(data) {
   if (!data || !data.length) return
 
   saveToStorage(STORAGE_KEY, data)
   return data
 }
+

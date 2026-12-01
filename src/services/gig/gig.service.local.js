@@ -105,14 +105,7 @@ async function save(gig) {
   console.log('G',gig)
   var savedGig
   if (gig._id) {
-    const price = +prompt('New price?', gig.price) || 0
-    if (price === 0 || price === gig.price) return
-
-    const fullName = prompt('New name?', gig.owner.fullName)
-    const owner = { ...gig.owner, fullName }
-    const gigToSave = { ...gig, price, owner }
-
-    savedGig = await storageService.put(STORAGE_KEY, gigToSave)
+    savedGig = await storageService.put(STORAGE_KEY, gig)
   } else {
     var owner = userService.getLoggedinUser()
 

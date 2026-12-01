@@ -16,12 +16,38 @@ export function Orders(){
         setOrders(qOrders)
     }
 
+    async function updateStatus(order,status){
+       const orderToUpdate = await orderService.getById(order._id)
+       orderToUpdate.status = status
+       console.log('O_U',orderToUpdate)
+       orderService.update(orderToUpdate)
+    }
+
+    function statusColor(status){
+
+       switch(status){
+        case 'reject':
+            status = 'red'
+        break
+        
+        case 'aprouve':
+            status = '#25cd25'
+        break
+
+        case 'Pending':
+            status = 'orange'
+        break
+            
+       }
+
+       return status
+    }
+
     if(!orders) return <p>No orders to show</p>
     return <section>
     <h1>Mange Orders</h1>
     <ul className="orders-list">
         <li style={{backgroundColor:'#efeff0'}} className="order">
-        <div></div>
         <p>Clint Name</p>
         <p>Status</p>
         <p>Service</p>
@@ -29,11 +55,17 @@ export function Orders(){
         </li>
     {orders.map(order=>{
         return <li key={order._id} className="order">
+            <div className="flex">
             <img src={order.gig.imgUrl} alt="" />
             <p>{order.buyer}</p>
-            <p>{order.status}</p>
+            </div>
+            <p style={{backgroundColor:statusColor(order.status),width:'fit-content',padding:'5px'}}>{order.status}</p>
             <p>{order.gig.name}</p>
             <p>{order.gig.price}</p>
+            <div className="flex">
+            <button style={{backgroundColor:'#25cd25'}} onClick={()=>updateStatus(order,'aprouve')}>Aprouve</button>
+            <button style={{backgroundColor:'red'}} onClick={()=>updateStatus(order,'reject')}>Reject</button>
+            </div>
         </li>
     })}
     </ul>

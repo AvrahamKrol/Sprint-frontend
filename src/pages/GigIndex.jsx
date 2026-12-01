@@ -72,8 +72,14 @@ export function GigIndex() {
   }
 
   async function onUpdateGig(gig) {
+        const price = +prompt('New price?', gig.price) || 0
+        if (price === 0 || price === gig.price) return
+    
+        const fullName = prompt('New name?', gig.owner.fullName)
+        const owner = { ...gig.owner, fullName }
+        const gigToSave = { ...gig, price, owner }
     try {
-      const savedGig = await updateGig(gig)
+      await updateGig(gigToSave)
       showSuccessMsg(`Gig updated`)
     } catch (err) {
       showErrorMsg('Cannot update gig')
