@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
 import { GigIndex } from './pages/GigIndex.jsx'
 import { SellerIndex } from './pages/SallerIndex.jsx'
+import { AddGig } from './pages/AddGig.jsx'
 import { ReviewIndex } from './pages/ReviewIndex.jsx'
 import { ChatApp } from './pages/Chat.jsx'
 import { AdminIndex } from './pages/AdminIndex.jsx'
@@ -36,6 +37,8 @@ export function RootCmp() {
           <Route path="review" element={<ReviewIndex />} />
           <Route path="chat" element={<ChatApp />} />
           <Route path="seller" element={<SellerIndex />} />
+          <Route path="addGig" element={<AddGig />} />
+
           <Route path="auth" element={<LoginSignup />}>
             <Route path="login" element={<Login />} />
             <Route path="signup" element={<Signup />} />

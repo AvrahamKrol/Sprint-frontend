@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useSelector } from "react-redux"
+import { NavLink } from "react-router-dom"
 
 import { showSuccessMsg,showErrorMsg } from "../services/event-bus.service"
 
@@ -26,9 +27,15 @@ export function SellerGigs(){
 
     return <section>
 
-    <button className='add-button' onClick={onAddGig}>
+    <NavLink to={'/addGig'}>
+
+    <button className='add-button'>
         Add a Gig
     </button>
+
+    </NavLink>
+
+    
 
     <h1>Gigs</h1>
     <ul className="seller-gigs-list">

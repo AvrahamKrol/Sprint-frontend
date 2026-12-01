@@ -4,12 +4,15 @@ import { gigReducer } from './reducers/gig.reducer'
 import { userReducer } from './reducers/user.reducer'
 import { reviewReducer } from './reducers/review.reducer'
 import { systemReducer } from './reducers/system.reducer'
+import { menuReducer } from './reducers/menu.reducer'
 
 const rootReducer = combineReducers({
   gigModule: gigReducer,
   userModule: userReducer,
   systemModule: systemReducer,
   reviewModule: reviewReducer,
+  menuModule: menuReducer,
+  
 })
 
 const middleware = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
