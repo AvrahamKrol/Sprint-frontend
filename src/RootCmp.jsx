@@ -36,11 +36,6 @@ export function RootCmp() {
           <Route path="review" element={<ReviewIndex />} />
           <Route path="chat" element={<ChatApp />} />
           <Route path="seller" element={<SellerIndex />} />
-          <Route path="auth" element={<LoginSignup />}>
-            <Route path="login" element={<Login />} />
-            <Route path="signup" element={<Signup />} />
-          <Route path="admin" element={<AdminIndex />} />
-          </Route>
         </Routes>
       </main>
       <AppFooter />

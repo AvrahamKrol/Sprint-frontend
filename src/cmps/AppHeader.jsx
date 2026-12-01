@@ -12,7 +12,7 @@ import { AuthModal } from './AuthModal'
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
-  const [modalMode, setModalMode] = useState(null) // null | 'login' | 'signup'
+  const [modalMode, setModalMode] = useState(null)
 
   const navigate = useNavigate()
   const { pathname } = useLocation()

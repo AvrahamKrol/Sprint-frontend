@@ -15,15 +15,15 @@ export function AuthModal({ mode, onClose }) {
   const isSignup = mode === 'signup'
 
   async function onSubmit({ email, password }) {
+    let user
     try {
       if (isSignup) {
-        await signup({
+        user = await signup({
           username: email,
           password,
           fullName: email.split('@')[0],
-          imgUrl: '',
         })
-        showSuccessMsg('Welcome!')
+        showSuccessMsg('Welcome! ' + user?.fullName)
       } else {
         await login({ username: email, password })
       }
@@ -49,7 +49,7 @@ export function AuthModal({ mode, onClose }) {
           </ul>
         </div>
         <div className="signup-form">
-          <SignupEmailForm mode={mode} onBack={onClose} onSubmit={onSubmit} />
+          <SignupEmailForm mode={mode} onSubmit={onSubmit} />
         </div>
       </article>
     </Modal>
