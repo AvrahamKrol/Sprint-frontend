@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const rules = [
   { id: 'len', text: 'At least 8 characters', test: (p) => p.length >= 8 },
@@ -16,9 +16,16 @@ const rules = [
 ]
 
 export function SignupEmailForm({ mode = 'signup', onSubmit }) {
-  const isSignup = mode === 'signup'
   const [creds, setCreds] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
+  const [isSignup, setIsSignup] = useState(mode === 'signup')
+
+  useEffect(() => {
+    if (mode === null) {
+      setCreds({ email: '', password: '' })
+    }
+    setIsSignup(mode === 'signup')
+  }, [mode])
 
   function handleChange(ev) {
     const { name, value } = ev.target
@@ -38,9 +45,19 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
 
   return (
     <form className="email-form" onSubmit={handleSubmit}>
-      <h2>
-        {isSignup ? 'Continue with your email' : 'Sign in to your account'}
-      </h2>
+      <div className="form-header">
+        <h2>{isSignup ? 'Create a new account' : 'Sign in to your account'}</h2>
+        <p>
+          {isSignup ? 'Already' : 'Don’t'} have an account?
+          <button
+            type="button"
+            className="switch-mode"
+            onClick={() => setIsSignup((prev) => !prev)}
+          >
+            {isSignup ? 'Sign in' : 'Join here'}
+          </button>
+        </p>
+      </div>
 
       <label htmlFor="email">Email</label>
       <input
@@ -50,6 +67,7 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
         placeholder="name@email.com"
         value={creds.email}
         onChange={handleChange}
+        autoFocus
       />
 
       <label htmlFor="password">Password</label>
@@ -77,7 +95,42 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
               key={rule.id}
               className={rule.test(creds.password) ? 'met' : ''}
             >
-              {rule.text}
+              {!rule.test(creds.password) ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  viewBox="0 0 16 16"
+                  data-track-tag="check_circle_icon"
+                >
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.5"
+                    d="m5.25 7.94 2.063 2.062 3.437-4.125m4 2.123a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0"
+                  ></path>
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  data-track-tag="check_circle_solid_icon"
+                >
+                  <path
+                    stroke="#fff"
+                    strokeWidth=".7"
+                    fillRule="evenodd"
+                    d="M8 15.5a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15m3.327-9.146a.698.698 0 0 0-1.072-.894l-3 3.6-1.552-1.553a.698.698 0 0 0-.987.986l2.093 2.093a.697.697 0 0 0 1.03-.046z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              )}
+              <p>{rule.text}</p>
             </li>
           ))}
         </ul>

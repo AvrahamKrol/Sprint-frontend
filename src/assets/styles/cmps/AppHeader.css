@@ -3,10 +3,11 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
+    padding-inline: 67px;
 
-    margin-block: 5px;
+    /* margin-block: 5px; */
     padding-block: var(--space-md);
-    padding-inline: 32px;
+    height: 86px;
 
     &.sticky {
         position: sticky;
@@ -16,17 +17,8 @@
     }
 
     .logo {
-        height: 2.8rem;
+        height: 2.6rem;
         margin-inline-end: 1em;
-    }
-
-    button {
-        margin: 0;
-        padding: 12px 30px;
-        min-width: 88px;
-        font-size: 16px;
-        line-height: 1.5em;
-        border-radius: var(--space-sm);
     }
 
     .become-a-seller {
@@ -42,6 +34,15 @@
         display: flex;
         margin-inline-start: auto;
         gap: var(--space-sm);
+
+        &>button {
+            margin: 0;
+            padding: 8px 16px;
+            width: 88px;
+            font-size: 16px;
+            line-height: 1.5em;
+            border-radius: var(--space-sm);
+        }
 
         .signin-link {
             background-color: transparent;

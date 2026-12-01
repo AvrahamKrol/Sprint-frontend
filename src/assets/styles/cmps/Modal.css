@@ -8,79 +8,9 @@
   border-radius: 1rem;
   overflow: hidden;
   box-sizing: border-box;
-}
 
-.modal::backdrop {
-  background: rgb(0 0 0 / 0.6);
-}
-
-.signup-modal {
-  display: flex;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-}
-
-.signup-img {
-  flex: 1;
-  min-height: 0;
-  /* display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: start; */
-
-  background: url('/img/signin-img.png') center / cover no-repeat;
-  padding-block: 56px;
-  padding-inline: 40px;
-  /* padding: 2.5rem; */
-
-  h2 {
-    color: var(--clr-white);
-    font-size: var(--space-xl);
-    line-height: 38px;
-    margin: 0;
-  }
-
-  ul {
-    margin: 0;
-    margin-block-start: var(--space-lg);
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    gap: var(--space-sm);
-    padding-block-end: var(--space-sm);
-    margin-block-end: var(--space-sm);
-  }
-
-  p {
-    margin: 0;
-    font-size: 1.125em;
-    line-height: 26px;
-    color: var(--clr-white);
-  }
-
-  &>ul>li>span {
-    flex-shrink: 0;
-    width: 12px;
-    height: 12px;
-    background: url('/icons/done-icon.svg') center / contain no-repeat;
-  }
-}
-
-.signup-form {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  overflow-y: auto;
-  outline: 2px solid red;
-
-  .email-form {
-    margin-block: auto;
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
   }
 }
 
