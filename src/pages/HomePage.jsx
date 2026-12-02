@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux'
 import { setFilterBy } from '../store/actions/gig.actions'
 import { useLocation, useNavigate } from 'react-router'
 
+import { TalentSection } from '../cmps/Talents'
+
 import meta from '../../public/icons/meta-trusted.svg'
 import google from '../../public/icons/google-trusted.svg'
 import netflix from '../../public/icons/netflix-trusted.svg'
@@ -40,27 +42,30 @@ export function HomePage() {
   }, [])
 
   return (
-    <section className="hero full">
-      <div className="hero-search-bar">
-        <h1>Hire talent obsessed with getting it right</h1>
-        <div className="search-bar-container">
-          <GigFilter
-            cmpStl="hero"
-            filterBy={filterBy}
-            setFilterBy={onSetFilterBy}
-          />
+    <>
+      <section className="hero full">
+        <div className="hero-search-bar">
+          <h1>Hire talent obsessed with getting it right</h1>
+          <div className="search-bar-container">
+            <GigFilter
+              cmpStl="hero"
+              filterBy={filterBy}
+              setFilterBy={onSetFilterBy}
+            />
+          </div>
+          <div className="trusted-by">
+            <span>Trusted by:</span>
+            <ul>
+              {trustedBy.map((company) => (
+                <li key={company.name}>
+                  <img src={company.src} alt={company.name} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="trusted-by">
-          <span>Trusted by:</span>
-          <ul>
-            {trustedBy.map((company) => (
-              <li key={company.name}>
-                <img src={company.src} alt={company.name} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
+      <TalentSection />
+    </>
   )
 }
