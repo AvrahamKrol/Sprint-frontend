@@ -1,0 +1,133 @@
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .form-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    &>h2 {
+      font-size: var(--space-lg);
+      margin: 0;
+      padding-block-start: calc(var(--space-xl) + 1px);
+      font-weight: 700;
+      line-height: var(--space-xl);
+    }
+
+    &>p {
+      width: fit-content;
+    }
+
+    .switch-mode {
+      margin: 0;
+      margin-inline-start: 4px;
+      padding: 0;
+      display: inline;
+      background-color: transparent;
+      color: #000;
+      font-size: var(--space-md);
+      line-height: var(--space-lg);
+      font-weight: 200;
+      letter-spacing: 0;
+      text-decoration: underline;
+    }
+  }
+
+  & h2 {
+    margin: 1.5rem 0 0;
+    font-size: 1.75rem;
+  }
+
+  & label {
+    margin-block-start: 0.75rem;
+    font-weight: 600;
+  }
+
+  & input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #dadbdd;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      border-color: #222325;
+      box-shadow: 0 0 0 1px #222325;
+    }
+  }
+
+  & .password-field {
+    position: relative;
+
+    & input {
+      padding-inline-end: 3rem;
+    }
+
+    & .toggle-eye {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0.75rem;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  & .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: flex;
+      align-items: center;
+      color: #74767e;
+      font-size: 14px;
+      line-height: 22px;
+
+      >p {
+        margin: 0;
+        margin-inline-start: 10px;
+        padding-block-start: 2px;
+      }
+
+      &.met {
+        color: #1dbf73;
+        text-decoration: line-through;
+      }
+    }
+  }
+
+  & .continue-btn {
+    margin: 0;
+    padding: 0.9rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #222325;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      background: #efeff0;
+      color: #95979d;
+      cursor: not-allowed;
+    }
+  }
+
+  & .terms {
+    font-size: 0.8rem;
+    color: #74767e;
+
+    & a {
+      color: #1d8a4b;
+    }
+  }
+}
