@@ -3,13 +3,9 @@ import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
 
-
 import { setFilterBy } from '../store/actions/gig.actions'
 import { logout } from '../store/actions/user.actions'
 import { setSellerCategory } from '../store/actions/menu.action'
-
-
-
 
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { useHeroVisible } from '../customHooks/useHeroVisible.js'
@@ -75,7 +71,7 @@ export function AppHeader() {
       {user && (page==='/seller' || page==='/addGig') &&
            <div className='flex'>
             <NavLink to="/" className="logo">
-            <img className="logo logo-img" src={logo} alt="logo image" />
+            <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
             </NavLink>
             <button className='become-a-seller' onClick={()=>onCategory('orders')}>Orders</button>
             <button className='become-a-seller' onClick={()=>onCategory('gigs')}>Gigs</button>
