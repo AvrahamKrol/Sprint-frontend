@@ -1,0 +1,49 @@
+.add-gig-form{
+    justify-self: center;
+    width: 60vw;
+    margin: 2rem;
+}
+
+
+.add-gig-form-details{
+    display: grid;
+    justify-items: center;
+
+    width: 100%;
+    padding-block: 2rem;
+    margin-bottom: 1rem;
+
+    border: 1px solid;
+
+    >div{
+        width: 70%;
+    }
+    
+    textarea{
+      height: 100px;
+      width: 100%;
+    }
+
+    
+}
+
+.add-gig-form-details .add-gig-price{
+    display: flex;
+    align-items: center;
+    gap: 1em;
+
+    >p{
+        /* width: fit-content; */
+        margin: 0;
+    }
+    
+    > input{
+    height: 24px;
+    width: 100px;
+    }
+}
+
+
+.add-gig-form > button{
+    justify-self: end;
+}

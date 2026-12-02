@@ -40,22 +40,30 @@ export function AddGig(){
     }
 
     return <section className="add-gig-container">
-    <h1>Add Gig</h1>
+    
     <form className="add-gig-form" onSubmit={onAddGig}>
+        <h1>Add Gig</h1>
+        <div className="add-gig-form-details">
+
+        <div>
         <p>Title</p>
         <textarea name="title" id="" onChange={handleChange}></textarea>
-
+        </div>
+        <div>
         <p>Description</p>
         <textarea name="description" id="" onChange={handleChange}></textarea>
-
+        </div>
         <div style={{marginBlock:'2em'}}>
         <ImgUploader handleImgChange={handleImgChange} />
         </div>
-
+        <div className="add-gig-price">
         <p>Price</p>
         <input type="number" name="price" id="" onChange={handleChange}/>
+        </div>
 
-        <button style={{display:'block', marginInline:0}}>Create Gig</button>
+        </div>
+
+        <button style={{marginInline:0}}>Create Gig</button>
  
     </form>
     </section>
