@@ -39,14 +39,14 @@ export function AddGig(){
             }
     }
 
-    return <section>
+    return <section className="add-gig-container">
     <h1>Add Gig</h1>
-    <form onSubmit={onAddGig}>
+    <form className="add-gig-form" onSubmit={onAddGig}>
         <p>Title</p>
         <textarea name="title" id="" onChange={handleChange}></textarea>
 
         <p>Description</p>
-        <textarea name="descriptuon" id="" onChange={handleChange}></textarea>
+        <textarea name="description" id="" onChange={handleChange}></textarea>
 
         <div style={{marginBlock:'2em'}}>
         <ImgUploader handleImgChange={handleImgChange} />

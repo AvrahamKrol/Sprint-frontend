@@ -82,13 +82,6 @@ async function query(filterBy = { txt: '', minPrice: 0 }) {
 
   gigs.sort((gig1, gig2) => gig2.owner.rate - gig1.owner.rate)
 
-  //   gigs = gigs.map(({ _id, vendor, speed, owner }) => ({
-  //     _id,
-  //     vendor,
-  //     speed,
-  //     owner,
-  //   }))
-  //console.log('S-gigs',gigs)
   return gigs
 }
 
@@ -117,9 +110,14 @@ async function save(gig) {
       description: gig.description,
       price: gig.price,
       // Later, owner is set by the backend
-      owner,
+      owner:{
+        _id:owner._id,
+        fullName:owner.fullName,
+        imgUrl:owner.imgUrl,
+        level:'top rated',
+        rate:getRandomIntInclusive(3,5)
+      },
       likedByUsers: [],
-      level: 'Top Rated',
       imgUrls: [
         gig.imgUrl ||
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
@@ -129,7 +127,7 @@ async function save(gig) {
       tags: [],
     }
 
-    savedGig = await storageService.post(STORAGE_KEY, gigToSave)
+      savedGig = await storageService.post(STORAGE_KEY, gigToSave)
   }
   return savedGig
  }
