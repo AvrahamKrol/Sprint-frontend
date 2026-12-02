@@ -1,4 +1,3 @@
-import React from 'react'
 import { Routes, Route } from 'react-router'
 
 import { HomePage } from './pages/HomePage'
@@ -8,7 +7,6 @@ import { SellerIndex } from './pages/SallerIndex.jsx'
 import { AddGig } from './pages/AddGig.jsx'
 import { ReviewIndex } from './pages/ReviewIndex.jsx'
 import { ChatApp } from './pages/Chat.jsx'
-import { AdminIndex } from './pages/AdminIndex.jsx'
 
 import { GigDetails } from './pages/GigDetails'
 import { UserDetails } from './pages/UserDetails'
@@ -16,7 +14,6 @@ import { UserDetails } from './pages/UserDetails'
 import { AppHeader } from './cmps/AppHeader'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
-import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 
 export function RootCmp() {
   return (
@@ -38,12 +35,6 @@ export function RootCmp() {
           <Route path="chat" element={<ChatApp />} />
           <Route path="seller" element={<SellerIndex />} />
           <Route path="addGig" element={<AddGig />} />
-
-          <Route path="auth" element={<LoginSignup />}>
-            <Route path="login" element={<Login />} />
-            <Route path="signup" element={<Signup />} />
-          <Route path="admin" element={<AdminIndex />} />
-          </Route>
         </Routes>
       </main>
       <AppFooter />
