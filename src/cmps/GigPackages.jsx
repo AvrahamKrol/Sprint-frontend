@@ -1,12 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import time from '../../public/icons/time-icon.svg'
 import revision from '../../public/icons/revision-icon.svg'
 
-export function GigPackages({ packages = [] }) {
+export function GigPackages({
+  packages = [],
+  setIsOrderOpen,
+  onSetSelectedPackage,
+}) {
   const [selectedPackage, setSelectedPackage] = useState(0)
-
   const currentPackage = packages[selectedPackage]
+
+  useEffect(() => {
+    onSetSelectedPackage(currentPackage)
+  }, [currentPackage])
 
   if (!packages?.length) return null
 
@@ -46,7 +53,9 @@ export function GigPackages({ packages = [] }) {
             <span>{currentPackage.revisions} revisions</span>
           </li>
         </ul>
-        <button className="continue-btn">Continue</button>
+        <button className="continue-btn" onClick={() => setIsOrderOpen(true)}>
+          Continue
+        </button>
       </div>
     </section>
   )

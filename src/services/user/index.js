@@ -5,11 +5,10 @@ import { userService as remote } from './user.service.remote'
 
 function getEmptyUser() {
   return {
-    username: '',
+    email: '',
     password: '',
     fullName: '',
     isAdmin: false,
-    score: 100,
   }
 }
 

@@ -35,6 +35,7 @@
 @import "cmps/gig/Carousel";
 @import "cmps/gig/SellerGigs";
 @import "cmps/gig/AddGig";
+@import "cmps/gig/GigOrder";
 
 @import "cmps/order/Orders";
 

@@ -1,30 +1,60 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-import { loadGig, addGigMsg } from '../store/actions/gig.actions'
+
+import { loadGig } from '../store/actions/gig.actions'
+import { addOrder } from '../store/actions/order.actions'
+
 import { Rating } from '../cmps/Rating.jsx'
 import { ImageGallery } from '../cmps/ImageGallery.jsx'
 import { GigPackages } from '../cmps/GigPackages.jsx'
+import { GigOrder } from '../cmps/GigOrder.jsx'
 
 export function GigDetails() {
   const { gigId } = useParams()
   const gig = useSelector((storeState) => storeState.gigModule.gig)
+  const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  const [isOrderOpen, setIsOrderOpen] = useState(false)
+  const [selectedPackage, setSelectedPackage] = useState({})
 
   useEffect(() => {
     loadGig(gigId)
   }, [gigId])
 
-  // async function onAddGigMsg(gigId) {
-  //   try {
-  //     await addGigMsg(gigId, 'bla bla ' + parseInt(Math.random() * 10))
-  //     showSuccessMsg(`Gig msg added`)
-  //   } catch (err) {
-  //     showErrorMsg('Cannot add gig msg')
-  //   }
-  // }
+  function onClose() {
+    setIsOrderOpen(false)
+  }
+
+  async function handleOrderContinue(order) {
+    const newOrder = {
+      gigId: gig._id,
+      sellerId: gig.owner._id,
+      buyerId: loggedInUser._id,
+      package: {
+        type: order.type,
+        title: order.title,
+        price: order.price,
+        deliveryTime: order.deliveryTime,
+        revisions: order.revisions,
+      },
+      quantity: order.quantity,
+      totalPrice: order.price * order.quantity,
+      status: 'pending',
+      createdAt: Date.now(),
+    }
+
+    try {
+      const savedOrder = await addOrder(newOrder)
+      console.log('Order saved:', savedOrder)
+      showSuccessMsg('Order created successfully')
+      onClose()
+    } catch (err) {
+      console.log(err)
+      showErrorMsg('Cannot create order')
+    }
+  }
 
   return (
     <section className="gig-details">
@@ -55,8 +85,19 @@ export function GigDetails() {
         </div>
       </article>
       <article className="details-sidebar">
-        <GigPackages packages={gig?.packages} />
+        <GigPackages
+          packages={gig?.packages}
+          setIsOrderOpen={setIsOrderOpen}
+          onSetSelectedPackage={setSelectedPackage}
+        />
       </article>
+      <GigOrder
+        isOpen={isOrderOpen}
+        onClose={onClose}
+        onContinue={handleOrderContinue}
+        gigPackage={selectedPackage}
+        extraFast
+      />
     </section>
   )
 }

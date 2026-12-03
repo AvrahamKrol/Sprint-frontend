@@ -54,17 +54,19 @@ export function AppHeader() {
     navigate('/gig')
   }
 
-  function onCategory(category){
+  function onCategory(category) {
     setSellerCategory(category)
     navigate('/seller')
   }
 
   return (
     <header className={`app-header ${isHome ? 'sticky' : ''}`}>
-      {(page!=='/seller' && page!=='/addGig') && <NavLink to="/" className="logo">
-        <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
-      </NavLink>}
-      {showHeaderSearch && page!=='/seller' && page!=='/addGig' && (
+      {page !== '/seller' && page !== '/addGig' && (
+        <NavLink to="/" className="logo">
+          <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
+        </NavLink>
+      )}
+      {showHeaderSearch && page !== '/seller' && page !== '/addGig' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
 
