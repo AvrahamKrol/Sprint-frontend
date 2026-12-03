@@ -21,13 +21,19 @@
         margin-inline-end: 1em;
     }
 
-    .become-a-seller {
+    .header-btn {
         background-color: transparent;
         color: var(--clr-black);
 
         &:hover {
             background-color: var(--clr-gray-hov);
         }
+    }
+    
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
     }
 
     .auth-actions {

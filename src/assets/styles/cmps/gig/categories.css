@@ -3,9 +3,8 @@
 }
 .categories{
     position: relative;
-    grid-column: 1/4;
     display: grid;
-    grid-template-columns:repeat(9,1fr);
+    grid-template-columns:repeat(9,auto);
     justify-items: center;
     
     color: #62646a;
@@ -15,8 +14,10 @@
     >button{
         position: relative;
         margin: 0;
+        padding-inline: 0;
 
-        font-size: 1em;
+        font-size: 14px;
+        line-height: 1.5rem;
         color: #62646a;
         background-color: #fff;
         border: none;

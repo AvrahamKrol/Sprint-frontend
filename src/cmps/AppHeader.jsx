@@ -73,19 +73,21 @@ export function AppHeader() {
             <NavLink to="/" className="logo">
             <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
             </NavLink>
-            <button className='become-a-seller' onClick={()=>onCategory('orders')}>Orders</button>
-            <button className='become-a-seller' onClick={()=>onCategory('gigs')}>Gigs</button>
+            <button className='header-btn' onClick={()=>onCategory('orders')}>Orders</button>
+            <button className='header-btn' onClick={()=>onCategory('gigs')}>Gigs</button>
            </div>
       }
+      
+      <div className="header-right">
 
       {user &&
       (page === '/seller' || page=== '/addGig') &&
-      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button> 
+      <button className='header-btn' onClick={onClientBtn}>Switch to Buying</button> 
       }
 
       {user &&
       (page !== '/seller' && page !== '/addGig') &&
-      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> 
+      <button className='header-btn' onClick={onSellerBtn}>Become a Seller</button> 
       }
       
       
@@ -101,6 +103,16 @@ export function AppHeader() {
           </button>
         </div>
       )}
+
+      {user && (
+        <div className="auth-actions">
+          <button className="signin-link" onClick={onLogout}>
+            Logout
+          </button>
+        </div>
+      )}
+
+      </div>
 
       <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
     </header>
