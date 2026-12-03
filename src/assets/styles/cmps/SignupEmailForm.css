@@ -30,7 +30,6 @@
       font-size: var(--space-md);
       line-height: var(--space-lg);
       font-weight: 200;
-      letter-spacing: 0;
       text-decoration: underline;
     }
   }

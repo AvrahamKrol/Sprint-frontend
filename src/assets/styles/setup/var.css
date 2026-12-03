@@ -1,25 +1,5 @@
-/* :root {
-  --clr-hero: #008A37;
-  --clr-star: #FFBE5B;
-  --clr-link: #1DBF73;
-  --clr5: #dff0ea;
-
-  --clr-btn-text: #FFFFFF;
-  --clr1-light: clr-mix(in lab, var(--clr-hero), white 15%);
-
-  --gray1: #ddd;
-  --gray2: #aaa;
-  --gray3: #777;
-  --gray4: #333;
-
-  --success: #0E7A47;
-  --warning: #8A5A00;
-  --error: #B42318;
-} */
-
 :root {
   --clr-black: #222325;
-  --clr-black-hov: #404145;
 
   --clr-white: #fff;
   --clr-white-dark: #ffffffed;
@@ -32,11 +12,11 @@
 
   --clr-star: #FFBE5B;
 
-  --success: #1dda33;
-  --warning: #f9c255;
-  --error: #fd9d9d;
+  --success: #008A37;
+  --warning: #FFBE5B;
+  --error: #B42318;
 
-  --font-main: 'Helvetica Neue', sans-serif;
+  --font-main: 'Macan', 'Helvetica Neue', sans-serif;
 
   --container-max: 1400px;
 

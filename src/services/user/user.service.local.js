@@ -16,47 +16,70 @@ export const userService = {
 
 async function getUsers() {
   const users = await storageService.query('user')
+
   return users.map((user) => {
-    delete user.password
-    return user
+    const { password, ...userWithoutPassword } = user
+    return userWithoutPassword
   })
 }
 
 async function getById(userId) {
-  return await storageService.get('user', userId)
+  const user = await storageService.get('user', userId)
+  if (!user) return null
+
+  const { password, ...userWithoutPassword } = user
+  return userWithoutPassword
 }
 
 function remove(userId) {
   return storageService.remove('user', userId)
 }
 
-async function update({ _id, score }) {
-  const user = await storageService.get('user', _id)
-  user.score = score
-  await storageService.put('user', user)
+async function update(userData) {
+  const user = await storageService.get('user', userData._id)
 
-  // When admin updates other user's details, do not update loggedinUser
+  if (!user) throw new Error('User not found')
+
+  const updatedUser = {
+    ...user,
+    ...userData,
+  }
+
+  await storageService.put('user', updatedUser)
+
   const loggedinUser = getLoggedinUser()
-  if (loggedinUser._id === user._id) saveLoggedinUser(user)
 
-  return user
+  if (loggedinUser?._id === updatedUser._id) {
+    saveLoggedinUser(updatedUser)
+  }
+
+  return saveUserWithoutPassword(updatedUser)
 }
 
 async function login(userCred) {
   const users = await storageService.query('user')
-  var user = users.find((user) => user.username === userCred.username)
 
-  if (user) return saveLoggedinUser(user)
+  const user = users.find(
+    (user) =>
+      user.username === userCred.username &&
+      user.password === userCred.password,
+  )
+
+  if (!user) throw new Error('Invalid username or password')
+
+  return saveLoggedinUser(user)
 }
 
 async function signup(userCred) {
-  if (!userCred.imgUrl)
-    userCred.imgUrl =
-      'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
-    userCred.score = 10000
+  const user = {
+    ...userCred,
+    imgUrl: userCred.imgUrl || '',
+    isSeller: false,
+  }
 
-  const user = await storageService.post('user', userCred)
-  return saveLoggedinUser(user)
+  const newUser = await storageService.post('user', user)
+
+  return saveLoggedinUser(newUser)
 }
 
 async function logout() {
@@ -68,29 +91,18 @@ function getLoggedinUser() {
 }
 
 function saveLoggedinUser(user) {
-  user = {
-    _id: user._id,
-    fullName: user.fullName,
-    imgUrl: user.imgUrl,
-    score: user.score,
-    isAdmin: user.isAdmin,
-  }
-  sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
-  return user
+  const loggedinUser = saveUserWithoutPassword(user)
+
+  sessionStorage.setItem(
+    STORAGE_KEY_LOGGEDIN_USER,
+    JSON.stringify(loggedinUser),
+  )
+
+  return loggedinUser
 }
 
-// To quickly create an admin user, uncomment the next line
-// _createAdmin()
-async function _createAdmin() {
-  const user = {
-    username: 'admin',
-    password: 'admin',
-    fullName: 'Mustafa Adminsky',
-    imgUrl:
-      'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
-    score: 10000,
-  }
+function saveUserWithoutPassword(user) {
+  const { password, ...userWithoutPassword } = user
 
-  const newUser = await storageService.post('user', userCred)
-  console.log('newUser: ', newUser)
+  return userWithoutPassword
 }

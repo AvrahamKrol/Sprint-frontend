@@ -54,42 +54,57 @@ export function AppHeader() {
     navigate('/gig')
   }
 
-  function onCategory(category){
+  function onCategory(category) {
     setSellerCategory(category)
     navigate('/seller')
   }
 
   return (
     <header className={`app-header full ${isHome ? 'sticky' : ''}`}>
-      {(page!=='/seller' && page!=='/addGig') && <NavLink to="/" className="logo">
-        <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
-      </NavLink>}
-      {showHeaderSearch && page!=='/seller' && page!=='/addGig' && (
+      {page !== '/seller' && page !== '/addGig' && (
+        <NavLink to="/" className="logo">
+          <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
+        </NavLink>
+      )}
+      {showHeaderSearch && page !== '/seller' && page !== '/addGig' && (
         <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
       )}
 
-      {user && (page==='/seller' || page==='/addGig') &&
-           <div className='flex'>
-            <NavLink to="/" className="logo">
-            <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
-            </NavLink>
-            <button className='become-a-seller' onClick={()=>onCategory('orders')}>Orders</button>
-            <button className='become-a-seller' onClick={()=>onCategory('gigs')}>Gigs</button>
-           </div>
-      }
+      {user && (page === '/seller' || page === '/addGig') && (
+        <div className="flex">
+          <NavLink to="/" className="logo">
+            <img
+              className="logo logo-img"
+              src="/img/logo.png"
+              alt="logo image"
+            />
+          </NavLink>
+          <button
+            className="become-a-seller"
+            onClick={() => onCategory('orders')}
+          >
+            Orders
+          </button>
+          <button
+            className="become-a-seller"
+            onClick={() => onCategory('gigs')}
+          >
+            Gigs
+          </button>
+        </div>
+      )}
 
-      {user &&
-      (page === '/seller' || page=== '/addGig') &&
-      <button className='become-a-seller' onClick={onClientBtn}>Switch to Buying</button> 
-      }
+      {user && (page === '/seller' || page === '/addGig') && (
+        <button className="become-a-seller" onClick={onClientBtn}>
+          Switch to Buying
+        </button>
+      )}
 
-      {user &&
-      (page !== '/seller' && page !== '/addGig') &&
-      <button className='become-a-seller' onClick={onSellerBtn}>Become a Seller</button> 
-      }
-      
-      
-
+      {user && page !== '/seller' && page !== '/addGig' && (
+        <button className="become-a-seller" onClick={onSellerBtn}>
+          Become a Seller
+        </button>
+      )}
 
       {!user && (
         <div className="auth-actions">
