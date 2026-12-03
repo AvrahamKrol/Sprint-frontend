@@ -1,9 +1,9 @@
 .app-header {
     display: flex;
+    grid-column: 2;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
-    padding-inline: 67px;
 
     /* margin-block: 5px; */
     padding-block: var(--space-md);

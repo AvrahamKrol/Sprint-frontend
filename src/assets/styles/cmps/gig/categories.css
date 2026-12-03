@@ -1,8 +1,11 @@
-
+.categories-container{
+    grid-column: 1/-1;
+}
 .categories{
     position: relative;
+    grid-column: 1/4;
     display: grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns:repeat(9,1fr);
     justify-items: center;
     
     color: #62646a;

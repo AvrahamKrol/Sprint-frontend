@@ -1,6 +1,6 @@
 .main-container {
     display: grid;
-    grid-template-columns: 67px 1fr 67px;
+    grid-template-columns: 50px 1fr 50px;
 
     &>main {
         display: contents;
@@ -8,7 +8,7 @@
 
     >*,
     >main>* {
-        grid-column: 2;
+        grid-column: 1/-1;
 
         &.full {
             grid-column: 1 / -1;
