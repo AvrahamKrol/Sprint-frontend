@@ -1,13 +1,10 @@
 .gig-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    column-gap: 30px;
-    row-gap: 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
 
-    margin-top: 16px;
-    margin-bottom: 50px;
-
-
+    margin-top: 1rem;
 
     & li {
         display: grid;

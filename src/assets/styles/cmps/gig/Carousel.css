@@ -2,7 +2,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 50%;
     margin-bottom: 1rem;
     
     overflow: hidden;
@@ -27,7 +26,9 @@
 
 }
 
-.carousel-track img {
+.carousel-track .gig-img {
+    aspect-ratio: 1/0.6;
+    width: 100%;
     flex: 0 0 100%;
     object-fit: cover;
 }

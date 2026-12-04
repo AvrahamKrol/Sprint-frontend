@@ -12,7 +12,7 @@ export function UserPreviewGigs({  popularGigs ,topRatedGigs, filterBy, loggedIn
 
   // }
     
-    return  <section style={{padding:'50px'}}>
+    return  <section style={{padding:'2rem'}}>
       <h1 style={{marginBlock:'2em'}}>Welcome back {loggedInUser.fullName}</h1>
         <div>
       <h2>Most Popoular Gigs</h2>

@@ -16,7 +16,7 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
   }
 
   return (
-    <section style={{padding:'50px'}}>
+    <section style={{padding:'2rem'}}>
     
      <div>
       <h1>{filterBy.tag}</h1> 
