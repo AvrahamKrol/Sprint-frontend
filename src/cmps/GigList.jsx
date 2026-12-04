@@ -1,6 +1,5 @@
-
-import { userService } from '../services/user'
 import { GigPreview } from './GigPreview'
+
 
 export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
 
@@ -22,14 +21,37 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
      <div>
       <h1>{filterBy.tag}</h1> 
       
-      <div>
-      <select className='budget'>
+      <div className='filter-container'>
+      <label  className='filter-label' htmlFor="select-budget"> 
+      <select className='filter-select' id='select-budget'>
         <option>Budget</option>
         <option>Value</option>
         <option>Mid-range</option>
         <option>Hige-end</option>
         <option>Custom</option>
       </select>
+      <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+      </label> 
+      
+      <label  className='filter-label' htmlFor="select-delivery"> 
+      <select className='filter-select' id='select-delivery'>
+        <option>Delivery Time</option>
+      </select>
+      <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+      </label> 
+      </div>
+      
+      <div className='sort-container'>
+        <span>Sort by:</span>
+
+      <label  className='filter-label sort-label' htmlFor="sort-select"> 
+      <select className='filter-select' id='sort-select'>
+        <option>Best Selling</option>
+      </select>
+      <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+      </label> 
+
+          
       </div>
       
       <ul className="gig-list">
