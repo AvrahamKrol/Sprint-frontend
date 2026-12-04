@@ -11,13 +11,16 @@ import { Rating } from '../cmps/Rating.jsx'
 import { ImageGallery } from '../cmps/ImageGallery.jsx'
 import { GigPackages } from '../cmps/GigPackages.jsx'
 import { GigOrder } from '../cmps/GigOrder.jsx'
+import { AuthModal } from '../cmps/AuthModal'
 
 export function GigDetails() {
   const { gigId } = useParams()
   const gig = useSelector((storeState) => storeState.gigModule.gig)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+
   const [isOrderOpen, setIsOrderOpen] = useState(false)
   const [selectedPackage, setSelectedPackage] = useState({})
+  const [authMode, setAuthMode] = useState(null)
 
   useEffect(() => {
     loadGig(gigId)
@@ -56,6 +59,15 @@ export function GigDetails() {
     }
   }
 
+  function handlePackageContinue() {
+    if (!loggedInUser) {
+      setAuthMode('login')
+      return
+    }
+
+    setIsOrderOpen(true)
+  }
+
   return (
     <section className="gig-details">
       <article className="details-main">
@@ -87,7 +99,7 @@ export function GigDetails() {
       <article className="details-sidebar">
         <GigPackages
           packages={gig?.packages}
-          setIsOrderOpen={setIsOrderOpen}
+          onContinue={handlePackageContinue}
           onSetSelectedPackage={setSelectedPackage}
         />
       </article>
@@ -98,6 +110,8 @@ export function GigDetails() {
         gigPackage={selectedPackage}
         extraFast
       />
+
+      <AuthModal mode={authMode} onClose={() => setAuthMode(null)} />
     </section>
   )
 }

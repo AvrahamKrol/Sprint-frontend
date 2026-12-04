@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { useNavigate, useLocation } from 'react-router'
 import { login, signup } from '../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { Modal } from './Modal'
@@ -13,6 +13,8 @@ const perks = [
 export function AuthModal({ mode, onClose }) {
   const navigate = useNavigate()
   const isSignup = mode === 'signup'
+  const { pathname } = useLocation()
+  const isDetails = pathname.startsWith('/gig/')
 
   async function onSubmit({ email, password }) {
     let user
@@ -28,7 +30,7 @@ export function AuthModal({ mode, onClose }) {
         await login({ username: email, password })
       }
       onClose()
-      navigate('/gig')
+      if (!isDetails) navigate('/gig')
     } catch (err) {
       showErrorMsg(isSignup ? 'Cannot sign up' : 'Cannot log in')
     }
