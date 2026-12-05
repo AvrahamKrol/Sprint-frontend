@@ -63,7 +63,7 @@ export function AppHeader() {
     <header className={`app-header ${isHome ? 'sticky' : 'border-bottom'}`}>
       <div className="header-content">
         {page !== '/seller' && page !== '/addGig' && (
-          <NavLink to="/" className="logo">
+          <NavLink to={user ? '/gig' : '/'} className="logo">
             <img
               className="logo logo-img"
               src="/img/logo.png"

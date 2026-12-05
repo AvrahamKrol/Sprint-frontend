@@ -4,13 +4,12 @@
   grid-template-columns: minmax(0, 2fr) 1fr;
   align-items: start;
   max-width: var(--container-max);
-  padding-block-start: 1rem;
+  padding-block-start: 28px;
   padding-inline: 59px;
   margin-block-end: 64px;
 
   .details-main {
     grid-column: 1;
-
     margin-inline-end: 14.15%;
 
     .gig-title {
