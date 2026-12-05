@@ -7,6 +7,8 @@ import { addGig } from "../store/actions/gig.actions"
 import { gigService } from "../services/gig"
 import { showSuccessMsg,showErrorMsg } from "../services/event-bus.service"
 
+import { gigTags } from "../services/gig/gig.service.local"
+
 export function AddGig(){
 
     const [ gigDetails,setGigDetails ] = useState(gigService.getGigDetails)
@@ -14,17 +16,19 @@ export function AddGig(){
     function handleChange(ev) {
     var { type, name, value } = ev.target
     
+    if(name==='category'){
+        setGigDetails((prev) => ({ ...prev, tags:[value] }))
+        return
+    }
+
     switch(type){
         case 'number':
             value = +value
-        case 'file':
-            const {} = ev.target
     }
 
     setGigDetails((prev) => ({ ...prev, [name]: value }))
     }
-
-  
+ 
     function handleImgChange(imgUrl){
         setGigDetails((prev) => ({ ...prev, imgUrl }))
     }
@@ -53,12 +57,25 @@ export function AddGig(){
         <p>Description</p>
         <textarea name="description" id="" onChange={handleChange}></textarea>
         </div>
-        <div style={{marginBlock:'2em'}}>
-        <ImgUploader handleImgChange={handleImgChange} />
-        </div>
+        
+        <div className="price-category-div">
+
         <div className="add-gig-price">
         <p>Price</p>
         <input type="number" name="price" id="" onChange={handleChange}/>
+        </div>
+
+        <div className="add-gig-category">
+        <select type="text" name="category" id="" onChange={handleChange}>
+            <option value="">Category</option>
+            {gigTags.map(tag => <option key={tag} value={tag}>{tag}</option>)}
+        </select>
+        </div>
+        
+        </div>
+
+        <div>
+        <ImgUploader handleImgChange={handleImgChange} />
         </div>
 
         </div>

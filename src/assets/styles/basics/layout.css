@@ -10,7 +10,7 @@
     >main>* {
         grid-column: 2;
 
-        &.gig-index {
+        &.gig-index, &.hero {
             grid-column: 1 / -1;
         }
     }

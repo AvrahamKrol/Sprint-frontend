@@ -7,6 +7,7 @@
 
 .add-gig-form-details{
     display: grid;
+    row-gap: 2rem;
     justify-items: center;
 
     width: 100%;
@@ -27,19 +28,33 @@
     
 }
 
+.price-category-div{
+    display: flex;
+    gap: 2em;
+}
+
+.add-gig-category{
+    display: flex;
+    gap: 1em;
+    align-items: center;
+
+    >select{
+        height: 20px;
+    }
+}
+
 .add-gig-form-details .add-gig-price{
     display: flex;
     align-items: center;
-    gap: 1em;
+    gap: .5em;
 
     >p{
-        /* width: fit-content; */
         margin: 0;
     }
     
     > input{
-    height: 24px;
-    width: 100px;
+    height: 20px;
+    width: 70px;
     }
 }
 
