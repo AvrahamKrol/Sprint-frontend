@@ -13,14 +13,6 @@
         .full {
             grid-column: 1 / -1;
         }
-
-        .full {
-            grid-column: 1 / -1;
-        }
-
-        &.gig-index, &.hero {
-            grid-column: 1 / -1;
-        }
     }
 }
 

@@ -62,7 +62,7 @@ export function AddGig(){
 
         <div className="add-gig-price">
         <p>Price</p>
-        <input type="number" name="price" id="" onChange={handleChange}/>
+        <input type="number" name="price" placeholder="Price" onChange={handleChange}/>
         </div>
 
         <div className="add-gig-category">

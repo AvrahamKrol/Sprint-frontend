@@ -43,7 +43,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero full">
         <div className="hero-search-bar">
           <h1>Hire talent obsessed with getting it right</h1>
           <div className="search-bar-container">

@@ -88,7 +88,7 @@ export function GigIndex() {
 
   if (!gigs || !popularGigs || !topRatedGigs) return <p>Loading...</p>
   return (
-    <section className="gig-index">
+    <section className="gig-index full">
 
       <Categories filterBy={filterBy} />
 

@@ -9,6 +9,7 @@ export function ImgUploader({ onUploaded = null,handleImgChange }) {
   })
   const [isUploading, setIsUploading] = useState(false)
 
+
   async function uploadImg(ev) {
     setIsUploading(true)
     const { secure_url, height, width } = await uploadService.uploadImg(ev)
@@ -24,10 +25,15 @@ export function ImgUploader({ onUploaded = null,handleImgChange }) {
   }
 
   return (
-    <div style={{display:'flex',gap:'1em'}} className="upload-preview">
+    <div>
+      <div style={{display:'flex',gap:'1em', marginBottom: '1em'}} className="upload-preview">
       <label htmlFor="imgUpload">{getUploadLabel()}</label>
       <input type="file" onChange={uploadImg} accept="img/*" id="imgUpload" />
-      {imgData.imgUrl && <img src={imgData.imgUrl} style={{margin:0, maxWidth: '200px', float: 'right' }} />}
+      </div>
+      <div>
+      {imgData.imgUrl && <img src={imgData.imgUrl} style={{margin:0, maxWidth: '200px'}} />}
+     </div>
     </div>
+    
   )
 }
