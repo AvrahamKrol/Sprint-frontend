@@ -1,13 +1,20 @@
 .app-header {
-    display: flex;
-    grid-column: 2;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-
-    /* margin-block: 5px; */
-    padding-block: var(--space-md);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(67px, 1fr) minmax(0, 1400px) minmax(67px, 1fr);
     height: 86px;
+
+    &.border-bottom {
+        border-bottom: 1px solid #dadbdd;
+    }
+
+    .header-content {
+        grid-column: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+    }
 
     &.sticky {
         position: sticky;
@@ -29,7 +36,7 @@
             background-color: var(--clr-gray-hov);
         }
     }
-    
+
     .header-right {
         display: flex;
         align-items: center;

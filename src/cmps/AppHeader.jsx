@@ -60,63 +60,80 @@ export function AppHeader() {
   }
 
   return (
-    <header className={`app-header ${isHome ? 'sticky' : ''}`}>
-      {page !== '/seller' && page !== '/addGig' && (
-        <NavLink to="/" className="logo">
-          <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
-        </NavLink>
-      )}
-      {showHeaderSearch && page !== '/seller' && page !== '/addGig' && (
-        <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
-      )}
+    <header className={`app-header ${isHome ? 'sticky' : 'border-bottom'}`}>
+      <div className="header-content">
+        {page !== '/seller' && page !== '/addGig' && (
+          <NavLink to={user ? '/gig' : '/'} className="logo">
+            <img
+              className="logo logo-img"
+              src="/img/logo.png"
+              alt="logo image"
+            />
+          </NavLink>
+        )}
+        {showHeaderSearch && page !== '/seller' && page !== '/addGig' && (
+          <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
+        )}
 
-      {user && (page==='/seller' || page==='/addGig') &&
-           <div className='flex'>
+        {user && (page === '/seller' || page === '/addGig') && (
+          <div className="flex">
             <NavLink to="/" className="logo">
-            <img className="logo logo-img" src="/img/logo.png" alt="logo image" />
+              <img
+                className="logo logo-img"
+                src="/img/logo.png"
+                alt="logo image"
+              />
             </NavLink>
-            <button className='header-btn' onClick={()=>onCategory('orders')}>Orders</button>
-            <button className='header-btn' onClick={()=>onCategory('gigs')}>Gigs</button>
-           </div>
-      }
-      
-      <div className="header-right">
+            <button className="header-btn" onClick={() => onCategory('orders')}>
+              Orders
+            </button>
+            <button className="header-btn" onClick={() => onCategory('gigs')}>
+              Gigs
+            </button>
+          </div>
+        )}
 
-      {user &&
-      (page === '/seller' || page=== '/addGig') &&
-      <button className='header-btn' onClick={onClientBtn}>Switch to Buying</button> 
-      }
+        <div className="header-right">
+          {user && (page === '/seller' || page === '/addGig') && (
+            <button className="header-btn" onClick={onClientBtn}>
+              Switch to Buying
+            </button>
+          )}
 
-      {user &&
-      (page !== '/seller' && page !== '/addGig') &&
-      <button className='header-btn' onClick={onSellerBtn}>Become a Seller</button> 
-      }
-      
-      
+          {user && page !== '/seller' && page !== '/addGig' && (
+            <button className="header-btn" onClick={onSellerBtn}>
+              Become a Seller
+            </button>
+          )}
 
+          {!user && (
+            <div className="auth-actions">
+              <button
+                className="signin-link"
+                onClick={() => setModalMode('login')}
+              >
+                Sign in
+              </button>
+              <button
+                className="join-link"
+                onClick={() => setModalMode('signup')}
+              >
+                Join
+              </button>
+            </div>
+          )}
 
-      {!user && (
-        <div className="auth-actions">
-          <button className="signin-link" onClick={() => setModalMode('login')}>
-            Sign in
-          </button>
-          <button className="join-link" onClick={() => setModalMode('signup')}>
-            Join
-          </button>
+          {user && (
+            <div className="auth-actions">
+              <button className="signin-link" onClick={onLogout}>
+                Logout
+              </button>
+            </div>
+          )}
         </div>
-      )}
 
-      {user && (
-        <div className="auth-actions">
-          <button className="signin-link" onClick={onLogout}>
-            Logout
-          </button>
-        </div>
-      )}
-
+        <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
       </div>
-
-      <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
     </header>
   )
 }
