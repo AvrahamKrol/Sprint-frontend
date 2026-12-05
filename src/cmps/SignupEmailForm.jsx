@@ -59,33 +59,37 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
         </p>
       </div>
 
-      <label htmlFor="email">Email</label>
-      <input
-        id="email"
-        type="email"
-        name="email"
-        placeholder="name@email.com"
-        value={creds.email}
-        onChange={handleChange}
-        autoFocus
-      />
-
-      <label htmlFor="password">Password</label>
-      <div className="password-field">
+      <div className="input-group">
+        <label htmlFor="email">Email</label>
         <input
-          id="password"
-          type={showPassword ? 'text' : 'password'}
-          name="password"
-          value={creds.password}
+          id="email"
+          type="email"
+          name="email"
+          placeholder="name@email.com"
+          value={creds.email}
           onChange={handleChange}
+          autoFocus
         />
-        <button
-          type="button"
-          className="toggle-eye"
-          onClick={() => setShowPassword((prev) => !prev)}
-        >
-          {showPassword ? 'Hide' : 'Show'}
-        </button>
+      </div>
+
+      <div className="input-group">
+        <label htmlFor="password">Password</label>
+        <div className="password-field">
+          <input
+            id="password"
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            value={creds.password}
+            onChange={handleChange}
+          />
+          <button
+            type="button"
+            className="toggle-eye"
+            onClick={() => setShowPassword((prev) => !prev)}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
       </div>
 
       {isSignup && (

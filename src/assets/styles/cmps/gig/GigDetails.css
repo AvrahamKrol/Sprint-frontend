@@ -5,6 +5,7 @@
   align-items: start;
   max-width: var(--container-max);
   padding-block-start: 1rem;
+  padding-inline: 59px;
   margin-block-end: 64px;
 
   .details-main {

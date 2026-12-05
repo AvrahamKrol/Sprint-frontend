@@ -1,7 +1,7 @@
 .email-form {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-md);
 
   .form-header {
     display: flex;
@@ -29,9 +29,16 @@
       color: #000;
       font-size: var(--space-md);
       line-height: var(--space-lg);
+      font-family: var(--font-main);
       font-weight: 200;
       text-decoration: underline;
     }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
   & h2 {
@@ -39,9 +46,15 @@
     font-size: 1.75rem;
   }
 
+  & p {
+    color: var(--clr-gray-darkest);
+    font-weight: 200;
+  }
+
   & label {
-    margin-block-start: 0.75rem;
     font-weight: 600;
+    color: var(--clr-gray-darkest);
+    line-height: var(--space-lg);
   }
 
   & input {
