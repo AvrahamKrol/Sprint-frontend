@@ -10,9 +10,8 @@
     }
 
     .owner-img{
-        height: 30px;
-        width: 30px;
-        margin-inline-end: 1em;
+        height: 24px;
+        width: 24px;
         border-radius: 50%;
         background-color: #b5b6ba;
         filter: 
@@ -23,22 +22,15 @@
     }
 
     p {
-        font-size: 1.2em;
-        font-weight: bold;
         color: var(--gray4);
         margin: 0;
     }
 
     &  .gig-link {
-    height: 53px;
-    margin-bottom: .8em;
-     
     color: #404145;
-
-    font-size: 1.2em;
+    font-size: 1rem;
+    line-height: 24px;
     font-weight: 400;
-    line-height: 30px;
-    overflow: clip;
 }
 
 
@@ -46,12 +38,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 700;
 }
 
 .owner-name-img{
     display: flex;
+    gap: .5em;
     align-items: center;
-    font-size: 14px;
     line-height: 21px;
 }
 
@@ -60,12 +56,11 @@
     align-items: center;
     gap:.4em;
     padding-inline: 0.6em;
-    padding-block: .2em;
-    padding-bottom: .4em;
 
-   
     border-radius: 4px;
+    line-height: 18px;
     font-size: 14px;
+    font-family: var(--Macan);
     font-weight: 600;
 }
 
@@ -82,36 +77,39 @@
 .rate-div{
    display: flex;
    align-items: center;
+   margin-top: 8px;
    gap: 4px;
-   margin-bottom: 1em;
 
-   font-size: 17px;
+   font-size: 1em;
    font-weight: 700;
+   line-height: 24px;
 }
 
 .rate-star{
-   width: 20px;
-   height: 20px;
+   width: 16px;
+   height: 16px;
 }
 
 .rate-num{
     padding-top:2px;
+    color:#222325;
     font-weight:700;
-    color:#222325
+    font-family: var(--Macan);
 }
 
 .price{
     display: flex;
     gap: .5em;
 
-    font-size: 1.3em;
+    font-size: 1em;
     font-weight: 700;
+    font-family: var(--Macan);
 
     img{
         align-self: self-end;
 
-        width: 20px;
-        height: 20px;
+        width: 16px;
+        height: 16px;
     }
 }
 
