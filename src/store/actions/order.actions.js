@@ -1,5 +1,9 @@
 import { store } from '../store'
-import { SET_ORDERS, ADD_ORDER, UPDATE_ORDER } from '../reducers/order.reducer'
+import {
+  SET_ORDERS,
+  ADD_ORDER,
+  UPDATE_ORDER,
+} from '../reducers/order.reducer.js'
 import { orderService } from '../../services/order/order.service.local.js'
 
 export async function loadOrders() {

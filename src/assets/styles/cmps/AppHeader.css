@@ -5,7 +5,6 @@
     justify-content: space-between;
     gap: var(--space-md);
 
-    /* margin-block: 5px; */
     padding-block: var(--space-md);
     height: 86px;
 
@@ -29,7 +28,7 @@
             background-color: var(--clr-gray-hov);
         }
     }
-    
+
     .header-right {
         display: flex;
         align-items: center;
