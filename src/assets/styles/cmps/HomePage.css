@@ -5,7 +5,8 @@
   background-image: url('/img/hero.png');
   background-size: cover;
   background-position: center;
-  padding: 60px 60px 32px;
+  /* padding: 60px 60px 32px; */
+  padding: clamp(32px, 6vw, 60px) clamp(16px, 5vw, 60px) 32px;
 
   .hero-search-bar {
     position: relative;
@@ -13,31 +14,33 @@
     max-width: 1008px;
 
     h1 {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: 1px;
       margin: 0;
       text-align: center;
       color: var(--clr-white);
-      font-size: 2.75em;
       font-weight: 400;
-      line-height: 50px;
-      letter-spacing: 2px;
     }
 
     .search-bar-container {
       margin-block-start: 2.5em;
-      padding: var(--space-lg);
+      padding: clamp(12px, 3vw, 24px);
       background: rgba(255, 255, 255, 0.21);
       border-radius: 16px;
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      /* border: 1px solid #ffffff4d */
     }
 
     .trusted-by {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: var(--space-lg);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-block-start: 32px;
       color: var(--clr-white-dark);
+      font-size: 14px;
       font-weight: 200;
       padding-block-start: 50px;
 
@@ -45,6 +48,11 @@
         list-style: none;
         display: flex;
         gap: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 32px;
+        margin: 0;
+        padding: 0;
 
         & li {
           & img {

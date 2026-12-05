@@ -5,11 +5,12 @@
   align-items: start;
   max-width: var(--container-max);
   padding-block-start: 28px;
-  padding-inline: 59px;
+  padding-inline: clamp(16px, 5vw, 59px);
   margin-block-end: 64px;
 
   .details-main {
     grid-column: 1;
+    min-width: 0;
     margin-inline-end: 14.15%;
 
     .gig-title {
@@ -26,6 +27,7 @@
 
     .seller-overview {
       display: flex;
+      flex-wrap: wrap;
       gap: 1rem;
       font-weight: 600;
 
@@ -46,13 +48,14 @@
 
       .owner-rating {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--space-xs);
-        align-items: stretch;
+        align-items: baseline;
         color: var(--clr-black);
+        line-height: 1;
 
         .rating {
           display: flex;
-          align-items: baseline;
           gap: var(--space-xs);
 
           & svg {
@@ -68,8 +71,14 @@
           }
         }
 
+        .rating-count,
+        .reviews-count {
+          font-size: var(--space-md);
+          line-height: 24px;
+        }
+
         .rating-count {
-          color: var(--clr-black)
+          color: var(--clr-black);
         }
 
         .reviews-count {
@@ -101,5 +110,21 @@
     overflow: hidden;
     position: sticky;
     top: 100px;
+  }
+}
+
+@media (max-width: 900px) {
+  .gig-details {
+    grid-template-columns: 1fr;
+
+    .details-main {
+      margin-inline-end: 0;
+    }
+
+    .details-sidebar {
+      grid-column: 1;
+      position: static;
+      margin-block-start: 24px;
+    }
   }
 }
