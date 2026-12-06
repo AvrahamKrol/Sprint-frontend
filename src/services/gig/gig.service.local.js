@@ -103,6 +103,7 @@ async function save(gig) {
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
       tags: gig.tags || [],
+      packages: _createPackages(gig.price,gig.description),
     }
 
     savedGig = await storageService.post(STORAGE_KEY, gigToSave)
@@ -137,4 +138,33 @@ function _createGigs(data) {
 
   saveToStorage(STORAGE_KEY, data)
   return data
+}
+
+function _createPackages(price,description) {
+  return [
+    {
+      type: 'basic',
+      title: 'Basic',
+      price,
+      deliveryTime: getRandomIntInclusive(1, 3),
+      revisions: getRandomIntInclusive(1, 2),
+      description,
+    },
+    {
+      type: 'standard',
+      title: 'Standard',
+      price: getRandomIntInclusive(price + 20, price + 50),
+      deliveryTime: getRandomIntInclusive(3, 5),
+      revisions: getRandomIntInclusive(2, 4),
+      description,
+    },
+    {
+      type: 'premium',
+      title: 'Premium',
+      price: getRandomIntInclusive(price + 50, price + 100),
+      deliveryTime: getRandomIntInclusive(6, 8),
+      revisions: getRandomIntInclusive(5, 7),
+      description,
+    },
+  ]
 }

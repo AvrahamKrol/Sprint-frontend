@@ -1,8 +1,8 @@
 [
 	{
 		"_id": "o1225",
-		"buyer": "Yossi",
-		"seller": "Danny",
+		"buyer": { "id": "u1001", "fullName": "Yossi" },
+		"seller": { "id": "u1002", "fullName": "Danny" },
         
 		"gig": {              
 			"_id": "i101",
@@ -14,8 +14,8 @@
 	},
 	{
 		"_id": "o1226",
-		"buyer": "Maya",
-		"seller": "Avi",
+		"buyer": { "id": "u1003", "fullName": "Maya" },
+		"seller": { "id": "u1004", "fullName": "Avi" },
 		"gig": {
 			"_id": "i102",
 			"name": "Create Landing Page",
@@ -26,8 +26,8 @@
 	},
 	{
 		"_id": "o1227",
-		"buyer": "Noa",
-		"seller": "Shira",
+		"buyer": { "id": "u1005", "fullName": "Noa" },
+		"seller": { "id": "u1006", "fullName": "Shira" },
 		"gig": {
 			"_id": "i103",
 			"name": "Edit Video",
@@ -38,8 +38,8 @@
 	},
 	{
 		"_id": "o1228",
-		"buyer": "Itay",
-		"seller": "Lea",
+		"buyer": { "id": "u1007", "fullName": "Itay" },
+		"seller": { "id": "u1008", "fullName": "Lea" },
 		"gig": {
 			"_id": "i104",
 			"name": "Write Blog Post",
@@ -50,8 +50,8 @@
 	},
 	{
 		"_id": "o1229",
-		"buyer": "Dana",
-		"seller": "Eli",
+		"buyer": { "id": "u1009", "fullName": "Dana" },
+		"seller": { "id": "u1010", "fullName": "Eli" },
 		"gig": {
 			"_id": "i105",
 			"name": "Translate Article",
@@ -62,8 +62,8 @@
 	},
 	{
 		"_id": "o1230",
-		"buyer": "Nadav",
-		"seller": "Tal",
+		"buyer": { "id": "u1011", "fullName": "Nadav" },
+		"seller": { "id": "u1012", "fullName": "Tal" },
 		"gig": {
 			"_id": "i106",
 			"name": "Build Presentation",
@@ -74,8 +74,8 @@
 	},
 	{
 		"_id": "o1231",
-		"buyer": "Rotem",
-		"seller": "Omer",
+		"buyer": { "id": "u1013", "fullName": "Rotem" },
+		"seller": { "id": "u1014", "fullName": "Omer" },
 		"gig": {
 			"_id": "i107",
 			"name": "Create Social Media Post",
@@ -86,8 +86,8 @@
 	},
 	{
 		"_id": "o1232",
-		"buyer": "Hila",
-		"seller": "Lior",
+		"buyer": { "id": "u1015", "fullName": "Hila" },
+		"seller": { "id": "u1016", "fullName": "Lior" },
 		"gig": {
 			"_id": "i108",
 			"name": "Record Voice Over",
@@ -98,8 +98,8 @@
 	},
 	{
 		"_id": "o1233",
-		"buyer": "Yuval",
-		"seller": "Adi",
+		"buyer": { "id": "u1017", "fullName": "Yuval" },
+		"seller": { "id": "u1018", "fullName": "Adi" },
 		"gig": {
 			"_id": "i109",
 			"name": "Fix Website Bug",
@@ -110,8 +110,8 @@
 	},
 	{
 		"_id": "o1234",
-		"buyer": "Shai",
-		"seller": "Michal",
+		"buyer": { "id": "u1019", "fullName": "Shai" },
+		"seller": { "id": "u1020", "fullName": "Michal" },
 		"gig": {
 			"_id": "i110",
 			"name": "Design Banner",
