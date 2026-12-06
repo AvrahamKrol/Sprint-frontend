@@ -11,6 +11,7 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { useHeroVisible } from '../customHooks/useHeroVisible.js'
 import { GigFilter } from './GigFilter'
 import { AuthModal } from './AuthModal'
+import { gigService } from '../services/gig/gig.service.local.js'
 
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
@@ -63,7 +64,11 @@ export function AppHeader() {
     <header className={`app-header ${isHome ? 'sticky' : 'border-bottom'}`}>
       <div className="header-content">
         {page !== '/seller' && page !== '/addGig' && (
-          <NavLink to={user ? '/gig' : '/'} className="logo">
+          <NavLink
+            to={user ? '/gig' : '/'}
+            className="logo"
+            onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
+          >
             <img
               className="logo logo-img"
               src="/img/logo.png"

@@ -4,10 +4,8 @@ export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
   if (!gigPackage) return
 
   const [quantity, setQuantity] = useState(1)
-  const [isExtraFast, setIsExtraFast] = useState(false)
 
-  const total =
-    gigPackage.price * quantity + (isExtraFast ? extraFast.price : 0)
+  const total = gigPackage.price * quantity
 
   useEffect(() => {
     if (!isOpen) return

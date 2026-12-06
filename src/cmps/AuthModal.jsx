@@ -27,7 +27,8 @@ export function AuthModal({ mode, onClose }) {
         })
         showSuccessMsg('Welcome! ' + user?.fullName)
       } else {
-        await login({ username: email, password })
+        user = await login({ username: email, password })
+        showSuccessMsg('Welcome ' + user?.fullName + ' !')
       }
       onClose()
       if (!isDetails) navigate('/gig')

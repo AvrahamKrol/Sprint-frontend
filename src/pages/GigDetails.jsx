@@ -32,9 +32,8 @@ export function GigDetails() {
 
   async function handleOrderContinue(order) {
     const newOrder = {
-      gigId: gig._id,
-      sellerId: gig.owner._id,
-      buyerId: loggedInUser._id,
+      seller: { id: gig.owner._id, fullName: gig.owner.fullName },
+      buyer: { id: loggedInUser._id, fullName: loggedInUser.fullName },
       package: {
         type: order.type,
         title: order.title,
@@ -42,9 +41,15 @@ export function GigDetails() {
         deliveryTime: order.deliveryTime,
         revisions: order.revisions,
       },
+      gig: {
+        _id: gig.id,
+        name: gig.title,
+        imgUrl: gig.imgUrls[0],
+        price: gig.price,
+      },
       quantity: order.quantity,
       totalPrice: order.price * order.quantity,
-      status: 'pending',
+      status: 'Pending',
       createdAt: Date.now(),
     }
 
@@ -63,7 +68,7 @@ export function GigDetails() {
     if (!loggedInUser) {
       setAuthMode('login')
       return
-    }
+    } else setAuthMode()
 
     setIsOrderOpen(true)
   }
@@ -99,7 +104,7 @@ export function GigDetails() {
       <article className="details-sidebar">
         <GigPackages
           packages={gig?.packages}
-          onContinue={handlePackageContinue}
+          setIsOrderOpen={handlePackageContinue}
           onSetSelectedPackage={setSelectedPackage}
         />
       </article>

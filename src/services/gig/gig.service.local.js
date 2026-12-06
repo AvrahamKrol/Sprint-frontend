@@ -7,9 +7,15 @@ import { userService } from '../user'
 const STORAGE_KEY = 'gig'
 
 export const gigTags = [
-	'Programming & Tech', 'Graphics & Design', 'Digital Marketing',
-	'Writing & Translation', 'Video & Animation', 'AI Services',
-	'Music & Audio', 'Business', 'Consulting' 
+  'Programming & Tech',
+  'Graphics & Design',
+  'Digital Marketing',
+  'Writing & Translation',
+  'Video & Animation',
+  'AI Services',
+  'Music & Audio',
+  'Business',
+  'Consulting',
 ]
 
 export const gigService = {
@@ -18,6 +24,7 @@ export const gigService = {
   save,
   remove,
   addGigMsg,
+  setEmptyFilterBy,
 }
 window.cs = gigService
 
@@ -64,12 +71,10 @@ function getById(gigId) {
 }
 
 async function remove(gigId) {
-  // throw new Error('Nope')
   await storageService.remove(STORAGE_KEY, gigId)
 }
 
 async function save(gig) {
-  console.log('G',gig)
   var savedGig
   if (gig._id) {
     savedGig = await storageService.put(STORAGE_KEY, gig)
@@ -83,32 +88,29 @@ async function save(gig) {
       title: gig.title,
       description: gig.description,
       price: gig.price,
-      // Later, owner is set by the backend
-      owner:{
-        _id:owner._id,
-        fullName:owner.fullName,
-        imgUrl:owner.imgUrl,
-        level:'top rated',
-        rate:getRandomIntInclusive(3,5)
+      owner: {
+        _id: owner._id,
+        fullName: owner.fullName,
+        imgUrl: owner.imgUrl,
+        level: 'top rated',
+        rate: getRandomIntInclusive(3, 5),
       },
       likedByUsers: [],
       imgUrls: [
         gig.imgUrl ||
-        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+          'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
       tags: [],
     }
 
-      savedGig = await storageService.post(STORAGE_KEY, gigToSave)
+    savedGig = await storageService.post(STORAGE_KEY, gigToSave)
   }
   return savedGig
- }
-
+}
 
 async function addGigMsg(gigId, txt) {
-  // Later, this is all done by the backend
   const gig = await getById(gigId)
 
   const msg = {
@@ -122,6 +124,13 @@ async function addGigMsg(gigId, txt) {
   return msg
 }
 
+function setEmptyFilterBy() {
+  return {
+    txt: '',
+    price: 0,
+    tag: '',
+  }
+}
 
 function _createGigs(data) {
   if (!data || !data.length) return

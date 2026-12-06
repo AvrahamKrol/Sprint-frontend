@@ -5,7 +5,7 @@ import revision from '../../public/icons/revision-icon.svg'
 
 export function GigPackages({
   packages = [],
-  onContinue,
+  setIsOrderOpen,
   onSetSelectedPackage,
 }) {
   const [selectedPackage, setSelectedPackage] = useState(0)
@@ -53,7 +53,7 @@ export function GigPackages({
             <span>{currentPackage.revisions} revisions</span>
           </li>
         </ul>
-        <button className="continue-btn" onClick={onContinue}>
+        <button className="continue-btn" onClick={setIsOrderOpen}>
           Continue
         </button>
       </div>
