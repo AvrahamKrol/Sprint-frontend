@@ -27,7 +27,8 @@ function getGigDetails() {
     title: '',
     description: '',
     imgUrl: '',
-    price: 0
+    price: 0,
+    tags:[]
   }
 }
 

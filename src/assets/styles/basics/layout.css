@@ -13,10 +13,6 @@
         .full {
             grid-column: 1 / -1;
         }
-
-        &.gig-index {
-            grid-column: 1 / -1;
-        }
     }
 }
 
