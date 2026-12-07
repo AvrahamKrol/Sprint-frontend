@@ -3,6 +3,13 @@ import { Link } from 'react-router-dom'
 import { Carousel } from './Caruosel'
 
 export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
+
+  function isCenterDiamondEmpty(level) {
+    if (level === 'Level 1') return '/icons/empty-diamond-icon.png'
+    if (level === 'Level 2') return '/icons/diamond-icon.png'
+    if (level === 'Top Rated') return '/icons/diamond-icon.png'
+  }
+
   return (
     <article className="gig-preview">
         <Carousel gig={gig} />
@@ -21,7 +28,7 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
             </div>
             
             <div className={
-            gig.owner.level==='top rated' ? 'level-div orange' : 'level-div'
+            gig.owner.level==='Top Rated' ? 'level-div orange' : 'level-div'
             } >
 
             <p >{gig.owner.level}</p>
@@ -29,8 +36,12 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
 
             <div className='dimond-div'>
             <img className='dimond-img' src="/icons/diamond-icon.png" width={10} height={10} />
-            <img className='dimond-img' src="/icons/diamond-icon.png" width={10} height={10} />
-            <img className='dimond-img' src="/icons/empty-diamond-icon.png" width={11} height={11} />
+            <img className='dimond-img' src={isCenterDiamondEmpty(gig.owner.level)} width={10} height={10} />
+            <img className='dimond-img' 
+            src={gig.owner.level === 'Top Rated' ?
+               '/icons/diamond-icon.png' : 
+               '/icons/empty-diamond-icon.png'}
+             width={11} height={11} />
             </div>
 
             </div>
