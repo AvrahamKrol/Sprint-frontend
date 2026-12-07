@@ -22,12 +22,15 @@
     }
     
  textarea {
-  resize: none;       /* מבטל את הפסים בפינה ואת אפשרות שינוי הגודל */
-  width: 100%;
-  height: 100px;      /* גובה קבוע */
-  box-sizing: border-box;
+  resize: none; 
 
+  width: 100%;
+  height: 100px;  
+  padding: 10px;
+
+  box-sizing: border-box;
   border-radius: .5rem;
+
 }
 
     

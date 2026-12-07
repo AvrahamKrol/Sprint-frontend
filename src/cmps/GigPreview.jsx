@@ -30,7 +30,7 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
             <div className='dimond-div'>
             <img className='dimond-img' src="/icons/diamond-icon.png" width={10} height={10} />
             <img className='dimond-img' src="/icons/diamond-icon.png" width={10} height={10} />
-            <img className='dimond-img' src="/icons/diamond-icon.png" width={10} height={10} />
+            <img className='dimond-img' src="/icons/empty-diamond-icon.png" width={11} height={11} />
             </div>
 
             </div>

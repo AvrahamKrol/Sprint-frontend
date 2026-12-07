@@ -1,4 +1,5 @@
 .carousel {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -33,21 +34,21 @@
     object-fit: cover;
 }
 
-.carousel button {
+.carousel > button {
     position: absolute;
     display: none;
     align-items: center;
     justify-content: center;
     
-    width: 40px;
-    height: 40px;
-    margin: .5em;
+    width: 32px;
+    height: 32px;
+    margin: 12px;
     
     color:rgb(110, 108, 108);
     background-color: #fff;
     border: none;
     border-radius: 50%;
-    font-size: 25px;
+    font-size: 16px;
     cursor: pointer;
     z-index: 2;
 

@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
+import { useSelector } from 'react-redux'
 
 import { orderService } from '../services/order/order.service.local'
 
 export function Orders() {
   const [orders, setOrders] = useState()
+ const loggedInUser = useSelector((storeState) => storeState.userModule.user) 
 
   useEffect(() => {
     loadOrders()
@@ -51,7 +53,7 @@ export function Orders() {
           <p>Service</p>
           <p>Price</p>
         </li>
-        {orders.map((order) => {
+        {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
           return (
             <li key={order._id} className="order">
               <div className="flex">

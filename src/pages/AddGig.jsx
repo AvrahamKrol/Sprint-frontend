@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 import { ImgUploader } from "../cmps/ImgUploader"
 
@@ -12,6 +13,8 @@ import { gigTags } from "../services/gig/gig.service.local"
 export function AddGig(){
 
     const [ gigDetails,setGigDetails ] = useState(gigService.getGigDetails)
+
+    const navigate = useNavigate()
 
     function handleChange(ev) {
     var { type, name, value } = ev.target
@@ -37,9 +40,10 @@ export function AddGig(){
         ev.preventDefault()
          try {
               await addGig(gigDetails)
-              showSuccessMsg('Gig removed')
+              showSuccessMsg('Gig added')
+              navigate('/seller')
             } catch (err) {
-              showErrorMsg('Cannot remove gig')
+              showErrorMsg('Cannot add gig')
             }
     }
 
@@ -51,11 +55,11 @@ export function AddGig(){
 
         <div>
         <p>Title</p>
-        <textarea name="title" id="" onChange={handleChange}></textarea>
+        <textarea name="title" id="" placeholder="I will..." onChange={handleChange}></textarea>
         </div>
         <div>
         <p>Description</p>
-        <textarea name="description" id="" onChange={handleChange}></textarea>
+        <textarea name="description" id="" placeholder="Describe your gig..." onChange={handleChange}></textarea>
         </div>
         
         <div className="price-category-div">
