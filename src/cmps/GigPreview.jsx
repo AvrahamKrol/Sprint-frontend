@@ -50,7 +50,7 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
         )}
 
         <Link to={`/gig/${gig._id}`}>
-          <p href="" className="gig-link">
+          <p href="" className="gig-p">
             {gig.title + ' ' + gig.description}
           </p>
         </Link>

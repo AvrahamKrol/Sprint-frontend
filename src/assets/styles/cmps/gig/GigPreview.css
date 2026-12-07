@@ -22,11 +22,11 @@
     }
 
     p {
-        color: var(--gray4);
-        margin: 0;
+       margin: 0;
     }
 
-    .gig-link {
+    .gig-p {
+    display: -webkit-box;
     height: 48px;
 
     color: #404145;
@@ -34,7 +34,10 @@
     font-size: 1rem;
     font-weight: 400;
 
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
+
 }
 
 
