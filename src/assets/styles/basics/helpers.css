@@ -19,10 +19,6 @@
     }
 }
 
-.logo-img {
-    margin-inline-start: -.75rem;
-}
-
 /* Simple and useful CSS Debugging Technique */
 .debug * {
     outline: 1px solid gold

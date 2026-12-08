@@ -1,6 +1,7 @@
 .main-container {
     display: grid;
-    grid-template-columns: minmax(67px, 1fr) minmax(auto, 1400px) minmax(67px, 1fr);
+    grid-template-columns: var(--gutter) minmax(auto, 1400px) var(--gutter);
+    min-width: 0;
 
     &>main {
         display: contents;
@@ -10,7 +11,7 @@
     >main>* {
         grid-column: 2;
 
-        .full {
+        &.full {
             grid-column: 1 / -1;
         }
     }

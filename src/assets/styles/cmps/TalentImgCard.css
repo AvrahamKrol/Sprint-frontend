@@ -7,12 +7,26 @@
   overflow: hidden;
   border-radius: 1rem;
   color: white;
+  cursor: pointer;
+
+  @media (max-width: 1160px) {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
 
   & .talent-card__image {
     grid-column: 1;
     grid-row: 1 / -1;
     background-size: cover;
     background-position: center;
+  }
+
+  @media (max-width: 599px) {
+    aspect-ratio: 4/3;
+
+    & .talent-card__image {
+      background-position: 0 20%;
+    }
   }
 
 
@@ -22,6 +36,7 @@
     padding: 1.25rem;
     z-index: 1;
     background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+
   }
 
   & h3 {

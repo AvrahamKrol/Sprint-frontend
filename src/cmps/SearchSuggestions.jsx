@@ -12,7 +12,9 @@ export function SearchSuggestions({ onSelect }) {
           <li key={suggestion}>
             <button type="button" onClick={() => onSelect(suggestion)}>
               <span>{suggestion}</span>
-              <span className="suggestion-arrow">↗</span>
+              <span className="suggestion-arrow">
+                <img src="/icons/arrow-suggestions.svg" alt="arrow link" />
+              </span>
             </button>
           </li>
         ))}
