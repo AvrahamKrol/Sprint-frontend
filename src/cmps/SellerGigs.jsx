@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useState, useEffect } from "react"
 import { useSelector } from "react-redux"
 import { NavLink } from "react-router-dom"
 
@@ -10,6 +10,8 @@ export function SellerGigs(){
 
     const gigs = useSelector((storeState) => storeState.gigModule.gigs)
     const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+    const [gigFilter, setGigFilter] = useState( 'active' )
+    console.log('gigFilter',gigFilter)
 
     useEffect(() => { 
         loadGigs({ txt: '', tag: '', minPrice: 0 })
@@ -25,34 +27,44 @@ export function SellerGigs(){
         }
     }
 
-    return <section>
 
-    <NavLink to={'/addGig'}>
+    return <section className="seller-gigs-container">
 
-    <button className='add-button'>
-        Add a Gig
-    </button>
+    <h1 className="seller-gigs-title">Gigs</h1>
 
-    </NavLink>
+    <div className="seller-gigs-btns">
+        <div className="seller-gigs-btns-left">
+        <button className={gigFilter === 'active' ? 'black-color' : ''} onClick={() => setGigFilter('active')}>ACTIVE</button>
+        <button className={gigFilter === 'pending' ? 'black-color' : ''} onClick={() => setGigFilter('pending')}>PENDING APPROVAL</button>
+        <button className={gigFilter === 'modification' ? 'black-color' : ''} onClick={() => setGigFilter('modification')}>REQUIRES MODIFICATION</button>
+        <button className={gigFilter === 'draft' ? 'black-color' : ''} onClick={() => setGigFilter('draft')}>DRAFT</button>
+        <button className={gigFilter === 'deleted' ? 'black-color' : ''} onClick={() => setGigFilter('deleted')}>DELETED</button>
+        <button className={gigFilter === 'paused' ? 'black-color' : ''} onClick={() => setGigFilter('paused')}>PAUSED</button>
+        </div>    
 
+        <NavLink to={'/addGig'}>
+        <button className='add-button'>CREATE A NEW GIG</button>
+        </NavLink>
     
+    </div>
 
-    <h1>Gigs</h1>
     <ul className="seller-gigs-list">
-        <li style={{backgroundColor:'#efeff0'}} className="seller-gig">
-        <p>Gig</p>
-        <p>Impressins</p>
-        <p>Clicks</p>
-        <p>Orders</p>
-        <p>Cancellations</p>
+        <li className="seller-gig list-title">{gigFilter.toUpperCase() +' '}GIGS</li>
+        <li className="seller-gig">
+        <p>GIG</p>
+        <p>IMPRESSIONS</p>
+        <p>CLICKS</p>
+        <p>ORDERS</p>
+        <p>CANCELLATIONS</p>
         </li>
     {gigs.filter(gig=>gig.owner._id=== loggedInUser._id).map(gig=>{
-        return <li key={gig._id} className="seller-gig">
+        return <li key={gig._id} className="seller-gig black-color">
             <div className="seller-gig-div"><img src={gig.imgUrls[0]} alt="" /><p>{gig.title}</p></div>
             <p>0</p>
             <p>0</p>
             <p>0</p>
             <p>0%</p>
+            <button className="seller-gigs-delete-button">Delete</button>
         </li>
     })}
     </ul>

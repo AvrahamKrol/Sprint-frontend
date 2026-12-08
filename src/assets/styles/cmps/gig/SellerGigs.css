@@ -1,21 +1,93 @@
+.seller-gigs-container{
+    background-color: var(--clr-seller-background);
+}
+
+.seller-gigs-title{
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 120%;
+
+    margin-block: 20px;
+}
+
 .add-button{
-    margin:0;
-    margin-block:2em;
+    background-color: #1DBF73;
+    font-weight: 700;
+    color: var(--clr-white);
+    border: 1px solid transparent;
+
+    margin-inline-end: 0; 
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.seller-gigs-btns{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--clr-seller-border)
+}
+
+.seller-gigs-btns-left{
+    display: flex;
+    gap: 1em;
+
+    margin: 0;
+    padding: 0;
+}
+
+.seller-gigs-btns-left > button{
+    margin: 0;
+    padding: 3px 5px 10px 5px;
+    
+    color: #999999;
+    background-color: var(--clr-gray-hov);
+    
+    font-size: 14px;
+    line-height: 42px;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: uppercase;
+
+     &:hover{
+        color: var(--clr-black);
+    }
+}
+
+.seller-gigs-container .black-color{
+    color: var(--clr-black);
 }
 
 .seller-gigs-list{
         display: grid;
+        color: var(--clr-seller-font);
+        background-color: var(--clr-white);
+}
+
+.list-title{
+    padding-inline: 20px;
+    padding-block: 15px;
+    
+    color: #0e0e0f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 17px;
+
+    border-bottom: 1px solid var(--clr-seller-border);
 }
 
 .seller-gig{
     display:grid;
-    grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr 2fr 1fr;
     align-items: center;
     gap: 1em;
+    border-bottom: 1px solid var(--clr-seller-border);
     
     >*{
         margin: 0;
-        margin: .5em;
+        padding: 20px;
+        
     }
 
     img{
@@ -23,7 +95,6 @@
         width: 30px;
     }
 }
-
 .seller-gig-div{
     display: flex;
     gap:1em;
@@ -32,5 +103,18 @@
     display: flex;
     margin: 0;
     align-items: center;
+    }
+}
+
+.seller-gigs-delete-button{
+    background-color: var(--clr-white);
+    color: var(--clr-black);
+    border: none;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    
+    &:hover{
+        background-color: var(--clr-gray-hov);
     }
 }
