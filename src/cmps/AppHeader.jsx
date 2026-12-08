@@ -61,7 +61,9 @@ export function AppHeader() {
   }
 
   return (
-    <header className={`app-header ${isHome ? 'sticky' : 'border-bottom'}`}>
+    <header
+      className={`app-header full ${isHome ? 'sticky' : 'border-bottom'}`}
+    >
       <div className="header-content">
         {page !== '/seller' && page !== '/addGig' && (
           <NavLink

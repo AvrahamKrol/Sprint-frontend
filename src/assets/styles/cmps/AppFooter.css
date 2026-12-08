@@ -25,7 +25,15 @@
                 color: var(--clr-black);
                 font-size: .875rem;
                 font-weight: 200;
-                letter-spacing: .6px;
+            }
+        }
+
+        @media (max-width: 599px) {
+            display: flex;
+            flex-direction: column;
+
+            & .footer-logo {
+                flex-direction: column;
             }
         }
 

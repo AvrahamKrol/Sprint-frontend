@@ -40,30 +40,30 @@ export function AppFooter() {
 
   return (
     <footer className="app-footer">
-      <section>
-        <div className="footer-social-links">
-          <div className="footer-logo">
-            <img className="logo-img" src={logo} alt="logo" />
-            <span>© Fiverr International Ltd. 2026</span>
-          </div>
-          <div className="social-links">
-            <ul className="social-links">
-              {socialLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.name}
-                  >
-                    <img src={link.icon} alt="" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* <section> */}
+      <div className="footer-social-links">
+        <div className="footer-logo">
+          <img className="logo-img" src={logo} alt="logo" />
+          <span>© Fiverr International Ltd. 2026</span>
         </div>
-      </section>
+        <div className="social-links">
+          <ul className="social-links">
+            {socialLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.name}
+                >
+                  <img src={link.icon} alt="" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {/* </section> */}
     </footer>
   )
 }

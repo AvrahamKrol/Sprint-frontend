@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 import { TalentImgCard } from './TalentImgCard'
-import arrowRight from '../../public/icons/arrow-right.svg'
 import { ArrowLink } from './ArrowLink'
 
 const cards = [
@@ -94,8 +93,13 @@ const talentCategories = [
 export function TalentSection() {
   const [activeCard, setActiveCard] = useState('business')
 
+  function onCardEnter(cardId) {
+    if (window.matchMedia('(max-width: 1160px)').matches) return
+    setActiveCard(cardId)
+  }
+
   return (
-    <section className="talent-section full">
+    <section className="talents-section full">
       <div className="cards-section">
         {cards.map((card) => {
           const isActive = activeCard === card.id
@@ -107,20 +111,16 @@ export function TalentSection() {
             <article
               key={card.id}
               className={`talent-card ${isActive ? 'expanded' : 'collapsed'}`}
-              onMouseEnter={() => setActiveCard(card.id)}
+              onMouseEnter={() => onCardEnter(card.id)}
+              onClick={() => setActiveCard(card.id)}
             >
               <h2>{card.title}</h2>
-              {/* <a className="talent-link" href="#">
-                <span>Show Talents</span>
-                <img src="/icons/arrow-right.svg" alt="" />
-              </a> */}
               <ArrowLink className="talent-link">Show Talents</ArrowLink>
               <div className="talents-container">
                 {category?.talents.map((talent) => (
                   <TalentImgCard key={talent.id} talent={talent} />
                 ))}
               </div>
-              {/* <p>Show more talents</p> */}
               <ArrowLink className="talent-link talent-link--more">
                 Show More Talents
               </ArrowLink>
