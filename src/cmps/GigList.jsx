@@ -1,9 +1,30 @@
+import {useEffect, useRef} from 'react'
+
+
 import { GigPreview } from './GigPreview'
 
 
 export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
 
-   //console.log('F-popular',popularGigs)
+const selectRef1 = useRef(null)
+const selectRef2 = useRef(null)
+
+useEffect(() => {
+  [selectRef1, selectRef2].forEach((ref) => {
+    const select = ref.current
+    if (!select) return
+
+    const option = select.options[0]
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+
+    ctx.font = getComputedStyle(select).font
+
+    const width = ctx.measureText(option.text).width
+
+    select.style.width = `${width}px`
+  })
+}, [])
   
    function shouldShowActionBtns(gig) {
     // const user = userService.getLoggedinUser()
@@ -22,22 +43,33 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
       <h1>{filterBy.tag}</h1> 
       
       <div className='filter-container'>
-      <label  className='filter-label' htmlFor="select-budget"> 
-      <select className='filter-select' id='select-budget'>
-        <option>Budget</option>
-        <option>Value</option>
-        <option>Mid-range</option>
-        <option>Hige-end</option>
-        <option>Custom</option>
+
+      <label className='filter-label' htmlFor="select-budget"> 
+
+      <select ref={selectRef1} defaultValue = "" className='filter-select' id='select-budget'>
+        <option value = "" disabled hidden>Budget</option>
+        <option value="value">Value</option>
+        <option value="mid-range">Mid-range</option>
+        <option value="high-end">High-end</option>
+        <option value="custom">Custom</option>
       </select>
+
       <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+
       </label> 
       
       <label  className='filter-label' htmlFor="select-delivery"> 
-      <select className='filter-select' id='select-delivery'>
-        <option>Delivery Time</option>
+
+      <select ref={selectRef2} defaultValue = "" className='filter-select' id='select-delivery'>
+        <option value = "" disabled hidden>Delivery Time</option>
+        <option value="">Express 24H</option>
+        <option value="">up to 3 days</option>
+        <option value="">up to 7 days</option>
+        <option value="">More than 7 days</option>
       </select>
+
       <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+      
       </label> 
       </div>
       
