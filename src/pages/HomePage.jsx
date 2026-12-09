@@ -64,8 +64,23 @@ export function HomePage() {
             </ul>
           </div>
         </div>
+        
+        
+
       </section>
       <TalentSection />
+
+      <div className='home-category-container'>
+          <a className='home-category' href="">Programming & Tech</a>
+          <a className='home-category' href="">Graphics & Design</a>
+          <a className='home-category' href="">Digital Marketing</a>
+          <a className='home-category' href="">Writing & Translation</a>
+          <a className='home-category' href="">Video & Animation</a>
+          <a className='home-category' href="">AI Services</a>
+          <a className='home-category' href="">Music & Audio</a>
+          <a className='home-category' href="">Business</a>
+          <a className='home-category' href="">Consulting</a>
+        </div>      
     </>
   )
 }
