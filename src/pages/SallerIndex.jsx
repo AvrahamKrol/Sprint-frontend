@@ -7,7 +7,7 @@ export function SellerIndex(){
 
     const sellerCategory = useSelector((storeState) => storeState.menuModule.sellerCategory)
 
-    return <section className="full" style={{backgroundColor:'var(--clr-seller-background)'}}>
+    return <section className="full">
     {sellerCategory==='orders' && <Orders />}
     {sellerCategory==='gigs' && <SellerGigs />}
     </section>
