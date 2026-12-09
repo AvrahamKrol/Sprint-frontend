@@ -20,12 +20,6 @@ export function Categories({filterBy}){
 
     return <section className="categories-container full">
     <div className='categories'>
-        {/* <button onClick={()=>laodTags('designAndCreative')}>Design And Creative</button>
-        <button onClick={()=>laodTags('webDevelopment')}>Web Development</button>
-        <button onClick={()=>laodTags('videoAndAudio')}>Video And Audio</button>
-        <button onClick={()=>laodTags('writingAndTranslation')}>Writing And Translation</button>
-        <button onClick={()=>laodTags('digitalMarketing')}>Digital Marketing</button> */}
-        
     {gigTags.map(tag =><button key={tag} onClick={()=>handelTagFilter(tag)}>{tag}</button>)}
     </div>
     

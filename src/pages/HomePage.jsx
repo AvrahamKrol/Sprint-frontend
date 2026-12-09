@@ -1,9 +1,10 @@
-import { GigFilter } from '../cmps/GigFilter'
 import { useSelector } from 'react-redux'
-import { setFilterBy } from '../store/actions/gig.actions'
+import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 
+import { GigFilter } from '../cmps/GigFilter'
 import { TalentSection } from '../cmps/Talents'
+import { setFilterBy } from '../store/actions/gig.actions'
 
 import meta from '../../public/icons/meta-trusted.svg'
 import google from '../../public/icons/google-trusted.svg'
@@ -12,6 +13,8 @@ import pg from '../../public/icons/p&g-trusted.svg'
 import paypal from '../../public/icons/paypal-trusted.svg'
 import payoneer from '../../public/icons/payoneer-trusted.svg'
 import { useEffect, useRef } from 'react'
+
+import { gigTags } from "../services/gig/gig.service.local"
 
 export function HomePage() {
   const trustedBy = [
@@ -22,10 +25,18 @@ export function HomePage() {
     { name: 'paypal', src: paypal },
     { name: 'payoneer', src: payoneer },
   ]
+
+  
+
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const timerRef = useRef()
+
+  function setCategory(category){
+    setFilterBy(({ ...filterBy, tag:category }))
+    navigate('/gig')
+  }
 
   function onSetFilterBy(filter) {
     clearTimeout(timerRef.current)
@@ -71,15 +82,16 @@ export function HomePage() {
       <TalentSection />
 
       <div className='home-category-container'>
-          <a className='home-category' href="">Programming & Tech</a>
-          <a className='home-category' href="">Graphics & Design</a>
-          <a className='home-category' href="">Digital Marketing</a>
-          <a className='home-category' href="">Writing & Translation</a>
-          <a className='home-category' href="">Video & Animation</a>
-          <a className='home-category' href="">AI Services</a>
-          <a className='home-category' href="">Music & Audio</a>
-          <a className='home-category' href="">Business</a>
-          <a className='home-category' href="">Consulting</a>
+          {/* <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Programming & Tech</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Graphics & Design</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Digital Marketing</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Writing & Translation</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Video & Animation</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>AI Services</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Music & Audio</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Business</NavLink>
+          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Consulting</NavLink> */}
+          {gigTags.map(tag =><a to="/gig" onClick={()=>setCategory(tag)} className='home-category'>{tag}</a>)}
         </div>      
     </>
   )

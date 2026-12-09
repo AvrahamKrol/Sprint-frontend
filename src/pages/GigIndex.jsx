@@ -28,7 +28,7 @@ export function GigIndex() {
 
   const [params, setParams] = useSearchParams()
   
-  //console.log('U',loggedInUser)
+  console.log('F-G',filterBy)
 
   useEffect(() => {
     const { txt, tag, minPrice } = pullParams()
@@ -94,7 +94,7 @@ export function GigIndex() {
 
       {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
-      {loggedInUser && !filterBy.tag && <UserPreviewGigs
+      {/* {loggedInUser && !filterBy.tag && <UserPreviewGigs
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}
@@ -102,14 +102,14 @@ export function GigIndex() {
         popularGigs={popularGigs}
         loggedInUser={loggedInUser}
         topRatedGigs={topRatedGigs}
-      />}
+      />} */}
       
-      {(!loggedInUser || filterBy.tag) && <GigList
+       <GigList
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}
         onUpdateGig={onUpdateGig}
-      />}
+      />
     </section>
   )
 }
