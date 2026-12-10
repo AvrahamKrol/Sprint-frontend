@@ -92,7 +92,7 @@ async function save(gig) {
         _id: owner._id,
         fullName: owner.fullName,
         imgUrl: owner.imgUrl,
-        level: 'top rated',
+        level: 'Top Rated',
         rate: getRandomIntInclusive(3, 5),
       },
       likedByUsers: [],
