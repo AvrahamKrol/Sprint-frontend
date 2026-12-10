@@ -48,10 +48,10 @@ export function Orders() {
   if (!orders) return <p>No orders to show</p>
   return (
     <section className='order-container'>
-      <h1 className="seller-gigs-title">Manage Orders</h1>
+      <h1 className="seller-title">Manage Orders</h1>
 
-      <div className="seller-gigs-btns">
-              <div className="seller-gigs-btns-left">
+      <div className="seller-btns">
+              <div className="seller-btns-left">
               <button className={orderFilter === 'active' ? 'black-color' : ''} onClick={() => setOrderFilter('active')}>ACTIVE</button>
               <button className={orderFilter === 'late' ? 'black-color' : ''} onClick={() => setOrderFilter('late')}>LATE</button>
               <button className={orderFilter === 'complated' ? 'black-color' : ''} onClick={() => setOrderFilter('complated')}>COMPLATED</button>
@@ -61,44 +61,52 @@ export function Orders() {
               </div>    
       </div>
 
-      <ul className="seller-gigs-list">
-        <li className="seller-gig list-title">{orderFilter.toUpperCase() +' '}ORDERS</li>
-        <li className="seller-gig order">
+      <ul className="seller-list">
+        <li className="seller-list-title">{orderFilter.toUpperCase() +' '}ORDERS</li>
+        <li className="seller-li order-li">
         <p>CLINT NAME</p>
-        <p>STATUS</p>
+        <p>GIG</p>
         <p>DUE DATE</p>
-        <p>SERVICE</p>
         <p>PRICE</p>
+        <p>STATUS</p>
         </li>
         
         {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
           return (
-            <li key={order._id} className="seller-gig order">
+            <li key={order._id} className="order-li">
+              
               <div className="clint-name-div">
-                <img src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp" alt="" />
+                <img className='order-user-img' 
+                src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"/>
+                
                 <p>{order.buyer.fullName}</p>
               </div>
+
+              <p>{order.gig.name}</p>
+              <p>{getFutureDate(order.createdAt,order.package.deliveryTime)}</p>
+
+              <p className='flex'>
+                <img className='order-shekel' src="icons/shekel-icon.png" />
+                {order.package.price}</p>
+
               <p style={{backgroundColor: statusColor(order.status)}} className='order-status'>
                 {order.status}
               </p>
-              <p>{getFutureDate(order.createdAt,order.package.deliveryTime)}</p>
-              <p>{order.gig.name}</p>
-              <p>{order.package.price}</p>
-              <div className="order-list-btns-div">
-                 <button className="seller-gigs-delete-button">Delete</button>
+              {/* <div className="order-list-btns-div">
+                 <button className="seller-delete-button">Delete</button> */}
                  {/* <button
                   style={{ backgroundColor: '#25cd25' }}
                   onClick={() => updateStatus(order, 'aprouve')}
-                >
+                  >
                   Aprouve
-                </button>
-                <button
+                  </button>
+                  <button
                   style={{ backgroundColor: 'red' }}
                   onClick={() => updateStatus(order, 'reject')}
-                >
+                  >
                   Reject
-                </button>  */}
-               </div>
+                  </button>  */}
+               {/* </div> */}
             </li>
         )})}
     </ul>

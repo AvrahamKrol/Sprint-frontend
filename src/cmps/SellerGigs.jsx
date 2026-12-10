@@ -30,10 +30,10 @@ export function SellerGigs(){
 
     return <section className="seller-gigs-container">
 
-    <h1 className="seller-gigs-title">Gigs</h1>
+    <h1 className="seller-title">Gigs</h1>
 
-    <div className="seller-gigs-btns">
-        <div className="seller-gigs-btns-left">
+    <div className="seller-btns">
+        <div className="seller-btns-left">
         <button className={gigFilter === 'active' ? 'black-color' : ''} onClick={() => setGigFilter('active')}>ACTIVE</button>
         <button className={gigFilter === 'pending' ? 'black-color' : ''} onClick={() => setGigFilter('pending')}>PENDING APPROVAL</button>
         <button className={gigFilter === 'modification' ? 'black-color' : ''} onClick={() => setGigFilter('modification')}>REQUIRES MODIFICATION</button>
@@ -48,9 +48,9 @@ export function SellerGigs(){
     
     </div>
 
-    <ul className="seller-gigs-list">
-        <li className="seller-gig list-title">{gigFilter.toUpperCase() +' '}GIGS</li>
-        <li className="seller-gig">
+    <ul className="seller-list">
+        <li className="seller-list-title">{gigFilter.toUpperCase() +' '}GIGS</li>
+        <li className="seller-li">
         <p>GIG</p>
         <p>IMPRESSIONS</p>
         <p>CLICKS</p>
@@ -58,13 +58,13 @@ export function SellerGigs(){
         <p>CANCELLATIONS</p>
         </li>
     {gigs.filter(gig=>gig.owner._id=== loggedInUser._id).map(gig=>{
-        return <li key={gig._id} className="seller-gig black-color">
-            <div className="seller-gig-div"><img src={gig.imgUrls[0]} alt="" /><p>{gig.title}</p></div>
+        return <li key={gig._id} className="seller-li black-color">
+            <div className="seller-div"><img className="seller-gig-img" src={gig.imgUrls[0]} alt="" /><p>{gig.title}</p></div>
             <p>0</p>
             <p>0</p>
             <p>0</p>
             <p>0%</p>
-            <button className="seller-gigs-delete-button">Delete</button>
+            {/* <button className="seller-delete-button">Delete</button> */}
         </li>
     })}
     </ul>
