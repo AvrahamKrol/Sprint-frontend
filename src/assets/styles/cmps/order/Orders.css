@@ -1,5 +1,8 @@
 .order-container{
+    width: 1256.67px;
     padding: 24px 24px 44px;
+
+    background-color: var(--clr-seller-background);
 }
 
 .order-container .order-title{
@@ -39,9 +42,11 @@
         display: grid;
 }
 
-.order{
+/* .order{
     display:grid;
     grid-template-columns: 2fr 1fr 1fr 2fr 1fr 190px;
+    
+    
     align-items: center;
     gap: 1em;
     
@@ -54,7 +59,7 @@
         height: 30px;
         width: 30px;
     }
-}
+} */
 
 .order .clint-name-div{
     display: flex;
@@ -68,8 +73,9 @@
 
 .order .order-status{
     width: fit-content;
-    padding: 5px;
-
+    padding: 5px 10px;
+    
+    color: var(--clr-white);
     border-radius: 4px;
 }
 

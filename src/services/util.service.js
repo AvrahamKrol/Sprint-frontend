@@ -45,6 +45,13 @@ export function debounce(func, timeout = 300) {
     }
 }
 
+export function getFutureDate(timestamp, days) {
+    const date = new Date(timestamp)
+    date.setDate(date.getDate() + days)
+
+    return date.toLocaleDateString('he-IL')
+}
+
 export function saveToStorage(key, value) {
     localStorage.setItem(key, JSON.stringify(value))
 }

@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 
 import { orderService } from '../services/order/order.service.local'
+import { getFutureDate } from '../services/util.service'
 
 export function Orders() {
-  const [orders, setOrders] = useState()
- const loggedInUser = useSelector((storeState) => storeState.userModule.user) 
-
+ const [orders, setOrders] = useState()
+ const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+ const [orderFilter, setOrderFilter] = useState('active') 
+ 
+ console.log('O',orders)
   useEffect(() => {
     loadOrders()
-  })
+  },[])
 
   async function loadOrders() {
     const qOrders = await orderService.query()
@@ -20,22 +23,22 @@ export function Orders() {
   async function updateStatus(order, status) {
     const orderToUpdate = await orderService.getById(order._id)
     orderToUpdate.status = status
-    console.log('O_U', orderToUpdate)
+    //console.log('O_U', orderToUpdate)
     orderService.update(orderToUpdate)
   }
 
   function statusColor(status) {
     switch (status) {
       case 'reject':
-        status = 'red'
+        status = '#ff0a50'
         break
 
       case 'aprouve':
-        status = '#25cd25'
+        status = '#1DBF73'
         break
 
       case 'Pending':
-        status = 'orange'
+        status = 'var(--clr-gray-hov)'
         break
     }
 
@@ -45,30 +48,32 @@ export function Orders() {
   if (!orders) return <p>No orders to show</p>
   return (
     <section className='order-container'>
-      <h1 className="order-title">Manage Orders</h1>
+      <h1 className="seller-gigs-title">Manage Orders</h1>
 
-      <div className="order-btns">
-        <button>Priority</button>
-        <button>Active</button>
-        <button>Incomplate</button>
-        <button>Late</button>
-        <button>Delivered</button>
-        <button>Complated</button>
-        <button>Canceled</button>
-        <button>Stared</button>
+      <div className="seller-gigs-btns">
+              <div className="seller-gigs-btns-left">
+              <button className={orderFilter === 'active' ? 'black-color' : ''} onClick={() => setOrderFilter('active')}>ACTIVE</button>
+              <button className={orderFilter === 'late' ? 'black-color' : ''} onClick={() => setOrderFilter('late')}>LATE</button>
+              <button className={orderFilter === 'complated' ? 'black-color' : ''} onClick={() => setOrderFilter('complated')}>COMPLATED</button>
+              <button className={orderFilter === 'incomplated' ? 'black-color' : ''} onClick={() => setOrderFilter('incomplated')}>INCOMPLATED</button>
+              <button className={orderFilter === 'deleted' ? 'black-color' : ''} onClick={() => setOrderFilter('deleted')}>CANCELED</button>
+              <button className={orderFilter === 'stared' ? 'black-color' : ''} onClick={() => setOrderFilter('stared')}>STARED</button>
+              </div>    
       </div>
 
-      <ul className="orders-list">
-        <li style={{ backgroundColor: 'var(--clr-seller-background)' }} className="order">
-          <p>CLINT NAME</p>
-          <p>STATUS</p>
-          <p>DUE DATE</p>
-          <p>SERVICE</p>
-          <p>PRICE</p>
+      <ul className="seller-gigs-list">
+        <li className="seller-gig list-title">{orderFilter.toUpperCase() +' '}ORDERS</li>
+        <li className="seller-gig order">
+        <p>CLINT NAME</p>
+        <p>STATUS</p>
+        <p>DUE DATE</p>
+        <p>SERVICE</p>
+        <p>PRICE</p>
         </li>
+        
         {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
           return (
-            <li key={order._id} className="order">
+            <li key={order._id} className="seller-gig order">
               <div className="clint-name-div">
                 <img src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp" alt="" />
                 <p>{order.buyer.fullName}</p>
@@ -76,11 +81,12 @@ export function Orders() {
               <p style={{backgroundColor: statusColor(order.status)}} className='order-status'>
                 {order.status}
               </p>
-              <p>01.01.26</p>
+              <p>{getFutureDate(order.createdAt,order.package.deliveryTime)}</p>
               <p>{order.gig.name}</p>
-              <p>{order.gig.price}</p>
+              <p>{order.package.price}</p>
               <div className="order-list-btns-div">
-                <button
+                 <button className="seller-gigs-delete-button">Delete</button>
+                 {/* <button
                   style={{ backgroundColor: '#25cd25' }}
                   onClick={() => updateStatus(order, 'aprouve')}
                 >
@@ -91,12 +97,45 @@ export function Orders() {
                   onClick={() => updateStatus(order, 'reject')}
                 >
                   Reject
-                </button>
+                </button>  */}
+               </div>
+            </li>
+        )})}
+    </ul>
+
+    
+        {/* {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
+          return (
+            <li key={order._id} className="order">
+              <div className="clint-name-div">
+                <img src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp" alt="" />
+                <p>{order.buyer.fullName}</p>
               </div>
+              <p style={{backgroundColor: statusColor(order.status)}} className='order-status'>
+                {order.status}
+              </p>
+              <p>{getFutureDate(order.createdAt,order.package.deliveryTime)}</p>
+              <p>{order.gig.name}</p>
+              <p>{order.package.price}</p>
+              <div className="order-list-btns-div">
+                 <button className="seller-gigs-delete-button">Delete</button> */}
+                {/* <button
+                  style={{ backgroundColor: '#25cd25' }}
+                  onClick={() => updateStatus(order, 'aprouve')}
+                >
+                  Aprouve
+                </button>
+                <button
+                  style={{ backgroundColor: 'red' }}
+                  onClick={() => updateStatus(order, 'reject')}
+                >
+                  Reject
+                </button> */}
+              {/* </div>
             </li>
           )
         })}
-      </ul>
+      </ul> */}
     </section>
   )
 }

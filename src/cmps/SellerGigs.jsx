@@ -11,7 +11,7 @@ export function SellerGigs(){
     const gigs = useSelector((storeState) => storeState.gigModule.gigs)
     const loggedInUser = useSelector((storeState) => storeState.userModule.user)
     const [gigFilter, setGigFilter] = useState( 'active' )
-    console.log('gigFilter',gigFilter)
+    //console.log('gigFilter',gigFilter)
 
     useEffect(() => { 
         loadGigs({ txt: '', tag: '', minPrice: 0 })

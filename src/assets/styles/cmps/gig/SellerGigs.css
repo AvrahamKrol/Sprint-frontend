@@ -1,4 +1,5 @@
 .seller-gigs-container{
+    width: 1256.67px;
     background-color: var(--clr-seller-background);
 }
 
@@ -89,14 +90,15 @@
     border-bottom: 1px solid var(--clr-seller-border);
     
     >*{
-        margin: 0;
-        padding: 20px;
-        
+        margin: 10px; 
     }
-
     img{
         height: 30px;
         width: 30px;
+    }
+
+    &.order{
+        grid-template-columns: 2fr 1fr 1fr 2fr 1fr 190px;
     }
 }
 .seller-gig-div{
@@ -110,11 +112,16 @@
     }
 }
 
-.seller-gigs-delete-button{
+    .seller-gigs-delete-button {
+    display: flex;
+    justify-self: end;
+    justify-content: center;
+    
+    padding: 5px 20px;
+    
     background-color: var(--clr-white);
     color: var(--clr-black);
     border: none;
-    padding: 5px 10px;
     border-radius: var(--radius-sm);
     cursor: pointer;
     

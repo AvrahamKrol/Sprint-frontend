@@ -98,7 +98,7 @@ async function save(gig) {
       likedByUsers: [],
       imgUrls: [
         gig.imgUrl ||
-          'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
