@@ -1,11 +1,13 @@
 .seller-container {
     background-color: var(--clr-seller-background);
     min-height: calc(100vh - 190px);
+    display: flex;
+    place-items: center;
 }
 
 .seller-gigs-container {
     padding-block: 20px;
-    width: 1256.67px;
+    margin: 0 auto;
     background-color: var(--clr-seller-background);
 }
 

@@ -161,7 +161,11 @@
   .gig-about {
     width: 100%;
     padding-inline: 12px;
-    padding-block: 24px;
+    padding-block: 52px;
+
+    & h3 {
+      font-size: 32px;
+    }
 
     & p {
       font-size: 24px;
