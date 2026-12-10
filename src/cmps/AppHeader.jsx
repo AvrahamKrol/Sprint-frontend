@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
@@ -51,8 +51,8 @@ export function AppHeader() {
   }
 
   function onClientBtn() {
-    setPage('/gig')
-    navigate('/gig')
+    setPage('/orders')
+    navigate('/orders')
   }
 
   function onCategory(category) {

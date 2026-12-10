@@ -10,6 +10,7 @@ import { GigDetails } from './pages/GigDetails'
 import { AppHeader } from './cmps/AppHeader'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
+import { BuyerOrders } from './pages/BuyerOrders.jsx'
 
 export function RootCmp() {
   return (
@@ -20,13 +21,10 @@ export function RootCmp() {
       <main>
         <Routes>
           <Route path="" element={<HomePage />} />
-          <Route path="about" element={<AboutUs />}>
-            <Route path="team" element={<AboutTeam />} />
-            <Route path="vision" element={<AboutVision />} />
-          </Route>
           <Route path="gig" element={<GigIndex />} />
           <Route path="gig/:gigId" element={<GigDetails />} />
           <Route path="seller" element={<SellerIndex />} />
+          <Route path="orders" element={<BuyerOrders />} />
           <Route path="addGig" element={<AddGig />} />
         </Routes>
       </main>

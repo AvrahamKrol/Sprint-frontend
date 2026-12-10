@@ -49,7 +49,6 @@ src/
 
 - `GigIndex` - Main gig management
 - `ReviewIndex` - Review system
-- `UserDetails` - User profile
 - `AboutUs` - Static content with nested routes
 - `Chat` - Real-time messaging
 
