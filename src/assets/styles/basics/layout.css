@@ -5,6 +5,12 @@
 
     &>main {
         display: contents;
+
+        @media (max-width: 900px) {
+            &>.gig-details {
+                grid-column: 1 / -1;
+            }
+        }
     }
 
     >*,
@@ -14,6 +20,8 @@
         &.full {
             grid-column: 1 / -1;
         }
+
+
     }
 }
 
