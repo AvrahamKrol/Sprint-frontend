@@ -1,51 +1,49 @@
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 
-import { orderService } from '../services/order/order.service.local'
+import { loadOrders, updateOrder } from '../store/actions/order.actions'
 import { getFutureDate } from '../services/util.service'
 
 export function Orders() {
-  const [orders, setOrders] = useState()
+  const orders = useSelector((storeState) => storeState.orderModule.orders)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [orderFilter, setOrderFilter] = useState('active')
 
-  console.log('O', orders)
   useEffect(() => {
     loadOrders()
   }, [])
 
-  async function loadOrders() {
-    const qOrders = await orderService.query()
-
-    setOrders(qOrders)
-  }
-
   async function updateStatus(order, status) {
-    const orderToUpdate = await orderService.getById(order._id)
-    orderToUpdate.status = status
-    //console.log('O_U', orderToUpdate)
-    orderService.update(orderToUpdate)
+    try {
+      const updatedOrder = {
+        ...order,
+        status,
+      }
+
+      await updateOrder(updatedOrder)
+    } catch (err) {
+      console.log('Cannot update order status', err)
+    }
   }
 
   function statusColor(status) {
     switch (status) {
-      case 'reject':
-        status = '#ff0a50'
-        break
+      case 'Rejected':
+        return '#ff0a50'
 
-      case 'aprouve':
-        status = '#1DBF73'
-        break
+      case 'Approved':
+        return '#1DBF73'
 
       case 'Pending':
-        status = 'var(--clr-gray-hov)'
-        break
-    }
+        return '#d96516'
 
-    return status
+      default:
+        return 'transparent'
+    }
   }
 
   if (!orders) return <p>No orders to show</p>
+
   return (
     <section className="order-container">
       <h1 className="seller-title">Manage Orders</h1>
@@ -66,13 +64,13 @@ export function Orders() {
           </button>
           <button
             className={orderFilter === 'complated' ? 'black-color' : ''}
-            onClick={() => setOrderFilter('complated')}
+            onClick={() => setOrderFilter('completed')}
           >
             COMPLATED
           </button>
           <button
             className={orderFilter === 'incomplated' ? 'black-color' : ''}
-            onClick={() => setOrderFilter('incomplated')}
+            onClick={() => setOrderFilter('incompleted')}
           >
             INCOMPLATED
           </button>
@@ -122,17 +120,41 @@ export function Orders() {
                   {getFutureDate(order.createdAt, order.package.deliveryTime)}
                 </p>
 
-                <p className="flex">
-                  <img className="order-shekel" src="icons/shekel-icon.png" />
-                  {order.package.price}
+                <p className="order-price">
+                  <img
+                    className="order-shekel"
+                    src="icons/shekel-icon.png"
+                    alt=""
+                  />
+                  {order.totalPrice}
                 </p>
 
                 <p
-                  style={{ backgroundColor: statusColor(order.status) }}
+                  style={{ backgroundColor: statusColor(order?.status) }}
                   className="order-status"
                 >
-                  {order.status}
+                  {order?.status}
                 </p>
+
+                <div className="order-list-btns-div">
+                  {order.status === 'Pending' && (
+                    <>
+                      <button
+                        className="approve-btn"
+                        onClick={() => updateStatus(order, 'Approved')}
+                      >
+                        Approve
+                      </button>
+
+                      <button
+                        className="reject-btn"
+                        onClick={() => updateStatus(order, 'Rejected')}
+                      >
+                        Reject
+                      </button>
+                    </>
+                  )}
+                </div>
                 {/* <div className="order-list-btns-div">
                  <button className="seller-delete-button">Delete</button> */}
                 {/* <button
