@@ -3,6 +3,7 @@
     "_id": "g117",
     "title": "I will compose original music for your video",
     "price": 50,
+    "about": "Welcome! I create original music tailored to your video, game, presentation, or creative project. Every composition is built around your vision, preferred mood, and target audience. Whether you need emotional piano melodies, cinematic soundtracks, energetic electronic music, or relaxing background tracks, I will help bring your ideas to life. My goal is to create music that enhances your content and makes it more memorable. Please share your references and project details before ordering so we can choose the right creative direction.",
     "owner": {
       "_id": "u117",
       "fullName": "Grace Miller",
@@ -53,6 +54,7 @@
     "_id": "g102",
     "title": "I will create a modern website design",
     "price": 35,
+    "about": "Looking for a modern website design that makes your business stand out? I create clean, attractive, and user-friendly website designs tailored to your brand and goals. I pay attention to typography, colors, spacing, and navigation to ensure every element works together. Whether you need a landing page, business website, or a complete multi-page design, I focus on creating a professional experience that visitors can easily understand and navigate. Let's turn your ideas into a website design that represents your business.",
     "owner": {
       "_id": "u102",
       "fullName": "Maya Smith",
@@ -114,6 +116,7 @@
     "_id": "g105",
     "title": "I will illustrate a custom character",
     "price": 52,
+    "about": "Need a unique character illustration for your project? I create custom characters based on your ideas, references, and preferred artistic style. Whether you need artwork for a game, book, social media profile, personal project, or brand identity, I will work to bring your concept to life. I pay attention to character details, colors, expressions, clothing, and overall personality. Every illustration is created with your vision in mind. Share your references and ideas, and let's create a character that stands out.",
     "owner": {
       "_id": "u105",
       "fullName": "Noah Kim",
@@ -175,6 +178,7 @@
     "_id": "g110",
     "title": "I will compose original background music",
     "price": 48,
+    "about": "Music plays an important role in creating the right atmosphere. I compose original background music designed to complement your videos, presentations, advertisements, podcasts, or creative projects. Whether you need something calm and emotional, uplifting and inspiring, or energetic and cinematic, I will tailor the composition to your content. I focus on creating music that supports your message without distracting from it. Tell me about your project, preferred style, and references, and I will help you find the perfect musical direction.",
     "owner": {
       "_id": "u110",
       "fullName": "Olivia Wilson",
@@ -236,6 +240,7 @@
     "_id": "g113",
     "title": "I will edit short videos for social media",
     "price": 28,
+    "about": "Want your short videos to capture attention and keep viewers watching? I provide professional video editing for Instagram Reels, TikTok, YouTube Shorts, and other social media platforms. My editing focuses on engaging pacing, clean transitions, captions, and visual details that make your content more appealing. Whether you create educational videos, promotional content, entertaining clips, or personal posts, I will adapt the editing style to your needs. Send me your footage and ideas, and let's create videos ready to publish.",
     "owner": {
       "_id": "u113",
       "fullName": "Chloe Bennett",
@@ -286,6 +291,7 @@
     "_id": "g116",
     "title": "I will translate your content into French",
     "price": 19,
+    "about": "Need accurate and natural French translation? I will translate your content while preserving its original meaning, tone, and context. I can help with website content, articles, product descriptions, business documents, emails, and other written materials. My focus is on producing clear, natural French rather than a literal word-for-word translation. I pay attention to grammar, vocabulary, and consistency to ensure your message reaches its intended audience. Please provide your text and any specific terminology or style preferences before ordering.",
     "owner": {
       "_id": "u116",
       "fullName": "Étienne Moreau",
@@ -336,6 +342,7 @@
     "_id": "g118",
     "title": "I will customize your WordPress website",
     "price": 60,
+    "about": "Is your WordPress website ready for an upgrade? I can help customize your existing website to better match your brand, business needs, and personal preferences. Whether you need layout improvements, new sections, styling changes, navigation adjustments, or additional functionality, I will work with your requirements to create a more professional result. I focus on responsive layouts, clean design, and a smooth user experience across devices. Share your website and explain what you would like to improve, and we can get started.",
     "owner": {
       "_id": "u118",
       "fullName": "Ravi Shah",
@@ -386,6 +393,7 @@
     "_id": "g120",
     "title": "I will develop a responsive business website",
     "price": 70,
+    "about": "Your website is often the first impression customers have of your business. I will develop a responsive business website that presents your services professionally and helps visitors understand what you offer. The website will be organized around your goals, audience, and content, with clear navigation and a consistent design. Whether you need a company homepage, service pages, contact section, or a complete business website, I focus on usability and a polished appearance. Let's build an online presence that supports your business.",
     "owner": {
       "_id": "u120",
       "fullName": "Oliver Chen",
@@ -436,6 +444,7 @@
     "_id": "g106",
     "title": "I will record a professional voiceover",
     "price": 30,
+    "about": "Looking for a professional voiceover for your project? I can record clear and natural audio for videos, advertisements, presentations, tutorials, and other creative content. I will follow your script and instructions to deliver the tone and style you need. Whether you prefer a warm and friendly voice, confident commercial delivery, or calm informative narration, I will adapt to your project. My goal is to make your message easy to understand and engaging for your audience. Please provide your script and any voice references before ordering.",
     "owner": {
       "_id": "u106",
       "fullName": "Sofia Garcia",
@@ -497,6 +506,7 @@
     "_id": "g107",
     "title": "I will build a custom WordPress website",
     "price": 55,
+    "about": "I build custom WordPress websites designed around your brand, content, and business goals. Whether you need a company website, personal portfolio, landing page, or online presence for your services, I will create a structured and responsive solution. I focus on attractive layouts, clear navigation, and a consistent visual style that makes your website easy to use. Every project is approached with attention to detail and the needs of your audience. Share your ideas and requirements, and let's create a website that represents your brand.",
     "owner": {
       "_id": "u107",
       "fullName": "Ethan Brown",
@@ -558,6 +568,7 @@
     "_id": "g111",
     "title": "I will build a custom portfolio website",
     "price": 45,
+    "about": "A professional portfolio is a great way to showcase your work and attract new opportunities. I will create a responsive portfolio website that presents your skills, experience, and projects in a clear and engaging way. Whether you are a designer, developer, photographer, or another creative professional, I will tailor the design to your personal identity. I focus on organized content, attractive layouts, and smooth navigation across desktop and mobile devices. Let's build a portfolio that helps you make a strong first impression.",
     "owner": {
       "_id": "u111",
       "fullName": "Amira Hassan",
@@ -608,6 +619,7 @@
     "_id": "g114",
     "title": "I will record a clear professional voiceover",
     "price": 32,
+    "about": "I provide professional voiceover recordings for videos, presentations, advertisements, online courses, and other media projects. I will work with your script and instructions to create a clear, natural, and engaging narration. Whether you need a friendly conversational tone, confident promotional delivery, or straightforward informative voiceover, I will adapt my performance to your requirements. I aim to deliver audio that communicates your message effectively and fits the style of your project. Please share your script and preferred delivery style before ordering.",
     "owner": {
       "_id": "u114",
       "fullName": "Marcus Lee",
@@ -658,6 +670,7 @@
     "_id": "g103",
     "title": "I will edit your videos professionally",
     "price": 25,
+    "about": "Need your footage turned into a polished and engaging video? I offer professional video editing for social media, business presentations, promotional campaigns, and personal projects. I can help organize your clips, remove unnecessary scenes, improve pacing, and add transitions to create a smooth final result. My focus is on making your video clear, visually appealing, and suitable for your intended audience. Whether you have a specific editing style in mind or need creative guidance, I will work with your vision to bring your content together.",
     "owner": {
       "_id": "u103",
       "fullName": "Liam Jones",
@@ -719,6 +732,7 @@
     "_id": "g109",
     "title": "I will translate English to French",
     "price": 20,
+    "about": "I will translate your English content into natural and accurate French, making sure your original message and tone are preserved. I can work with website pages, articles, product descriptions, business documents, emails, and general written materials. My approach focuses on readability, correct grammar, and appropriate vocabulary so your content sounds natural to French-speaking readers. Whether your text is formal, conversational, or promotional, I will adapt the translation to its purpose. Please provide your document and any special terminology or preferences before placing an order.",
     "owner": {
       "_id": "u109",
       "fullName": "Lucas Martin",
@@ -780,6 +794,7 @@
     "_id": "g112",
     "title": "I will write engaging blog posts",
     "price": 22,
+    "about": "Need interesting and informative content for your website or blog? I write original blog posts designed to engage readers and communicate your ideas clearly. I can cover business topics, technology, lifestyle, educational subjects, and many other areas. Each article is organized with a clear structure, informative paragraphs, and a writing style suited to your audience. I focus on making information easy to understand while keeping readers interested. Share your topic, target audience, and preferred tone, and I will create content tailored to your needs.",
     "owner": {
       "_id": "u112",
       "fullName": "Daniel Foster",
@@ -830,6 +845,7 @@
     "_id": "g119",
     "title": "I will plan social media content for your brand",
     "price": 27,
+    "about": "Building a consistent social media presence takes planning and fresh ideas. I will create a practical content plan tailored to your brand, audience, and marketing goals. The plan can include post ideas, content themes, suggested topics, and recommendations for different social media platforms. Whether you want to promote your services, increase brand awareness, or keep your audience engaged, I will help organize your content strategy. Tell me about your business and the platforms you use, and let's create a plan that makes content creation easier.",
     "owner": {
       "_id": "u119",
       "fullName": "Zara Ahmed",
@@ -880,6 +896,7 @@
     "_id": "g104",
     "title": "I will write SEO-friendly articles",
     "price": 18,
+    "about": "Looking for well-written articles that are also optimized for search engines? I create original SEO-friendly content designed to provide useful information and improve your website's content strategy. Each article is organized with relevant headings, natural keyword placement, and readable paragraphs. I focus on writing for real people rather than simply filling text with keywords. Whether you need blog posts, informational articles, or business content, I will adapt the writing style to your topic and audience. Share your keywords and requirements, and let's create valuable content for your website.",
     "owner": {
       "_id": "u104",
       "fullName": "Ava Patel",
@@ -941,6 +958,7 @@
     "_id": "g115",
     "title": "I will create a custom logo for your business",
     "price": 24,
+    "about": "Your logo is an important part of your brand identity. I will create a custom logo designed to represent your business, project, or personal brand. The design process takes into account your target audience, preferred colors, visual references, and the message you want to communicate. Whether you prefer a clean minimalist look, a modern design, or something more creative, I will work toward a distinctive and recognizable result. Share your ideas and inspiration, and let's create a logo that gives your brand a professional appearance.",
     "owner": {
       "_id": "u115",
       "fullName": "Nina Petrova",
@@ -991,6 +1009,7 @@
     "_id": "g108",
     "title": "I will create social media graphics",
     "price": 16,
+    "about": "Strong social media visuals help your brand stand out and communicate more effectively. I create custom graphics for social media posts, stories, promotions, announcements, and marketing campaigns. Each design is tailored to your brand's colors, typography, message, and target audience. Whether you need one graphic or a coordinated collection of visuals, I focus on creating attractive and consistent designs that are ready to publish. Share your content, preferred style, and platform requirements, and I will create graphics that fit your online presence.",
     "owner": {
       "_id": "u108",
       "fullName": "Isabella Chen",
@@ -1052,6 +1071,7 @@
     "_id": "g101",
     "title": "I will do programming of llm ai desktop application or bot",
     "price": 12.16,
+    "about": "Looking for a developer to bring your AI idea to life? I build custom desktop applications and bots powered by large language models (LLMs), tailored to your workflow and your business.Whether you need a smart chatbot, a desktop assistant, or an app that connects to OpenAI, Claude, or open-source models, I deliver clean, well-documented code that is easy to run and extend.What you get:A working LLM-powered desktop app or bot.Integration with the AI model of your choice.Clean, commented source code.Setup instructions and support after delivery.Send me a message with your idea before ordering, and we'll agree on the best package together. Let's build something smart!",
     "owner": {
       "_id": "u101",
       "fullName": "Dudu Da",

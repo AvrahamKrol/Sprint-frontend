@@ -158,6 +158,18 @@
     }
   }
 
+  .gig-about {
+    width: 100%;
+    padding-inline: 12px;
+    padding-block: 24px;
+
+    & p {
+      font-size: 24px;
+      font-weight: 200;
+      line-height: 40px;
+    }
+  }
+
   .details-sidebar {
     grid-column: 2;
     border: 1px solid #dbdbdb;
