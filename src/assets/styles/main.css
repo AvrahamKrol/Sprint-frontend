@@ -36,5 +36,5 @@
 @import "cmps/gig/AddGig";
 @import "cmps/gig/GigOrder";
 
-@import "cmps/order/Orders";
+/* @import "cmps/order/Orders"; */
 @import "cmps/order/BuyerOrders";

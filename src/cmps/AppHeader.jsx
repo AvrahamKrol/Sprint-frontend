@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
@@ -7,7 +7,7 @@ import { setFilterBy } from '../store/actions/gig.actions'
 import { logout } from '../store/actions/user.actions'
 import { setSellerCategory } from '../store/actions/menu.action'
 
-import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+import { showErrorMsg } from '../services/event-bus.service'
 import { useHeroVisible } from '../customHooks/useHeroVisible.js'
 import { GigFilter } from './GigFilter'
 import { AuthModal } from './AuthModal'
@@ -17,16 +17,35 @@ export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const [modalMode, setModalMode] = useState(null)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
-  const isHome = pathname === '/'
+  const menuRef = useRef(null)
 
-  const [page, setPage] = useState(pathname)
+  const isHome = pathname === '/'
+  const isSellerArea = pathname.startsWith('/seller') || pathname === '/addGig'
+
   const isHeroSearchVisible = useHeroVisible(isHome)
 
   const showHeaderSearch = !isHome || !isHeroSearchVisible
+
+  const userInitial = user?.fullName?.trim()?.charAt(0)?.toUpperCase() || '?'
+
+  useEffect(() => {
+    function handleClickOutside(ev) {
+      if (menuRef.current && !menuRef.current.contains(ev.target)) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
 
   function onSetFilterBy(filter) {
     if (filter.txt === filterBy.txt) return
@@ -39,20 +58,27 @@ export function AppHeader() {
     try {
       await logout()
       navigate('/')
-      showSuccessMsg('Bye now')
+      setIsMenuOpen(false)
     } catch (err) {
       showErrorMsg('Cannot logout')
     }
   }
 
-  function onSellerBtn() {
-    setPage('/seller')
-    navigate('/seller')
+  function onSwitchMode() {
+    setIsMenuOpen(false)
+
+    if (isSellerArea) {
+      navigate('/gig')
+    } else {
+      navigate('/seller')
+    }
   }
 
-  function onClientBtn() {
-    setPage('/orders')
-    navigate('/orders')
+  function onOrdersClick() {
+    if (!isSellerArea) {
+      setSellerCategory('orders')
+      navigate('/orders')
+    }
   }
 
   function onCategory(category) {
@@ -65,32 +91,20 @@ export function AppHeader() {
       className={`app-header full ${isHome ? 'sticky' : 'border-bottom'}`}
     >
       <div className="header-content">
-        {page !== '/seller' && page !== '/addGig' && (
+        {!isSellerArea && (
           <NavLink
             to={user ? '/gig' : '/'}
-            className="logo"
             onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
           >
-            <img
-              className="logo logo-img"
-              src="/img/logo.png"
-              alt="logo image"
-            />
+            <img className="logo-img" src="/img/logo.png" alt="logo image" />
           </NavLink>
         )}
-        {showHeaderSearch && page !== '/seller' && page !== '/addGig' && (
+        {showHeaderSearch && !isSellerArea && (
           <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
         )}
 
-        {user && (page === '/seller' || page === '/addGig') && (
+        {user && isSellerArea && (
           <div className="flex">
-            <NavLink to="/" className="logo">
-              <img
-                className="logo logo-img"
-                src="/img/logo.png"
-                alt="logo image"
-              />
-            </NavLink>
             <button className="header-btn" onClick={() => onCategory('orders')}>
               Orders
             </button>
@@ -101,18 +115,6 @@ export function AppHeader() {
         )}
 
         <div className="header-right">
-          {user && (page === '/seller' || page === '/addGig') && (
-            <button className="header-btn" onClick={onClientBtn}>
-              Switch to Buying
-            </button>
-          )}
-
-          {user && page !== '/seller' && page !== '/addGig' && (
-            <button className="header-btn" onClick={onSellerBtn}>
-              Become a Seller
-            </button>
-          )}
-
           {!user && (
             <div className="auth-actions">
               <button
@@ -132,9 +134,45 @@ export function AppHeader() {
 
           {user && (
             <div className="auth-actions">
-              <button className="signin-link" onClick={onLogout}>
-                Logout
-              </button>
+              {!isSellerArea && (
+                <button className="orders-link" onClick={onOrdersClick}>
+                  Orders
+                </button>
+              )}
+              <div className="user-menu" ref={menuRef}>
+                <button
+                  className="user-avatar"
+                  onClick={() => setIsMenuOpen((prev) => !prev)}
+                >
+                  {user.imgUrl ? (
+                    <img src={user.imgUrl} alt="User avatar" />
+                  ) : (
+                    <span>{userInitial}</span>
+                  )}
+                </button>
+
+                {isMenuOpen && (
+                  <div className="user-dropdown">
+                    <h4>{user?.fullName}</h4>
+                    <p>{user?.username}</p>
+                    <button className="mode" onClick={onSwitchMode}>
+                      {!isSellerArea ? 'Switch to Selling' : 'Switch to Buying'}
+                    </button>
+
+                    <div className="dropdown-divider" />
+
+                    <button className="signout-container" onClick={onLogout}>
+                      <span>
+                        <img
+                          src="/icons/signout-icon.svg"
+                          alt="sign out icon"
+                        />
+                      </span>
+                      Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
