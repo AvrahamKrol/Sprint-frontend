@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
   if (!gigPackage) return
 
+  console.log(gigPackage)
+
   const [quantity, setQuantity] = useState(1)
 
   const total = gigPackage.price * quantity
@@ -48,7 +50,10 @@ export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
           <section className="order-package">
             <div className="order-package-top">
               <h3>{gigPackage.title}</h3>
-              <span>₪{gigPackage.price.toLocaleString()}</span>
+              <div className="package-price">
+                <span className="currency">₪</span>
+                <span>{total.toLocaleString()}</span>
+              </div>
             </div>
 
             <p>
@@ -80,20 +85,31 @@ export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
             <hr />
 
             <ul>
-              <li>▣ {gigPackage.title} package</li>
               <li>
-                ◷{' '}
-                {/* {isExtraFast ? extraFast.deliveryTime : gigPackage.deliveryTime}{' '} */}
-                delivery
+                <span>
+                  <img src="/icons/package-icon.svg" alt="package icon" />{' '}
+                </span>
+                {gigPackage.title} package
               </li>
-              <li>↻ {gigPackage.revisions} revisions</li>
+              <li>
+                <span>
+                  <img src="/icons/time-icon.svg" alt="delivery icon" />
+                </span>{' '}
+                <span>{gigPackage.deliveryTime}-day delivery</span>
+              </li>
+              <li>
+                <span>
+                  <img src="/icons/revision-icon.svg" alt="revision icon" />
+                </span>{' '}
+                {gigPackage.revisions} revisions
+              </li>
             </ul>
           </section>
         </main>
 
         <footer className="order-drawer-footer">
           <button onClick={handleContinue}>
-            Continue (₪{total.toLocaleString()})
+            Continue <span>(₪{total.toLocaleString()})</span>
           </button>
           <p>You won’t be charged yet</p>
         </footer>

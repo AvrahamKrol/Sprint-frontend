@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import time from '../../public/icons/time-icon.svg'
 import revision from '../../public/icons/revision-icon.svg'
+import { formatPrice } from '../helpers/formatTime'
 
 export function GigPackages({
   packages = [],
@@ -34,7 +35,10 @@ export function GigPackages({
       <div className="package-content">
         <h3>{`${currentPackage.title} Starts At`}</h3>
         <div className="package-price-container">
-          <h3>₪{currentPackage.price}</h3>
+          <h3>
+            <span>₪</span>
+            {formatPrice(currentPackage.price)}
+          </h3>
           <p>Includes taxes and service fees</p>
         </div>
 

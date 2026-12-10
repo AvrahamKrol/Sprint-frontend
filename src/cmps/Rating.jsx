@@ -1,7 +1,7 @@
 import { makeId } from '../services/util.service'
 
 const Star = ({ fill, id }) => (
-  <svg viewBox="0 0 16 16" width="16" height="16">
+  <svg viewBox="0 0 16 16" width="15" height="14">
     <defs>
       <linearGradient id={id}>
         <stop offset={`${fill * 100}%`} className="star-filled" />
