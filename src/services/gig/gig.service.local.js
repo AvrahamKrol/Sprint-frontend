@@ -28,13 +28,14 @@ export const gigService = {
 }
 window.cs = gigService
 
-async function query(filterBy = { txt: '', minPrice: 0 }) {
+async function query(filterBy = { txt: ''}) {
+
   var gigs = await storageService.query(STORAGE_KEY)
   if (!gigs || !gigs.length) {
     gigs = _createGigs(data)
   }
 
-  const { txt, minPrice, tag } = filterBy
+  const { txt, tag, budget, deliveryTime, sortBy } = filterBy
 
   if (txt) {
     const words = txt.trim().toLowerCase().split(/\s+/)
@@ -53,9 +54,9 @@ async function query(filterBy = { txt: '', minPrice: 0 }) {
     })
   }
 
-  if (minPrice) {
-    gigs = gigs.filter((gig) => gig.price >= minPrice)
-  }
+  // if (budget) {
+  //   gigs = gigs.filter((gig) => gig.price >= minPrice)
+  // }
 
   if (tag) {
     gigs = gigs.filter((gig) => gig.tags.includes(tag))

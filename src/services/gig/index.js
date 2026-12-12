@@ -17,8 +17,10 @@ function getEmptyGig() {
 function getDefaultFilter() {
   return {
     txt: '',
-    minPrise: '',
-    tag:''
+    budget: '',
+    deliveryTime: '',
+    tag:'',
+    sortBy:'',
   }
 }
 

@@ -1,4 +1,5 @@
 import {useEffect, useRef} from 'react'
+import { setFilterBy } from '../store/actions/gig.actions'
 
 
 import { GigPreview } from './GigPreview'
@@ -6,26 +7,13 @@ import { GigPreview } from './GigPreview'
 
 export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
 
-const selectRef1 = useRef(null)
-const selectRef2 = useRef(null)
 
-useEffect(() => {
-  [selectRef1, selectRef2].forEach((ref) => {
-    const select = ref.current
-    if (!select) return
+   function handelListFilter({target}){
+      const { name, value } = target
+      
+      setFilterBy(({...filterBy,[name]:value}))
+   }
 
-    const option = select.options[0]
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')
-
-    ctx.font = getComputedStyle(select).font
-
-    const width = ctx.measureText(option.text).width
-
-    select.style.width = `${width}px`
-  })
-}, [])
-  
    function shouldShowActionBtns(gig) {
     // const user = userService.getLoggedinUser()
 
@@ -46,12 +34,16 @@ useEffect(() => {
 
       <label className='filter-label' htmlFor="select-budget"> 
 
-      <select ref={selectRef1} defaultValue = "" className='filter-select' id='select-budget'>
+      <select defaultValue = "" className='filter-select' name='budget'
+      id='select-budget' onChange={handelListFilter}>
+
         <option value = "" disabled hidden>Budget</option>
         <option value="value">Value</option>
         <option value="mid-range">Mid-range</option>
         <option value="high-end">High-end</option>
         <option value="custom">Custom</option>
+        <option value="">All Price</option>
+
       </select>
 
       <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
@@ -60,15 +52,16 @@ useEffect(() => {
       
       <label  className='filter-label' htmlFor="select-delivery"> 
 
-      <select ref={selectRef2} defaultValue = "" className='filter-select' id='select-delivery'>
+      <select defaultValue = "" className='filter-select' name='deliveryTime'
+      id='select-delivery'  onChange={handelListFilter}>
         <option value = "" disabled hidden>Delivery Time</option>
-        <option value="">Express 24H</option>
-        <option value="">up to 3 days</option>
-        <option value="">up to 7 days</option>
-        <option value="">More than 7 days</option>
+        <option value="expres">Express 24H</option>
+        <option value="3 days">up to 3 days</option>
+        <option value="7 days">up to 7 days</option>
+        <option value="more 7 days">Any Time</option>
       </select>
 
-      <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
+      <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" />
       
       </label> 
       </div>
@@ -76,9 +69,11 @@ useEffect(() => {
       <div className='sort-container'>
         <span>Sort by:</span>
 
-      <label  className='filter-label sort-label' htmlFor="sort-select"> 
-      <select className='filter-select' id='sort-select'>
-        <option>Best Selling</option>
+      <label className='filter-label sort-label' htmlFor="sort-select"> 
+      <select className='filter-select' id='sort-select' name='sortBy' onChange={handelListFilter}>
+        <option value="new">Most Rated Gigs</option>
+        <option value="high-to-low">Price High to Low</option>
+        <option value="low-to-high">price Low to High</option>
       </select>
       <img style={{height: '20px',width: '20px'}} src="/icons/arrow-down.png" alt="" />
       </label> 

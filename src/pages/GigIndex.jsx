@@ -14,7 +14,6 @@ import {
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
 import { GigList } from '../cmps/GigList'
-//import { GigFilter } from '../cmps/GigFilter'
 import { Categories } from '../cmps/Categories'
 import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
 
@@ -28,8 +27,6 @@ export function GigIndex() {
 
   const [params, setParams] = useSearchParams()
   
-  console.log('F-G',filterBy)
-
   useEffect(() => {
     const { txt, tag, minPrice } = pullParams()
     if (txt || tag || minPrice) {
@@ -91,8 +88,6 @@ export function GigIndex() {
     <section className="gig-index full">
 
       <Categories filterBy={filterBy} />
-
-      {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
       {/* {loggedInUser && !filterBy.tag && <UserPreviewGigs
         gigs={gigs}

@@ -8,10 +8,12 @@ export const SET_FILTER_BY = 'SET_FILTER_BY'
 export const UPDATE_GIG = 'UPDATE_GIG'
 export const ADD_GIG_MSG = 'ADD_GIG_MSG'
 
+import { gigService } from "../../services/gig"
+
 const initialState = {
   gigs: [],
   gig: null,
-  filterBy: { txt: '', tag: '', minPrice: 0 },
+  filterBy: gigService.getDefaultFilter(),
 }
 
 export function gigReducer(state = initialState, action) {
