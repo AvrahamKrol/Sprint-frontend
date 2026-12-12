@@ -1,0 +1,236 @@
+.buyer-orders-page {
+  width: 100%;
+  padding-block: 40px 64px;
+  color: #222325;
+
+  .orders-header {
+    margin-block-end: 32px;
+
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 12px 0 0;
+      font-size: 1.125rem;
+      color: #62646a;
+    }
+  }
+
+  .orders-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-end: 28px;
+
+    button {
+      padding: 10px 22px;
+      border: 1px solid #dadbdd;
+      border-radius: 30px;
+      background: white;
+      color: #404145;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+
+      &:hover {
+        border-color: #222325;
+      }
+
+      &.active {
+        background: #222325;
+        border-color: #222325;
+        color: white;
+      }
+    }
+  }
+
+  .orders-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .buyer-order-card {
+    display: grid;
+    grid-template-columns: 190px minmax(180px, 1.5fr) minmax(110px, 0.7fr) minmax(120px, 0.8fr);
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #e4e5e7;
+    border-radius: 12px;
+    background: white;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
+    }
+  }
+
+  .order-gig-image {
+    width: 100%;
+    aspect-ratio: 1.4 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f5f5f5;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .order-gig-info {
+    min-width: 0;
+
+    .order-seller {
+      display: block;
+      margin-block-end: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #62646a;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.125rem;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .order-date {
+      font-size: 0.875rem;
+      color: #74767e;
+    }
+  }
+
+  .order-price {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    strong {
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+
+    span {
+      font-size: 0.875rem;
+      color: #74767e;
+    }
+  }
+
+  .order-status {
+    display: flex;
+    justify-content: center;
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+
+      &::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        margin-inline-end: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      &.approved {
+        color: #16833b;
+        background: #e8f7ec;
+      }
+
+      &.pending {
+        color: #d96516;
+        background: #fff0e3;
+      }
+
+      &.rejected {
+        color: #d62828;
+        background: #fdeaea;
+      }
+    }
+  }
+
+  .orders-empty {
+    padding: 64px 20px;
+    text-align: center;
+    border: 1px solid #e4e5e7;
+    border-radius: 12px;
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin: 0;
+      color: #74767e;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .buyer-order-card {
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .order-price,
+    .order-status {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+
+    .order-price {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    padding-block-start: 24px;
+
+    .orders-header {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .orders-filters {
+      gap: 8px;
+
+      button {
+        padding: 8px 14px;
+        font-size: 0.875rem;
+      }
+    }
+
+    .buyer-order-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .order-gig-image {
+      aspect-ratio: 16 / 9;
+    }
+
+    .order-price,
+    .order-status {
+      grid-column: 1;
+    }
+  }
+}

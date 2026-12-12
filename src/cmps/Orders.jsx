@@ -1,100 +1,163 @@
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 
-import { orderService } from '../services/order/order.service.local'
+import { loadOrders, updateOrder } from '../store/actions/order.actions'
 import { getFutureDate } from '../services/util.service'
 
 export function Orders() {
- const [orders, setOrders] = useState()
- const loggedInUser = useSelector((storeState) => storeState.userModule.user)
- const [orderFilter, setOrderFilter] = useState('active') 
- 
- console.log('O',orders)
+  const orders = useSelector((storeState) => storeState.orderModule.orders)
+  const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  const [orderFilter, setOrderFilter] = useState('active')
+
   useEffect(() => {
     loadOrders()
-  },[])
-
-  async function loadOrders() {
-    const qOrders = await orderService.query()
-
-    setOrders(qOrders)
-  }
+  }, [])
 
   async function updateStatus(order, status) {
-    const orderToUpdate = await orderService.getById(order._id)
-    orderToUpdate.status = status
-    //console.log('O_U', orderToUpdate)
-    orderService.update(orderToUpdate)
+    try {
+      const updatedOrder = {
+        ...order,
+        status,
+      }
+
+      await updateOrder(updatedOrder)
+    } catch (err) {
+      console.log('Cannot update order status', err)
+    }
   }
 
   function statusColor(status) {
     switch (status) {
-      case 'reject':
-        status = '#ff0a50'
-        break
+      case 'Rejected':
+        return '#ff0a50'
 
-      case 'aprouve':
-        status = '#1DBF73'
-        break
+      case 'Approved':
+        return '#1DBF73'
 
       case 'Pending':
-        status = 'var(--clr-gray-hov)'
-        break
-    }
+        return '#d96516'
 
-    return status
+      default:
+        return 'transparent'
+    }
   }
 
   if (!orders) return <p>No orders to show</p>
+
   return (
-    <section className='order-container'>
+    <section className="order-container">
       <h1 className="seller-title">Manage Orders</h1>
 
       <div className="seller-btns">
-              <div className="seller-btns-left">
-              <button className={orderFilter === 'active' ? 'black-color' : ''} onClick={() => setOrderFilter('active')}>ACTIVE</button>
-              <button className={orderFilter === 'late' ? 'black-color' : ''} onClick={() => setOrderFilter('late')}>LATE</button>
-              <button className={orderFilter === 'complated' ? 'black-color' : ''} onClick={() => setOrderFilter('complated')}>COMPLATED</button>
-              <button className={orderFilter === 'incomplated' ? 'black-color' : ''} onClick={() => setOrderFilter('incomplated')}>INCOMPLATED</button>
-              <button className={orderFilter === 'deleted' ? 'black-color' : ''} onClick={() => setOrderFilter('deleted')}>CANCELED</button>
-              <button className={orderFilter === 'stared' ? 'black-color' : ''} onClick={() => setOrderFilter('stared')}>STARED</button>
-              </div>    
+        <div className="seller-btns-left">
+          <button
+            className={orderFilter === 'active' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('active')}
+          >
+            ACTIVE
+          </button>
+          <button
+            className={orderFilter === 'late' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('late')}
+          >
+            LATE
+          </button>
+          <button
+            className={orderFilter === 'complated' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('completed')}
+          >
+            COMPLATED
+          </button>
+          <button
+            className={orderFilter === 'incomplated' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('incompleted')}
+          >
+            INCOMPLATED
+          </button>
+          <button
+            className={orderFilter === 'deleted' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('deleted')}
+          >
+            CANCELED
+          </button>
+          <button
+            className={orderFilter === 'stared' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('stared')}
+          >
+            STARED
+          </button>
+        </div>
       </div>
 
       <ul className="seller-list">
-        <li className="seller-list-title">{orderFilter.toUpperCase() +' '}ORDERS</li>
-        <li className="seller-li order-li">
-        <p>CLINT NAME</p>
-        <p>GIG</p>
-        <p>DUE DATE</p>
-        <p>PRICE</p>
-        <p>STATUS</p>
+        <li className="seller-list-title">
+          {orderFilter.toUpperCase() + ' '}ORDERS
         </li>
-        
-        {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
-          return (
-            <li key={order._id} className="order-li">
-              
-              <div className="clint-name-div">
-                <img className='order-user-img' 
-                src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"/>
-                
-                <p>{order.buyer.fullName}</p>
-              </div>
+        <li className="seller-li order-li">
+          <p>CLINT NAME</p>
+          <p>GIG</p>
+          <p>DUE DATE</p>
+          <p>PRICE</p>
+          <p>STATUS</p>
+        </li>
 
-              <p>{order.gig.name}</p>
-              <p>{getFutureDate(order.createdAt,order.package.deliveryTime)}</p>
+        {orders
+          .filter((order) => order.seller.id === loggedInUser?._id)
+          .map((order) => {
+            return (
+              <li key={order._id} className="order-li">
+                <div className="clint-name-div">
+                  <img
+                    className="order-user-img"
+                    src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"
+                  />
 
-              <p className='flex'>
-                <img className='order-shekel' src="icons/shekel-icon.png" />
-                {order.package.price}</p>
+                  <p>{order.buyer.fullName}</p>
+                </div>
 
-              <p style={{backgroundColor: statusColor(order.status)}} className='order-status'>
-                {order.status}
-              </p>
-              {/* <div className="order-list-btns-div">
+                <p>{order.gig.name}</p>
+                <p>
+                  {getFutureDate(order.createdAt, order.package.deliveryTime)}
+                </p>
+
+                <p className="order-price">
+                  <img
+                    className="order-shekel"
+                    src="icons/shekel-icon.png"
+                    alt=""
+                  />
+                  {order.totalPrice}
+                </p>
+
+                <p
+                  style={{ backgroundColor: statusColor(order?.status) }}
+                  className="order-status"
+                >
+                  {order?.status}
+                </p>
+
+                <div className="order-list-btns-div">
+                  {order.status === 'Pending' && (
+                    <>
+                      <button
+                        className="approve-btn"
+                        onClick={() => updateStatus(order, 'Approved')}
+                      >
+                        Approve
+                      </button>
+
+                      <button
+                        className="reject-btn"
+                        onClick={() => updateStatus(order, 'Rejected')}
+                      >
+                        Reject
+                      </button>
+                    </>
+                  )}
+                </div>
+                {/* <div className="order-list-btns-div">
                  <button className="seller-delete-button">Delete</button> */}
-                 {/* <button
+                {/* <button
                   style={{ backgroundColor: '#25cd25' }}
                   onClick={() => updateStatus(order, 'aprouve')}
                   >
@@ -106,13 +169,13 @@ export function Orders() {
                   >
                   Reject
                   </button>  */}
-               {/* </div> */}
-            </li>
-        )})}
-    </ul>
+                {/* </div> */}
+              </li>
+            )
+          })}
+      </ul>
 
-    
-        {/* {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
+      {/* {orders.filter(order => order.seller.id === loggedInUser._id).map((order) => {
           return (
             <li key={order._id} className="order">
               <div className="clint-name-div">
@@ -127,7 +190,7 @@ export function Orders() {
               <p>{order.package.price}</p>
               <div className="order-list-btns-div">
                  <button className="seller-gigs-delete-button">Delete</button> */}
-                {/* <button
+      {/* <button
                   style={{ backgroundColor: '#25cd25' }}
                   onClick={() => updateStatus(order, 'aprouve')}
                 >
@@ -139,7 +202,7 @@ export function Orders() {
                 >
                   Reject
                 </button> */}
-              {/* </div>
+      {/* </div>
             </li>
           )
         })}

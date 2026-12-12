@@ -1,7 +1,12 @@
 import data from '../../../data/gigs-data.json'
 
 import { storageService } from '../async-storage.service'
-import { makeId, saveToStorage, getRandomIntInclusive } from '../util.service'
+import {
+  makeId,
+  saveToStorage,
+  getRandomIntInclusive,
+  makeLorem,
+} from '../util.service'
 import { userService } from '../user'
 
 const STORAGE_KEY = 'gig'
@@ -89,6 +94,7 @@ async function save(gig) {
       title: gig.title,
       description: gig.description,
       price: gig.price,
+      about: makeLorem(200),
       owner: {
         _id: owner._id,
         fullName: owner.fullName,
@@ -99,12 +105,12 @@ async function save(gig) {
       likedByUsers: [],
       imgUrls: [
         gig.imgUrl ||
-        'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
+          'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795425035/36f2c80749eb69bc80aca7bb9c76b41f8dc589cc.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp',
         'https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp',
       ],
       tags: gig.tags || [],
-      packages: _createPackages(gig.price,gig.description),
+      packages: _createPackages(gig.price, gig.description),
     }
 
     savedGig = await storageService.post(STORAGE_KEY, gigToSave)
@@ -141,7 +147,7 @@ function _createGigs(data) {
   return data
 }
 
-function _createPackages(price,description) {
+function _createPackages(price, description) {
   return [
     {
       type: 'basic',

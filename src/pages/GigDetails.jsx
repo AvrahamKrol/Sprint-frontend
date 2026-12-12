@@ -100,6 +100,12 @@ export function GigDetails() {
         <div className="gig-gallery">
           <ImageGallery images={gig?.imgUrls} />
         </div>
+        {gig?.about && (
+          <div className="gig-about">
+            <h3>About this gig</h3>
+            <p>{gig.about}</p>
+          </div>
+        )}
       </article>
       <article className="details-sidebar">
         <GigPackages

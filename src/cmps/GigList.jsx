@@ -4,7 +4,6 @@ import { setFilterBy } from '../store/actions/gig.actions'
 
 import { GigPreview } from './GigPreview'
 
-
 export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
 
 
@@ -21,7 +20,6 @@ export function GigList({ gigs, onRemoveGig, onUpdateGig, filterBy }) {
     // if (user.isAdmin) return true
     // return gig.owner?._id === user._id
     return true
-
   }
 
   return (
