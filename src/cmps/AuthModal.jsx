@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router'
 import { login, signup } from '../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
@@ -11,10 +12,16 @@ const perks = [
 ]
 
 export function AuthModal({ mode, onClose }) {
+  const [isSignup, setIsSignup] = useState(mode === 'signup')
   const navigate = useNavigate()
-  const isSignup = mode === 'signup'
   const { pathname } = useLocation()
   const isDetails = pathname.startsWith('/gig/')
+
+  useEffect(() => {
+    if (mode) {
+      setIsSignup(mode === 'signup')
+    }
+  }, [mode])
 
   async function onSubmit({ email, password }) {
     let user
@@ -33,7 +40,11 @@ export function AuthModal({ mode, onClose }) {
       onClose()
       if (!isDetails) navigate('/gig')
     } catch (err) {
-      showErrorMsg(isSignup ? 'Cannot sign up' : 'Cannot log in')
+      const errorMsg =
+        err.response?.data?.err ||
+        (isSignup ? 'Cannot sign up' : 'Cannot log in')
+
+      showErrorMsg(errorMsg)
     }
   }
 
@@ -52,7 +63,11 @@ export function AuthModal({ mode, onClose }) {
           </ul>
         </div>
         <div className="signup-form">
-          <SignupEmailForm mode={mode} onSubmit={onSubmit} />
+          <SignupEmailForm
+            mode={isSignup ? 'signup' : 'login'}
+            onModeChange={(mode) => setIsSignup(mode === 'signup')}
+            onSubmit={onSubmit}
+          />
         </div>
       </article>
     </Modal>

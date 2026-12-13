@@ -1,42 +1,56 @@
 import { eventBus, showSuccessMsg } from '../services/event-bus.service'
 import { useState, useEffect, useRef } from 'react'
-import { socketService, SOCKET_EVENT_REVIEW_ABOUT_YOU } from '../services/socket.service'
+import {
+  socketService,
+  SOCKET_EVENT_REVIEW_ABOUT_YOU,
+} from '../services/socket.service'
 
 export function UserMsg() {
-	const [msg, setMsg] = useState(null)
-	const timeoutIdRef = useRef()
+  const [msg, setMsg] = useState(null)
+  const timeoutIdRef = useRef()
+  const dialogRef = useRef()
 
-	useEffect(() => {
-		const unsubscribe = eventBus.on('show-msg', msg => {
-			setMsg(msg)
-			if (timeoutIdRef.current) {
-				timeoutIdRef.current = null
-				clearTimeout(timeoutIdRef.current)
-			}
-			timeoutIdRef.current = setTimeout(closeMsg, 3000)
-		})
+  useEffect(() => {
+    const unsubscribe = eventBus.on('show-msg', (msg) => {
+      setMsg(msg)
 
-		socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, review => {
-			showSuccessMsg(`New review about me ${review.txt}`)
-		})
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current)
+      }
 
-		return () => {
-			unsubscribe()
-			socketService.off(SOCKET_EVENT_REVIEW_ABOUT_YOU)
-		}
-	}, [])
+      if (!dialogRef.current?.open) {
+        dialogRef.current?.showModal()
+      }
 
-	function closeMsg() {
-		setMsg(null)
-	}
+      timeoutIdRef.current = setTimeout(closeMsg, 3000)
+    })
 
-    function msgClass() {
-        return msg ? 'visible' : ''
+    socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, (review) => {
+      showSuccessMsg(`New review about me ${review.txt}`)
+    })
+
+    return () => {
+      unsubscribe()
+      socketService.off(SOCKET_EVENT_REVIEW_ABOUT_YOU)
+
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current)
+      }
     }
-	return (
-		<section className={`user-msg ${msg?.type} ${msgClass()}`}>
-			<button onClick={closeMsg}>x</button>
-			{msg?.txt}
-		</section>
-	)
+  }, [])
+
+  function closeMsg() {
+    setMsg(null)
+    dialogRef.current?.close()
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className={`user-msg ${msg?.type} ${msg ? 'visible' : ''}`}
+    >
+      <button onClick={closeMsg}>x</button>
+      {msg?.txt}
+    </dialog>
+  )
 }

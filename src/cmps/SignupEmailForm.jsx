@@ -15,17 +15,12 @@ const rules = [
   { id: 'num', text: 'At least 1 number', test: (p) => /\d/.test(p) },
 ]
 
-export function SignupEmailForm({ mode = 'signup', onSubmit }) {
+export function SignupEmailForm({ mode = 'signup', onSubmit, onModeChange }) {
   const [creds, setCreds] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
-  const [isSignup, setIsSignup] = useState(mode === 'signup')
+  const [isLoading, setIsLoading] = useState(false)
 
-  useEffect(() => {
-    if (mode === null) {
-      setCreds({ email: '', password: '' })
-    }
-    setIsSignup(mode === 'signup')
-  }, [mode])
+  const isSignup = mode === 'signup'
 
   function handleChange(ev) {
     const { name, value } = ev.target
@@ -36,11 +31,19 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
   const isPasswordValid = isSignup
     ? rules.every((rule) => rule.test(creds.password))
     : creds.password.length > 0
+
   const canSubmit = isEmailValid && isPasswordValid
 
-  function handleSubmit(ev) {
+  async function handleSubmit(ev) {
     ev.preventDefault()
-    if (canSubmit) onSubmit(creds)
+    if (!canSubmit || isLoading) return
+
+    setIsLoading(true)
+    try {
+      await onSubmit(creds)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -52,7 +55,7 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
           <button
             type="button"
             className="switch-mode"
-            onClick={() => setIsSignup((prev) => !prev)}
+            onClick={() => onModeChange(isSignup ? 'login' : 'signup')}
           >
             {isSignup ? 'Sign in' : 'Join here'}
           </button>
@@ -140,8 +143,12 @@ export function SignupEmailForm({ mode = 'signup', onSubmit }) {
         </ul>
       )}
 
-      <button type="submit" className="continue-btn" disabled={!canSubmit}>
-        Continue
+      <button
+        type="submit"
+        className="continue-btn"
+        disabled={!canSubmit || isLoading}
+      >
+        {isLoading ? 'Please wait...' : 'Continue'}
       </button>
     </form>
   )
