@@ -59,8 +59,8 @@ export function GigDetails() {
       showSuccessMsg('Order created successfully')
       onClose()
     } catch (err) {
-      console.log(err)
-      showErrorMsg('Cannot create order')
+      const errorMsg = err.response?.data?.err || 'Cannot create order'
+      showErrorMsg(errorMsg)
     }
   }
 
@@ -80,7 +80,7 @@ export function GigDetails() {
         <div className="seller-overview">
           <img
             className="details-avatar"
-            src={gig?.owner?.imgUrl}
+            src={gig?.owner?.imgUrl || loggedInUser.imgUrl}
             alt="avatar image"
           />
           <div className="owner-info">

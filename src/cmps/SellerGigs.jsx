@@ -21,7 +21,8 @@ export function SellerGigs() {
       const savedGig = await addGig(gig)
       showSuccessMsg(`Gig added (id: ${savedGig._id})`)
     } catch (err) {
-      showErrorMsg('Cannot add gig')
+      const errorMsg = err.response?.data?.err || 'Cannot add gig'
+      showErrorMsg(errorMsg)
     }
   }
 

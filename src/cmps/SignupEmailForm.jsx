@@ -41,9 +41,15 @@ export function SignupEmailForm({ mode = 'signup', onSubmit, onModeChange }) {
     setIsLoading(true)
     try {
       await onSubmit(creds)
+      clearForm()
     } finally {
       setIsLoading(false)
     }
+  }
+
+  function clearForm() {
+    setCreds({ email: '', password: '' })
+    setShowPassword(false)
   }
 
   return (
