@@ -38,24 +38,24 @@ export function SellerGigs() {
           >
             ACTIVE
           </button>
-          <button
+          {/* <button
             className={gigFilter === 'pending' ? 'black-color' : ''}
             onClick={() => setGigFilter('pending')}
           >
             PENDING APPROVAL
-          </button>
-          <button
+          </button> */}
+          {/* <button
             className={gigFilter === 'modification' ? 'black-color' : ''}
             onClick={() => setGigFilter('modification')}
           >
             REQUIRES MODIFICATION
-          </button>
-          <button
+          </button> */}
+          {/* <button
             className={gigFilter === 'draft' ? 'black-color' : ''}
             onClick={() => setGigFilter('draft')}
           >
             DRAFT
-          </button>
+          </button> */}
           <button
             className={gigFilter === 'deleted' ? 'black-color' : ''}
             onClick={() => setGigFilter('deleted')}

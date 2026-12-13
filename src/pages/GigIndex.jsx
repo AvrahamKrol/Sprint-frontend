@@ -13,7 +13,6 @@ import {
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
 import { GigList } from '../cmps/GigList'
-//import { GigFilter } from '../cmps/GigFilter'
 import { Categories } from '../cmps/Categories'
 import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
 
@@ -85,8 +84,6 @@ export function GigIndex() {
   return (
     <section className="gig-index full">
       <Categories filterBy={filterBy} />
-
-      {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
 
       {/* {loggedInUser && !filterBy.tag && <UserPreviewGigs
         gigs={gigs}
