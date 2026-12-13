@@ -85,6 +85,7 @@ async function save(gig) {
   if (gig._id) {
     savedGig = await storageService.put(STORAGE_KEY, gig)
   } else {
+    console.log('gig',gig)
     var owner = userService.getLoggedinUser()
 
     delete owner.username
