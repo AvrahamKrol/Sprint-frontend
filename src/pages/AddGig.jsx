@@ -41,13 +41,13 @@ export function AddGig(){
          try {
               await addGig(gigDetails)
               showSuccessMsg('Gig added')
-              navigate('/seller')
+              //navigate('/seller')
             } catch (err) {
               showErrorMsg('Cannot add gig')
             }
     }
 
-    return <section className="add-gig-container">
+    return <section className="add-gig-container full">
     
     <form className="add-gig-form" onSubmit={onAddGig}>
         <h1>Add Gig</h1>

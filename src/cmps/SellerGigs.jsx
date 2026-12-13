@@ -98,12 +98,17 @@ export function SellerGigs() {
                 <p>0</p>
                 <p>0</p>
                 <p>0</p>
+                
+                <div className='seller-list-last-cell'>
                 <p>0%</p>
-                {/* <button className="seller-delete-button">Delete</button> */}
+                <button className="seller-delete-button">X</button>
+                </div>
+              
               </li>
             )
           })}
       </ul>
+
     </section>
   )
 }

@@ -1,7 +1,12 @@
 .add-gig-form{
+    display: grid;
     justify-self: center;
-    width: 60vw;
+    width: 60%;
     margin: 2rem;
+
+    & > button{
+        width: 130px;
+    }
 }
 
 
@@ -19,6 +24,7 @@
 
     >div{
         width: 70%;
+        flex-wrap: wrap;
     }
     
  textarea {
@@ -28,8 +34,20 @@
   height: 100px;  
   padding: 10px;
 
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  font-family: var(--Macan);
+
   box-sizing: border-box;
   border-radius: .5rem;
+
+  &::placeholder{
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 25px;
+    font-family: var(--Macan);
+  }
 
 }
 
@@ -66,3 +84,9 @@
     }
 }
 
+@media (width < 600px){
+    .add-gig-form{
+        width:100%;
+        padding: 1em;
+    }
+}
