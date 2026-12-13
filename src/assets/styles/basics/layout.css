@@ -1,16 +1,15 @@
 .main-container {
     display: grid;
-    grid-template-columns: var(--gutter) minmax(auto, 1400px) var(--gutter);
+    grid-template-columns: var(--gutter) minmax(0, 1400px) var(--gutter);
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100dvh;
     min-width: 0;
 
-    &>main {
-        display: contents;
-
-        @media (max-width: 900px) {
-            &>.gig-details {
-                grid-column: 1 / -1;
-            }
-        }
+    >main {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-content: start;
     }
 
     >*,
