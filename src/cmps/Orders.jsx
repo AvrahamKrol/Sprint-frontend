@@ -102,7 +102,7 @@ export function Orders() {
         </li>
 
         {orders
-          .filter((order) => order.seller.id === loggedInUser?._id)
+          .filter((order) => order.seller?.id === loggedInUser?._id)
           .map((order) => {
             return (
               <li key={order._id} className="order-li">
@@ -112,12 +112,12 @@ export function Orders() {
                     src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"
                   />
 
-                  <p>{order.buyer.fullName}</p>
+                  <p>{order.buyer?.fullName}</p>
                 </div>
 
-                <p>{order.gig.name}</p>
+                <p>{order.gig?.name}</p>
                 <p>
-                  {getFutureDate(order.createdAt, order.package.deliveryTime)}
+                  {getFutureDate(order.createdAt, order.package?.deliveryTime)}
                 </p>
 
                 <p className="order-price">

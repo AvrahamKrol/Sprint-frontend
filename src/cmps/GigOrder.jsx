@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react'
 export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
   if (!gigPackage) return
 
-  console.log(gigPackage)
-
   const [quantity, setQuantity] = useState(1)
 
   const total = gigPackage.price * quantity

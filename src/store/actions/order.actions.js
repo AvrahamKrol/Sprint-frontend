@@ -4,7 +4,7 @@ import {
   ADD_ORDER,
   UPDATE_ORDER,
 } from '../reducers/order.reducer.js'
-import { orderService } from '../../services/order/order.service.local.js'
+import { orderService } from '../../services/order'
 
 export async function loadOrders() {
   try {
