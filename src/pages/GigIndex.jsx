@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { useSearchParams } from 'react-router-dom'
 
-
 import {
   loadGigs,
   setFilterBy,
@@ -22,13 +21,11 @@ export function GigIndex() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
-  
+
   const popularGigs = gigs.filter((gig) => gig.likedByUsers?.length > 0)
   const topRatedGigs = gigs.filter((gig) => gig.owner?.level === 'top rated')
 
   const [params, setParams] = useSearchParams()
-  
-  console.log('F-G',filterBy)
 
   useEffect(() => {
     const { txt, tag, minPrice } = pullParams()
@@ -38,11 +35,9 @@ export function GigIndex() {
   }, [])
 
   useEffect(() => {
-    
     const updateParams = cleanParams(filterBy)
     setParams(updateParams)
     loadGigs(filterBy)
-
   }, [filterBy])
 
   function pullParams() {
@@ -72,12 +67,12 @@ export function GigIndex() {
   }
 
   async function onUpdateGig(gig) {
-        const price = +prompt('New price?', gig.price) || 0
-        if (price === 0 || price === gig.price) return
-    
-        const fullName = prompt('New name?', gig.owner.fullName)
-        const owner = { ...gig.owner, fullName }
-        const gigToSave = { ...gig, price, owner }
+    const price = +prompt('New price?', gig.price) || 0
+    if (price === 0 || price === gig.price) return
+
+    const fullName = prompt('New name?', gig.owner.fullName)
+    const owner = { ...gig.owner, fullName }
+    const gigToSave = { ...gig, price, owner }
     try {
       await updateGig(gigToSave)
       showSuccessMsg(`Gig updated`)
@@ -89,7 +84,6 @@ export function GigIndex() {
   if (!gigs || !popularGigs || !topRatedGigs) return <p>Loading...</p>
   return (
     <section className="gig-index full">
-
       <Categories filterBy={filterBy} />
 
       {/* <GigFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
@@ -103,8 +97,8 @@ export function GigIndex() {
         loggedInUser={loggedInUser}
         topRatedGigs={topRatedGigs}
       />} */}
-      
-       <GigList
+
+      <GigList
         gigs={gigs}
         filterBy={filterBy}
         onRemoveGig={onRemoveGig}
