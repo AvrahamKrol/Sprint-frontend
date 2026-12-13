@@ -169,6 +169,10 @@
 
             &>p {
                 color: #74767e;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 75%;
             }
 
             .mode {

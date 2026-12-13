@@ -64,6 +64,7 @@ function saveLoggedinUser(user) {
   user = {
     _id: user._id,
     fullName: user.fullName,
+    username: user.username,
     imgUrl: user.imgUrl,
     isAdmin: user.isAdmin,
   }
