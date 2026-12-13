@@ -8,7 +8,7 @@ export const gigService = {
   addGigMsg,
 }
 
-async function query(filterBy = { txt: '', minPrice: 0 }) {
+async function query(filterBy = { txt: '' }) {
   return httpService.get(`gig`, filterBy)
 }
 

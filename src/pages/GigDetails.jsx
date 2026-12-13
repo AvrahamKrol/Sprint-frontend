@@ -42,7 +42,7 @@ export function GigDetails() {
         revisions: order.revisions,
       },
       gig: {
-        _id: gig.id,
+        _id: gig._id,
         name: gig.title,
         imgUrl: gig.imgUrls[0],
         price: gig.price,
