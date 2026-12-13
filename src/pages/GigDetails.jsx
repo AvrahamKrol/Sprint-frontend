@@ -55,7 +55,6 @@ export function GigDetails() {
 
     try {
       const savedOrder = await addOrder(newOrder)
-      console.log('Order saved:', savedOrder)
       showSuccessMsg('Order created successfully')
       onClose()
     } catch (err) {

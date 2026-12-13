@@ -10,7 +10,6 @@ export function SellerGigs() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [gigFilter, setGigFilter] = useState('active')
-  //console.log('gigFilter',gigFilter)
 
   useEffect(() => {
     loadGigs({ txt: '', tag: '', minPrice: 0 })
@@ -98,17 +97,15 @@ export function SellerGigs() {
                 <p>0</p>
                 <p>0</p>
                 <p>0</p>
-                
-                <div className='seller-list-last-cell'>
-                <p>0%</p>
-                <button className="seller-delete-button">X</button>
+
+                <div className="seller-list-last-cell">
+                  <p>0%</p>
+                  <button className="seller-delete-button">X</button>
                 </div>
-              
               </li>
             )
           })}
       </ul>
-
     </section>
   )
 }
