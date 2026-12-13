@@ -6,7 +6,6 @@ import {
   REMOVE_REVIEW,
   SET_REVIEWS,
 } from '../reducers/review.reducer'
-// import { SET_SCORE } from '../reducers/user.reducer'
 
 export async function loadReviews() {
   try {
