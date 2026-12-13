@@ -12,6 +12,7 @@ import { ImageGallery } from '../cmps/ImageGallery.jsx'
 import { GigPackages } from '../cmps/GigPackages.jsx'
 import { GigOrder } from '../cmps/GigOrder.jsx'
 import { AuthModal } from '../cmps/AuthModal'
+import { getRandomIntInclusive } from '../services/util.service.js'
 
 export function GigDetails() {
   const { gigId } = useParams()
@@ -88,7 +89,7 @@ export function GigDetails() {
               <Rating rating={gig?.owner?.rate} />
               <span className="rating-count">{gig?.owner?.rate}</span>
               <span className="reviews-count">
-                ({gig?.reviews?.length} reviews)
+                ({getRandomIntInclusive(300, 10000)} reviews)
               </span>
             </div>
           </div>

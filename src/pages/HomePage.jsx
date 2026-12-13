@@ -1,5 +1,4 @@
 import { useSelector } from 'react-redux'
-import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 
 import { GigFilter } from '../cmps/GigFilter'
