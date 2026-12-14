@@ -29,7 +29,7 @@
 @import "cmps/gig/GigPreview";
 @import "cmps/gig/GigFilter";
 @import "cmps/gig/GigPackages";
-@import "cmps/gig/Categories";
+@import "cmps/gig/categories";
 @import "cmps/gig/Carousel";
 @import "cmps/gig/SellerIndex";
 @import "cmps/gig/AddGig";
