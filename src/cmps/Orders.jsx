@@ -9,8 +9,6 @@ export function Orders() {
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [orderFilter, setOrderFilter] = useState('active')
 
-  console.log('L',loggedInUser)
-
   useEffect(() => {
     loadOrders()
   }, [])
@@ -65,13 +63,13 @@ export function Orders() {
             LATE
           </button>
           <button
-            className={orderFilter === 'complated' ? 'black-color' : ''}
+            className={orderFilter === 'completed' ? 'black-color' : ''}
             onClick={() => setOrderFilter('completed')}
           >
             COMPLATED
           </button>
           <button
-            className={orderFilter === 'incomplated' ? 'black-color' : ''}
+            className={orderFilter === 'incompleted' ? 'black-color' : ''}
             onClick={() => setOrderFilter('incompleted')}
           >
             INCOMPLATED

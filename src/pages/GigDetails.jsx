@@ -80,7 +80,7 @@ export function GigDetails() {
         <div className="seller-overview">
           <img
             className="details-avatar"
-            src={gig?.owner?.imgUrl || loggedInUser.imgUrl}
+            src={gig?.owner?.imgUrl || loggedInUser?.imgUrl}
             alt="avatar image"
           />
           <div className="owner-info">
