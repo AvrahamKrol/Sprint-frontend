@@ -75,27 +75,9 @@ export function HomePage() {
       </section>
       <TalentSection />
 
-      <div className="home-category-container">
-        {/* <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Programming & Tech</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Graphics & Design</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Digital Marketing</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Writing & Translation</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Video & Animation</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>AI Services</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Music & Audio</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Business</NavLink>
-          <NavLink to="/gig" onClick={()=>setCategory()} className='home-category'>Consulting</NavLink> */}
-        {gigTags.map((tag) => (
-          <a
-            key={tag}
-            to="/gig"
-            onClick={() => setCategory(tag)}
-            className="home-category"
-          >
-            {tag}
-          </a>
-        ))}
-      </div>
+      <div className='home-category-container'>
+          {gigTags.map(tag =><a to="/gig" onClick={()=>setCategory(tag)} className='home-category'>{tag}</a>)}
+        </div>      
     </>
   )
 }

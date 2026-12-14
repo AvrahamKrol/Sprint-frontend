@@ -13,6 +13,7 @@ import {
 export async function loadGigs(filterBy) {
   try {
     const gigs = await gigService.query(filterBy)
+    console.log('gigs',gigs)
     store.dispatch(getCmdSetGigs(gigs))
   } catch (err) {
     console.log('Cannot load gigs', err)

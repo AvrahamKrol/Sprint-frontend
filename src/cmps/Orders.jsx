@@ -9,6 +9,8 @@ export function Orders() {
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [orderFilter, setOrderFilter] = useState('active')
 
+  console.log('L',loggedInUser)
+
   useEffect(() => {
     loadOrders()
   }, [])
