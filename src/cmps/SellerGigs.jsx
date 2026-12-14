@@ -87,7 +87,7 @@ export function SellerGigs() {
           <p>CANCELLATIONS</p>
         </li>
         {gigs
-          .filter((gig) => gig.owner._id === loggedInUser._id)
+          .filter((gig) => gig.owner?._id === loggedInUser?._id)
           .map((gig) => {
             return (
               <li key={gig._id} className="seller-li black-color">
