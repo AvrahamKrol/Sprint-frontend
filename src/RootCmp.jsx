@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router'
+import { Routes, Route, Navigate } from 'react-router'
 
 import { HomePage } from './pages/HomePage'
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
@@ -26,6 +26,8 @@ export function RootCmp() {
           <Route path="seller" element={<SellerIndex />} />
           <Route path="orders" element={<BuyerOrders />} />
           <Route path="addGig" element={<AddGig />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <AppFooter />
