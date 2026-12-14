@@ -22,7 +22,7 @@ export function UserMsg() {
         dialogRef.current?.showModal()
       }
 
-      timeoutIdRef.current = setTimeout(closeMsg, 3000)
+      timeoutIdRef.current = setTimeout(closeMsg, 1500)
     })
 
     socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, (review) => {

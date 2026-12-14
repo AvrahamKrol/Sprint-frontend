@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
@@ -22,6 +22,8 @@ export function GigDetails() {
   const [isOrderOpen, setIsOrderOpen] = useState(false)
   const [selectedPackage, setSelectedPackage] = useState({})
   const [authMode, setAuthMode] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const isSubmittingRef = useRef(false)
 
   useEffect(() => {
     loadGig(gigId)
@@ -32,6 +34,12 @@ export function GigDetails() {
   }
 
   async function handleOrderContinue(order) {
+    if (isSubmittingRef.current) return
+
+    isSubmittingRef.current = true
+
+    setIsSubmitting(true)
+
     const newOrder = {
       seller: { id: gig.owner._id, fullName: gig.owner.fullName },
       buyer: { id: loggedInUser._id, fullName: loggedInUser.fullName },
@@ -55,12 +63,15 @@ export function GigDetails() {
     }
 
     try {
-      const savedOrder = await addOrder(newOrder)
+      await addOrder(newOrder)
       showSuccessMsg('Order created successfully')
       onClose()
     } catch (err) {
       const errorMsg = err.response?.data?.err || 'Cannot create order'
       showErrorMsg(errorMsg)
+    } finally {
+      isSubmittingRef.current = false
+      setIsSubmitting(false)
     }
   }
 
@@ -117,6 +128,7 @@ export function GigDetails() {
       <GigOrder
         isOpen={isOrderOpen}
         onClose={onClose}
+        isSubmitting={isSubmitting}
         onContinue={handleOrderContinue}
         gigPackage={selectedPackage}
         extraFast

@@ -233,6 +233,11 @@
     font-weight: 400;
     cursor: pointer;
 
+    &:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     span {
       font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     }

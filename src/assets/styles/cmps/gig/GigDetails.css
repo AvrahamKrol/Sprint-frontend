@@ -172,6 +172,54 @@
       font-weight: 200;
       line-height: 40px;
     }
+
+    @media (max-width: 900px) {
+      grid-column: 1 / -1;
+      grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+      padding-inline: 0;
+
+      .gig-title,
+      .seller-overview,
+      .loyalty,
+      .gig-about {
+        grid-column: 2;
+        min-width: 0;
+      }
+
+      .gig-gallery {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      padding-block: 36px;
+
+      h3 {
+        font-size: 26px;
+      }
+
+      p {
+        font-size: 20px;
+        line-height: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      padding-block: 24px;
+      padding-inline: 8px;
+
+      h3 {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 16px;
+        line-height: 26px;
+      }
+    }
+
   }
 
   .details-sidebar {

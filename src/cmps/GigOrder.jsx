@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
 
-export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
+export function GigOrder({
+  isOpen,
+  onClose,
+  onContinue,
+  isSubmitting,
+  gigPackage,
+}) {
   if (!gigPackage) return
 
   const [quantity, setQuantity] = useState(1)
@@ -106,8 +112,9 @@ export function GigOrder({ isOpen, onClose, onContinue, gigPackage }) {
         </main>
 
         <footer className="order-drawer-footer">
-          <button onClick={handleContinue}>
-            Continue <span>(₪{total.toLocaleString()})</span>
+          <button onClick={handleContinue} disabled={isSubmitting}>
+            {isSubmitting ? 'Creating order...' : 'Continue'}
+            {!isSubmitting && <span>(₪{total.toLocaleString()})</span>}
           </button>
           <p>You won’t be charged yet</p>
         </footer>
