@@ -5,6 +5,7 @@
     position: relative;
     display: grid;
     grid-template-columns:repeat(9,auto);
+    gap: 0.5em;
     justify-items: center;
     
     color: #62646a;
@@ -58,4 +59,8 @@
 }
 
 
-    
+@media (width < 700px) {
+    .categories{
+        display: none;
+    }
+}

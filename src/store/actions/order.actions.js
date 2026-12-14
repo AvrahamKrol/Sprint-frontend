@@ -9,6 +9,7 @@ import { orderService } from '../../services/order'
 export async function loadOrders() {
   try {
     const orders = await orderService.query()
+    console.log('O',orders)
     store.dispatch(getCmdSetOrders(orders))
   } catch (err) {
     console.log('Cannot load orders', err)
