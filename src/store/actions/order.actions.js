@@ -10,14 +10,6 @@ export async function loadOrders() {
   try {
     const orders = await orderService.query()
 
-    console.table(
-      orders.map((order) => ({
-        id: order._id,
-        sellerId: order.seller?.id,
-        status: order.status,
-      })),
-    )
-
     store.dispatch(getCmdSetOrders(orders))
   } catch (err) {
     console.log('Cannot load orders', err)
