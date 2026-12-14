@@ -1,5 +1,4 @@
 import { useSelector } from 'react-redux'
-import { NavLink } from 'react-router-dom'
 import { useLocation, useNavigate } from 'react-router'
 
 import { GigFilter } from '../cmps/GigFilter'
@@ -14,7 +13,7 @@ import paypal from '../../public/icons/paypal-trusted.svg'
 import payoneer from '../../public/icons/payoneer-trusted.svg'
 import { useEffect, useRef } from 'react'
 
-import { gigTags } from "../services/gig/gig.service.local"
+import { gigTags } from '../services/gig/gig.service.local'
 
 export function HomePage() {
   const trustedBy = [
@@ -26,15 +25,13 @@ export function HomePage() {
     { name: 'payoneer', src: payoneer },
   ]
 
-  
-
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const timerRef = useRef()
 
-  function setCategory(category){
-    setFilterBy(({ ...filterBy, tag:category }))
+  function setCategory(category) {
+    setFilterBy({ ...filterBy, tag: category })
     navigate('/gig')
   }
 
@@ -75,9 +72,6 @@ export function HomePage() {
             </ul>
           </div>
         </div>
-        
-        
-
       </section>
       <TalentSection />
 

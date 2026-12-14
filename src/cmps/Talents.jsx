@@ -4,9 +4,9 @@ import { TalentImgCard } from './TalentImgCard'
 import { ArrowLink } from './ArrowLink'
 
 const cards = [
-  { id: 'product', title: 'Build your product' },
-  { id: 'visuals', title: 'Create your visuals' },
-  { id: 'business', title: 'Grow your business' },
+  { id: 'product', title: 'Build your product', tag: 'Programming & Tech' },
+  { id: 'visuals', title: 'Create your visuals', tag: 'Graphics & Design' },
+  { id: 'business', title: 'Grow your business', tag: 'Business' },
 ]
 
 const talentCategories = [
@@ -121,7 +121,10 @@ export function TalentSection() {
                   <TalentImgCard key={talent.id} talent={talent} />
                 ))}
               </div>
-              <ArrowLink className="talent-link talent-link--more">
+              <ArrowLink
+                className="talent-link talent-link--more"
+                to={`/gig?tag=${encodeURIComponent(card.tag)}`}
+              >
                 Show More Talents
               </ArrowLink>
             </article>

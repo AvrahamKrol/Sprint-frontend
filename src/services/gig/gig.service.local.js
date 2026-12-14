@@ -33,8 +33,7 @@ export const gigService = {
 }
 window.cs = gigService
 
-async function query(filterBy = { txt: ''}) {
-
+async function query(filterBy = { txt: '' }) {
   var gigs = await storageService.query(STORAGE_KEY)
   if (!gigs || !gigs.length) {
     gigs = _createGigs(data)
@@ -85,7 +84,6 @@ async function save(gig) {
   if (gig._id) {
     savedGig = await storageService.put(STORAGE_KEY, gig)
   } else {
-    console.log('gig',gig)
     var owner = userService.getLoggedinUser()
 
     delete owner.username

@@ -12,6 +12,7 @@ import { ImageGallery } from '../cmps/ImageGallery.jsx'
 import { GigPackages } from '../cmps/GigPackages.jsx'
 import { GigOrder } from '../cmps/GigOrder.jsx'
 import { AuthModal } from '../cmps/AuthModal'
+import { getRandomIntInclusive } from '../services/util.service.js'
 
 export function GigDetails() {
   const { gigId } = useParams()
@@ -55,12 +56,11 @@ export function GigDetails() {
 
     try {
       const savedOrder = await addOrder(newOrder)
-      console.log('Order saved:', savedOrder)
       showSuccessMsg('Order created successfully')
       onClose()
     } catch (err) {
-      console.log(err)
-      showErrorMsg('Cannot create order')
+      const errorMsg = err.response?.data?.err || 'Cannot create order'
+      showErrorMsg(errorMsg)
     }
   }
 
@@ -80,7 +80,7 @@ export function GigDetails() {
         <div className="seller-overview">
           <img
             className="details-avatar"
-            src={gig?.owner?.imgUrl}
+            src={gig?.owner?.imgUrl || loggedInUser.imgUrl}
             alt="avatar image"
           />
           <div className="owner-info">
@@ -89,7 +89,7 @@ export function GigDetails() {
               <Rating rating={gig?.owner?.rate} />
               <span className="rating-count">{gig?.owner?.rate}</span>
               <span className="reviews-count">
-                ({gig?.reviews?.length} reviews)
+                ({getRandomIntInclusive(300, 10000)} reviews)
               </span>
             </div>
           </div>
