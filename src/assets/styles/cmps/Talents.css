@@ -133,9 +133,18 @@
 
       &.expanded {
         .talent-link--more {
+          width: 100%;
           display: inline-flex;
           margin: 0 auto;
           margin-top: 8px;
+          justify-content: center;
+          line-height: 24px;
+
+          @media (max-width: 599px) {
+            border: 1px solid #fff;
+            border-radius: 8px;
+            padding: 8px 12px;
+          }
         }
       }
 
