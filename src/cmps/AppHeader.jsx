@@ -25,7 +25,6 @@ export function AppHeader() {
   const menuRef = useRef(null)
 
   const isHome = pathname === '/'
-  const isExplore = pathname === '/gig'
 
   const isSellerArea = pathname.startsWith('/seller') || pathname === '/addGig'
 
@@ -92,12 +91,12 @@ export function AppHeader() {
     <header
       className={`app-header full ${
         isHome ? 'sticky' : 'border-bottom'
-      } ${isExplore ? 'explore-header-page' : ''}`}
+      } ${!isHome ? 'explore-header-page' : ''}`}
     >
       <div
         className={`header-content
           ${showHeaderSearch ? 'show-header-search' : ''}
-          ${isExplore ? 'explore-header' : ''}
+          ${!isHome ? 'explore-header' : ''}
         `}
       >
         {!isSellerArea && (
