@@ -90,14 +90,23 @@ export function AppHeader() {
     <header
       className={`app-header full ${isHome ? 'sticky' : 'border-bottom'}`}
     >
-      <div className="header-content">
+      <div
+        className={`header-content ${showHeaderSearch ? 'show-header-search' : ''}`}
+      >
         {!isSellerArea && (
-          <NavLink
-            to={user ? '/gig' : '/'}
-            onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
-          >
-            <img className="logo-img" src="/img/logo.png" alt="logo image" />
-          </NavLink>
+          <>
+            <img
+              className="menu-icon"
+              src="/icons/menu-icon.svg"
+              alt="menu icon"
+            />
+            <NavLink
+              to="/"
+              onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
+            >
+              <img className="logo-img" src="/img/logo.png" alt="logo image" />
+            </NavLink>
+          </>
         )}
         {showHeaderSearch && !isSellerArea && (
           <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />

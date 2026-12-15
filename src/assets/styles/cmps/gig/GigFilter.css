@@ -8,6 +8,11 @@
 
     .search-bar {
         display: flex;
+
+        @media (max-width: 599px) {
+            width: 70%;
+            justify-content: center;
+        }
     }
 
     button {
@@ -28,6 +33,7 @@
 
             @media (max-width: 599px) {
                 border-radius: var(--space-xs);
+                width: 100%;
             }
 
             &::placeholder {
