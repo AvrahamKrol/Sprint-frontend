@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import { loadOrders } from '../store/actions/order.actions'
+import { getFutureDate } from '../services/util.service'
 
 export function BuyerOrders() {
-  const orders = useSelector((storeState) => storeState.orderModule.orders)
-  const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  const orders = useSelector((state) => state.orderModule.orders)
+  const loggedInUser = useSelector((state) => state.userModule.user)
 
   const [activeFilter, setActiveFilter] = useState('All')
 
@@ -13,44 +14,72 @@ export function BuyerOrders() {
     loadOrders()
   }, [])
 
-  // Показываем только заказы текущего покупателя
-  const buyerOrders = orders.filter(
+  const buyerOrders = (orders || []).filter(
     (order) => order.buyer?.id === loggedInUser?._id,
   )
 
-  const filters = ['All', 'Pending', 'Approved', 'Rejected']
+  const filters = ['Active', 'Completed', 'Cancelled', 'All']
 
-  const filteredOrders =
-    activeFilter === 'All'
-      ? buyerOrders
-      : buyerOrders.filter(
-          (order) => order.status?.toLowerCase() === activeFilter.toLowerCase(),
-        )
+  function isActive(order) {
+    return ['Pending', 'Approved'].includes(order.status)
+  }
+
+  function getFilteredOrders() {
+    switch (activeFilter) {
+      case 'Active':
+        return buyerOrders.filter(isActive)
+
+      case 'Completed':
+        return buyerOrders.filter((order) => order.status === 'Completed')
+
+      case 'Cancelled':
+        return buyerOrders.filter((order) => order.status === 'Rejected')
+
+      default:
+        return buyerOrders
+    }
+  }
 
   function getCount(filter) {
     if (filter === 'All') return buyerOrders.length
 
-    return buyerOrders.filter(
-      (order) => order.status?.toLowerCase() === filter.toLowerCase(),
-    ).length
+    if (filter === 'Active') {
+      return buyerOrders.filter(isActive).length
+    }
+
+    if (filter === 'Completed') {
+      return buyerOrders.filter((order) => order.status === 'Completed').length
+    }
+
+    if (filter === 'Cancelled') {
+      return buyerOrders.filter((order) => order.status === 'Rejected').length
+    }
+
+    return 0
   }
 
-  function formatDate(date) {
-    return new Date(date).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
+  function getStatusLabel(order) {
+    if (order.status === 'Rejected') return 'Cancelled'
+    return order.status
   }
+
+  function getColorDate(status) {
+    if (status === 'Rejected') {
+      return 'red'
+    } else if (status === 'Completed') {
+      return 'green'
+    } else return ''
+  }
+
+  function getDueDate(order) {
+    return getFutureDate(order.createdAt, order.package?.deliveryTime)
+  }
+
+  const filteredOrders = getFilteredOrders()
 
   return (
     <section className="buyer-orders-page">
-      <header className="orders-header">
-        <div>
-          <h1>My Orders</h1>
-          <p>Track and manage your orders</p>
-        </div>
-      </header>
+      <h1>My Orders</h1>
 
       <div className="orders-filters">
         {filters.map((filter) => (
@@ -59,54 +88,50 @@ export function BuyerOrders() {
             className={activeFilter === filter ? 'active' : ''}
             onClick={() => setActiveFilter(filter)}
           >
-            {filter} ({getCount(filter)})
+            <span>{filter}</span>
+            <span className="filter-count">{getCount(filter)}</span>
           </button>
         ))}
       </div>
 
-      <div className="orders-list">
+      <div className="orders-table">
+        <h3>{activeFilter.toUpperCase()} ORDERS</h3>
+
+        <div className="orders-table-header">
+          <span>GIG</span>
+          <span>SELLER</span>
+          <span>DUE ON</span>
+          <span>TOTAL</span>
+          <span>STATUS</span>
+        </div>
+
         {filteredOrders.length > 0 ? (
           filteredOrders.map((order) => (
-            <article className="buyer-order-card" key={order._id}>
-              <div className="order-gig-image">
+            <article className="buyer-order-row" key={order._id}>
+              <div className="buyer-gig">
                 <img src={order.gig?.imgUrl} alt={order.gig?.name || 'Gig'} />
+                <span>{order.gig?.name}</span>
               </div>
 
-              <div className="order-gig-info">
-                <span className="order-seller">{order.seller?.fullName}</span>
+              <span>{order.seller?.fullName}</span>
 
-                <h3>{order.gig?.name}</h3>
+              <span className={getColorDate(order.status)}>
+                {getDueDate(order)}
+              </span>
 
-                <span className="order-date">
-                  {formatDate(order.createdAt)}
-                </span>
-              </div>
+              <strong>
+                ₪{Number(order.totalPrice || 0).toLocaleString('en-US')}
+              </strong>
 
-              <div className="order-price">
-                <strong>
-                  ₪{Number(order.totalPrice || 0).toLocaleString('en-US')}
-                </strong>
-                <span>
-                  {order.quantity}{' '}
-                  {order.quantity === 1 ? 'package' : 'packages'}
-                </span>
-              </div>
-
-              <div className="order-status">
-                <span className={`status-badge ${order.status?.toLowerCase()}`}>
-                  {order.status}
-                </span>
-              </div>
+              <span className={`status-badge ${order.status?.toLowerCase()}`}>
+                {getStatusLabel(order)}
+              </span>
             </article>
           ))
         ) : (
           <div className="orders-empty">
             <h3>No orders found</h3>
-            <p>
-              {activeFilter === 'All'
-                ? "You haven't placed any orders yet."
-                : `You don't have any ${activeFilter.toLowerCase()} orders.`}
-            </p>
+            <p>You don't have any orders in this category.</p>
           </div>
         )}
       </div>

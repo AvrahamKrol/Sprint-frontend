@@ -23,24 +23,22 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--space-md);
 
         @media (max-width: 599px) {
             gap: 0;
         }
 
-        .menu-icon {
-            display: none;
-        }
-
         &.show-header-search:not(.explore-header) {
             @media (max-width: 599px) {
-                .logo-img {
-                    display: none;
+                .header-logo-wrapper {
+                    display: grid;
+                    width: 42px;
+                    height: 42px;
+                    place-items: center;
                 }
 
-                .menu-icon {
-                    display: block;
+                .logo-img {
+                    display: none;
                 }
 
                 .gig-filter {
@@ -147,8 +145,7 @@
         }
 
         @media (max-width: 599px) {
-            padding: 6px 8px;
-            font-size: 14px;
+            display: none;
         }
     }
 

@@ -100,10 +100,28 @@
   box-shadow: 0 0 .880517px #00000007, 0 0 2.29197px #00000008, 0 0 5.52px #0000000e, 0 0 11px #00000017;
   text-decoration: none;
 
- 
+
   font-size: .875rem;
   line-height: 1.375rem;
   font-weight: 550;
   color: #212224;
 
+}
+
+.header-logo-wrapper {
+  display: none;
+
+}
+
+@media (max-width: 599px) {
+  .header-logo-wrapper {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+  }
+
+  .menu-icon {
+    display: block;
+  }
 }
