@@ -7,6 +7,13 @@
         height: 65px;
     }
 
+    &.explore-header-page {
+        @media (max-width: 599px) {
+            height: auto;
+            min-height: 65px;
+        }
+    }
+
     &.border-bottom {
         border-bottom: 1px solid #dadbdd;
     }
@@ -22,7 +29,11 @@
             gap: 0;
         }
 
-        &.show-header-search {
+        .menu-icon {
+            display: none;
+        }
+
+        &.show-header-search:not(.explore-header) {
             @media (max-width: 599px) {
                 .logo-img {
                     display: none;
@@ -30,14 +41,60 @@
 
                 .menu-icon {
                     display: block;
-                    width: 32px;
-                    height: 32px;
                 }
 
                 .gig-filter {
                     flex: 1;
                     width: auto;
                     align-items: center;
+                }
+            }
+        }
+
+        &.explore-header {
+            @media (max-width: 599px) {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                margin-block-end: 1rem;
+
+                .header-logo-wrapper {
+                    width: 42px;
+                    height: 42px;
+                    display: grid;
+                    place-items: center;
+                }
+
+                .menu-icon {
+                    display: block;
+                    grid-column: 1;
+                    grid-row: 1;
+                }
+
+                .header-logo {
+                    grid-column: 2;
+                    grid-row: 1;
+                    justify-self: center;
+                }
+
+                .header-right {
+                    grid-column: 3;
+                    grid-row: 1;
+                    justify-self: end;
+                }
+
+                .gig-filter {
+                    grid-column: 1 / -1;
+                    grid-row: 2;
+                    width: 100%;
+                }
+
+                .search-bar--header {
+                    width: 100%;
+
+                    input {
+                        width: 100%;
+                    }
                 }
             }
         }
