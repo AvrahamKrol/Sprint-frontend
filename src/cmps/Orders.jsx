@@ -126,8 +126,7 @@ export function Orders() {
                 </p>
 
                 <p
-                  // style={{ backgroundColor: statusColor(order?.status) }}
-                  className="order-status"
+                  className={order?.status === 'Complated' ? 'order-status green-status' : 'order-status' }
                 >
                   {order?.status}
                 </p>
@@ -150,6 +149,33 @@ export function Orders() {
                       </button>
                   </div>
                   )}
+
+              {order.status === 'Approved' && (
+
+                  <div className="order-list-btns-div">
+                      <button
+                        className="approve-btn"
+                        onClick={() => updateStatus(order, 'Delivered')}
+                      >
+                       Delivered
+                      </button>
+
+                  </div>
+                  )}
+
+                  {order.status === 'Delivered' && (
+
+                  <div className="order-list-btns-div">
+                      <button
+                        className="approve-btn"
+                        onClick={() => updateStatus(order, 'Complated')}
+                      >
+                       Complated
+                      </button>
+
+                  </div>
+                  )}
+
               </li>
             )
           })}
