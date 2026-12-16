@@ -63,7 +63,7 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
         <p className='price'>From <div className='flex'><img src="/icons/shekel-icon.png" alt="" />{gig.price}</div></p>
         {(
               <div className="actions">
-                <button onClick={() => onUpdateGig(gig)}>Edit</button>
+                {/* <button onClick={() => onUpdateGig(gig)}>Edit</button> */}
                 <button onClick={() => onRemoveGig(gig._id)}>x</button>
               </div>
             )}

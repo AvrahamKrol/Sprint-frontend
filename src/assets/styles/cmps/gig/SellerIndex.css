@@ -211,11 +211,14 @@
 
 .order-li {
     display: grid;
-    grid-template-columns: 2fr 2fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr 2fr;
     align-items: center;
     gap: 16px;
+
     min-height: 65px;
     padding-inline: 10px;
+
+    color: var(--clr-black);
     border-bottom: 1px solid var(--clr-seller-border);
 
     &>* {
@@ -242,21 +245,31 @@
 }
 
 .order-status {
-    width: fit-content;
+    display: flex;
+    justify-content: center;
+    
+    width: 70px;
     padding: 5px 10px;
-    color: var(--clr-white);
-    border-radius: 4px;
+   
+    color: var(--clr-black);
+    background-color: var(--clr-seller-border);
+    border-radius: 8px;
     font-size: 12px;
     white-space: nowrap;
 }
 
+
 .order-list-btns-div {
     display: flex;
-    gap: 8px;
+    justify-self: end;
+    gap: 2px;
 
     button {
         padding: 6px 12px;
         margin: 0;
+
+        color: var(--clr-black);
+        border: 2px solid var(--clr-seller-border);
         border-radius: 4px;
         font-size: 13px;
         cursor: pointer;
@@ -264,20 +277,18 @@
     }
 
     .approve-btn {
-        background-color: #1DBF73;
-        color: white;
+        background-color: var(--clr-white);
 
         &:hover {
-            background-color: #19a463;
+            background-color: var(--clr-gray-hov);
         }
     }
 
     .reject-btn {
-        background-color: #ff0a50;
-        color: white;
+        background-color: var(--clr-white);
 
         &:hover {
-            background-color: #df0845;
+           background-color: var(--clr-gray-hov);
         }
     }
 }
