@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 
-import time from '../../public/icons/time-icon.svg'
-import revision from '../../public/icons/revision-icon.svg'
 import { formatPrice } from '../helpers/formatTime'
 
 export function GigPackages({
@@ -49,16 +47,40 @@ export function GigPackages({
 
         <ul className="package-info">
           <li>
-            <img src={time} alt="" />
-            <span>{currentPackage.deliveryTime}-day delivery</span>
+            <div className="package-info-item">
+              <img src="/icons/time-icon.svg" alt="" />
+              <span>{currentPackage.deliveryTime}-day delivery</span>
+            </div>
+
+            <div className="package-info-item">
+              <img src="/icons/revision-icon.svg" alt="" />
+              <span>{currentPackage.revisions} revisions</span>
+            </div>
           </li>
-          <li>
-            <img src={revision} alt="" />
-            <span>{currentPackage.revisions} revisions</span>
+          <li className="package-list-item">
+            <div>
+              <img src="/icons/v-icon.svg" alt="v icon" />
+              <span>Source code</span>
+            </div>
+            <div>
+              <img src="/icons/v-icon.svg" alt="v icon" />
+              <span>Detailed code comments</span>
+            </div>
+            <div>
+              <img src="/icons/v-icon.svg" alt="v icon" />
+              <span>Design customization</span>
+            </div>
+            <div>
+              <img src="/icons/v-icon.svg" alt="v icon" />
+              <span>Responsive design</span>
+            </div>
           </li>
         </ul>
         <button className="continue-btn" onClick={setIsOrderOpen}>
           Continue
+          <span>
+            <img src="/icons/arrow-right.svg" alt="arrow to right icon" />
+          </span>
         </button>
       </div>
     </section>

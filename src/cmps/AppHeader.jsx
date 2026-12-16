@@ -25,6 +25,7 @@ export function AppHeader() {
   const menuRef = useRef(null)
 
   const isHome = pathname === '/'
+
   const isSellerArea = pathname.startsWith('/seller') || pathname === '/addGig'
 
   const isHeroSearchVisible = useHeroVisible(isHome)
@@ -88,16 +89,33 @@ export function AppHeader() {
 
   return (
     <header
-      className={`app-header full ${isHome ? 'sticky' : 'border-bottom'}`}
+      className={`app-header full ${
+        isHome ? 'sticky' : 'border-bottom'
+      } ${!isHome ? 'explore-header-page' : ''}`}
     >
-      <div className="header-content">
+      <div
+        className={`header-content
+          ${showHeaderSearch ? 'show-header-search' : ''}
+          ${!isHome ? 'explore-header' : ''}
+        `}
+      >
         {!isSellerArea && (
-          <NavLink
-            to={user ? '/gig' : '/'}
-            onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
-          >
-            <img className="logo-img" src="/img/logo.png" alt="logo image" />
-          </NavLink>
+          <>
+            <div className="header-logo-wrapper">
+              <img
+                className="menu-icon"
+                src="/icons/menu-icon.svg"
+                alt="menu icon"
+              />
+            </div>
+            <NavLink
+              className="header-logo"
+              to="/"
+              onClick={() => setFilterBy(gigService.setEmptyFilterBy())}
+            >
+              <img className="logo-img" src="/img/logo.png" alt="logo image" />
+            </NavLink>
+          </>
         )}
         {showHeaderSearch && !isSellerArea && (
           <GigFilter filterBy={filterBy} setFilterBy={onSetFilterBy} />
@@ -176,9 +194,8 @@ export function AppHeader() {
             </div>
           )}
         </div>
-
-        <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
       </div>
+      <AuthModal mode={modalMode} onClose={() => setModalMode(null)} />
     </header>
   )
 }

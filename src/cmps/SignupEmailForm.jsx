@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 const rules = [
   { id: 'len', text: 'At least 8 characters', test: (p) => p.length >= 8 },

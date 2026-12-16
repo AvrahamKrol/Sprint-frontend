@@ -1,3 +1,6 @@
+import { formatNumber } from '../helpers/formatTime'
+import { getRandomIntInclusive } from '../services/util.service'
+
 export function TalentImgCard({ talent }) {
   return (
     <article className="talent-img-card">
@@ -10,9 +13,9 @@ export function TalentImgCard({ talent }) {
         <h3>{talent?.name}</h3>
 
         <div className="talent-card__rating">
-          <span>★</span>
-          <span>{talent?.rating}</span>
-          {/* <span>({talent?.reviewsCount})</span> */}
+          <img src="/icons/white-start-icon.svg" alt="star svg" />
+          <span>{formatNumber(talent?.rating)}</span>
+          <span>({formatNumber(getRandomIntInclusive(300, 5000))})</span>
         </div>
       </div>
     </article>

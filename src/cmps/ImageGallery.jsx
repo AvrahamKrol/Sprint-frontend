@@ -4,8 +4,34 @@ export function ImageGallery({ images = [] }) {
   const [activeImage, setActiveImage] = useState(0)
   return (
     <>
-      <div className="main-image">
-        <img src={images[activeImage]} alt="Gig preview" />
+      <div className="gallery-stage">
+        <div className="main-image">
+          <div
+            className="slide-track"
+            style={{ transform: `translateX(-${activeImage * 100}%)` }}
+          >
+            {images.map((img, idx) => (
+              <img key={img} src={img} alt={`Gig preview ${idx + 1}`} />
+            ))}
+          </div>
+        </div>
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="slide-btn prev"
+              onClick={() =>
+                setActiveImage((i) => (i - 1 + images.length) % images.length)
+              }
+            />
+            <button
+              type="button"
+              className="slide-btn next"
+              onClick={() => setActiveImage((i) => (i + 1) % images.length)}
+            />
+          </>
+        )}
       </div>
 
       <div className="thumbnails">
