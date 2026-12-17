@@ -1,0 +1,126 @@
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 8px;
+}
+
+.filter-div{
+    position: relative;
+    
+}
+
+.filter-label {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    width: fit-content;
+    height: 40px;
+    padding-block: 4px;
+    padding-inline: 1rem;
+
+    background-color: var(--clr-white);
+    border: 1px solid #e4e5e7;
+    border-radius:9999px;
+    font-weight: 600;
+    font-size: 1rem;
+
+    /* ::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+} */
+}
+
+.filter-select {
+    appearance: none;
+    
+    width: auto;
+    padding: 0;
+
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+
+    color: var(--clr-black);
+    background-color:  var(--clr-white);
+    
+    &:hover{
+        background-color: var(--clr-white)
+    }
+
+    &:focus {
+    outline: none;
+    box-shadow: none;
+    border: none; 
+    }
+}
+
+.tags-option-place{
+    position:absolute;
+    display: grid;
+    gap:1em;
+    left:0;
+    top:102%;
+}
+
+.sort-option-place{
+    position:absolute;
+    display: grid;
+    gap:1em;
+    right:0;
+    top:102%;
+
+}
+
+.tags-option{
+    width: 250px;
+    padding:20px;
+    
+    color: #222325;
+    background-color: var(--clr-white);
+    border-radius: .5rem;
+    font-weight: 600;
+    font-family: var(--Macan);
+    line-height: 22px;
+    
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+
+    & > label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+   }
+
+   & input{
+    width: 20px;
+    height: 20px;
+    margin-bottom: 5px;
+    
+    cursor: pointer;
+   }
+}
+
+.sort-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    
+    color: #74767e;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 120%;
+}
+
+.sort-label {
+    padding-block: 10px;
+    padding-inline: .5rem;
+    
+    border: none;
+    font-weight: 600;
+}

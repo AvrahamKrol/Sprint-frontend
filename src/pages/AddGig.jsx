@@ -41,7 +41,7 @@ export function AddGig(){
          try {
               await addGig(gigDetails)
               showSuccessMsg('Gig added')
-              //navigate('/seller')
+              navigate('/seller')
             } catch (err) {
               showErrorMsg('Cannot add gig')
             }
