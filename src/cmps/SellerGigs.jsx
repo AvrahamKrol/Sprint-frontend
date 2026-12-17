@@ -4,28 +4,40 @@ import { NavLink } from 'react-router-dom'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
-import { addGig, loadGigs } from '../store/actions/gig.actions'
+import { loadGigs, updateGig } from '../store/actions/gig.actions'
 
 export function SellerGigs() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [gigFilter, setGigFilter] = useState('active')
+  const [filteredGigs,setFilteredGigs] = useState()
+  const [ lastBtnOpen,setLastBtnOpen ] = useState(false) 
 
   useEffect(() => {
     loadGigs({ txt: '', tag: '', minPrice: 0 })
+    getFilteredGigs()
   }, [])
 
-  async function onAddGig() {
-    const gig = { price: 0, owner: {} }
-    try {
-      const savedGig = await addGig(gig)
-      showSuccessMsg(`Gig added (id: ${savedGig._id})`)
-    } catch (err) {
-      const errorMsg = err.response?.data?.err || 'Cannot add gig'
-      showErrorMsg(errorMsg)
-    }
-  }
+  useEffect(() => {
+    getFilteredGigs()
+  }, [gigFilter,gigs])
 
+ function getFilteredGigs(){
+     var gigToSet
+
+     gigFilter ==='active' ? 
+     gigToSet = gigs.filter((gig) => gig.owner?._id === loggedInUser?._id && gig.status === 'active') : 
+     gigToSet = gigs.filter((gig) => gig.owner?._id === loggedInUser?._id && gig.status === 'paused')
+
+     setFilteredGigs(gigToSet)
+ }
+
+ function updateGigStatus(gig){
+        if(gig.status==='active')updateGig(({...gig,status:'paused'}))
+        if(gig.status==='paused')updateGig(({...gig,status:'active'}))
+ }
+
+  if (!gigs || !filteredGigs) return
   return (
     <section className="seller-gigs-container">
       <h1 className="seller-title">Gigs</h1>
@@ -38,25 +50,6 @@ export function SellerGigs() {
           >
             ACTIVE
           </button>
-          {/* <button
-            className={gigFilter === 'pending' ? 'black-color' : ''}
-            onClick={() => setGigFilter('pending')}
-          >
-            PENDING APPROVAL
-          </button> */}
-          {/* <button
-            className={gigFilter === 'modification' ? 'black-color' : ''}
-            onClick={() => setGigFilter('modification')}
-          >
-            REQUIRES MODIFICATION
-          </button> */}
-          {/* <button
-            className={gigFilter === 'draft' ? 'black-color' : ''}
-            onClick={() => setGigFilter('draft')}
-          >
-            DRAFT
-          </button> */}
-
           <button
             className={gigFilter === 'paused' ? 'black-color' : ''}
             onClick={() => setGigFilter('paused')}
@@ -81,11 +74,11 @@ export function SellerGigs() {
           <p>ORDERS</p>
           <p>CANCELLATIONS</p>
         </li>
-        {gigs
-          .filter((gig) => gig.owner?._id === loggedInUser?._id)
+        {filteredGigs
           .map((gig) => {
             return (
               <li key={gig._id} className="seller-li black-color">
+                {console.log('gig',gig)}
                 <div className="seller-div">
                   <img className="seller-gig-img" src={gig.imgUrls[0]} alt="" />
                   <p>{gig.title}</p>
@@ -97,14 +90,20 @@ export function SellerGigs() {
                 <div className="seller-list-last-cell">
                   <p>0%</p>
                   <div style={{position:'relative'}}>
-                    <button className="seller-delete-button">
+                    <button className="seller-delete-button" onClick={()=>setLastBtnOpen(!lastBtnOpen)}>
                       <img src="icons/arrow-down.png" with={20} height={20}/>
                     </button>
-                    <div className='seller-gig-option'>
-                      <button>Preview</button>
-                      <button>Pause</button>
+                    
+                    <div style={!lastBtnOpen ? {display:'none'} : {}} className='seller-gig-option'>
+                      
+                      <a href={`http://localhost:5173/gig/${gig._id}`}>Preview</a>
+
+                      <button onClick={()=>updateGigStatus(gig)}>{gig.status==='active' ?'Pause' : 'Active'}</button>
+
                       <button>Delete</button>
+
                     </div>
+
                   </div>
                 </div>
               </li>

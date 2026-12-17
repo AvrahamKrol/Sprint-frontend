@@ -184,12 +184,19 @@
     background-color: var(--clr-white);
     box-shadow: 0 3px 10px rgba(0, 0, 0, .13); 
 
-    & > button{
+    & > button,a{
+        display: flex;
+        justify-content: center;
+        
         width: 100%;
         margin: 0;
+        padding: .5em;
 
         color:var(--clr-black);
         background-color: var(--clr-white);
+        font-size: 14px;
+        text-decoration: none;
+        
 
         &:hover{
             background-color: var(--clr-gray-hov);
