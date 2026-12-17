@@ -76,6 +76,7 @@ export function HomePage() {
         </div>
       </section>
       <TalentSection />
+      <HirePeople />
       <section className="home-category-container">
         {gigTags.map((tag) => (
           <a
@@ -88,8 +89,7 @@ export function HomePage() {
           </a>
         ))}
       </section>
-      {/* <CategoryShowcase /> */}
-      <HirePeople />
+      <CategoryShowcase />
     </>
   )
 }

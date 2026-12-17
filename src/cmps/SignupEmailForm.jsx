@@ -15,6 +15,7 @@ const rules = [
   { id: 'num', text: 'At least 1 number', test: (p) => /\d/.test(p) },
 ]
 
+// eslint-disable-next-line react/prop-types
 export function SignupEmailForm({ mode = 'signup', onSubmit, onModeChange }) {
   const [creds, setCreds] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
