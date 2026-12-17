@@ -1,0 +1,32 @@
+.carousel-btn {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .hire-carousel>button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background-color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    border-radius: 50%;
+    box-shadow: 0 2px rgb(0 0 0 / 20%);
+
+  }
+
+  .hire-carousel>button:first-child {
+    left: 8px;
+  }
+
+  .hire-carousel>button:last-child {
+    right: 8px;
+  }
+}

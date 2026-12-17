@@ -1,0 +1,152 @@
+.hire-section {
+  margin-top: 40px;
+  margin-bottom: 150px;
+
+  h3 {
+    font-size: 40px;
+    font-weight: 200;
+    margin: 0;
+    margin-bottom: 4px;
+
+    @media (max-width: 900px) {
+      font-size: 28px;
+      letter-spacing: -.06em;
+    }
+  }
+
+  p {
+    font-size: 1rem;
+    font-weight: 200;
+    line-height: 24px;
+    color: var(--clr-gray-dark);
+  }
+}
+
+.hire-carousel {
+  position: relative;
+}
+
+.hire-img-section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-xs);
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+  }
+}
+
+.hire-person-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: inherit;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    backdrop-filter: blur(12px);
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 45%) 75%,
+        rgb(0 0 0 / 85%) 100%);
+    mask-image: linear-gradient(to bottom, transparent, black 75%);
+    pointer-events: none;
+  }
+
+}
+
+.hire-person-info {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+
+
+  .fullname {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 26px;
+  }
+
+  .role {
+    font-size: 16px;
+    font-weight: 200;
+    line-height: 24px;
+    color: #efeff0;
+  }
+
+  .desc {
+    font-size: 14px;
+    font-weight: 200;
+    line-height: 22px;
+    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    color: white;
+    margin-top: 8px;
+  }
+}
+
+.carousel-btn {
+  display: none;
+}
+
+
+@media (max-width: 1120px) {
+  .hire-img-section {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+
+    .hire-person-card {
+      flex: 0 0 330px;
+      width: 330px;
+    }
+  }
+
+  .hire-carousel>button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    color: black;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background-color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    border-radius: 50%;
+    box-shadow: 0 2px rgb(0 0 0 / 20%);
+
+  }
+
+  .hire-carousel>button:first-child {
+    left: 8px;
+  }
+
+  .hire-carousel>button:last-child {
+    right: 8px;
+  }
+}
