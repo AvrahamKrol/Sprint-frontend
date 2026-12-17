@@ -14,6 +14,8 @@ import payoneer from '../../public/icons/payoneer-trusted.svg'
 import { useEffect, useRef } from 'react'
 
 import { gigTags } from '../services/gig/gig.service.local'
+import { CategoryShowcase } from '../cmps/CategoryShowcase'
+import { HirePeople } from '../cmps/HirePeople'
 
 export function HomePage() {
   const trustedBy = [
@@ -74,10 +76,20 @@ export function HomePage() {
         </div>
       </section>
       <TalentSection />
-
-      <div className='home-category-container'>
-          {gigTags.map(tag =><a to="/gig" onClick={()=>setCategory(tag)} className='home-category'>{tag}</a>)}
-        </div>      
+      <section className="home-category-container">
+        {gigTags.map((tag) => (
+          <a
+            to="/gig"
+            key={tag}
+            onClick={() => setCategory(tag)}
+            className="home-category"
+          >
+            {tag}
+          </a>
+        ))}
+      </section>
+      {/* <CategoryShowcase /> */}
+      <HirePeople />
     </>
   )
 }

@@ -153,6 +153,7 @@
         display: flex;
         margin-inline-start: auto;
         gap: var(--space-sm);
+        margin-left: 16px;
 
         &>button {
             margin: 0;
@@ -161,6 +162,17 @@
             font-size: 16px;
             line-height: 1.5em;
             border-radius: var(--space-sm);
+
+        }
+
+        .signin-link {
+            background-color: transparent;
+            color: var(--clr-black);
+            transition: background 0.3s ease;
+
+            &:hover {
+                background-color: var(--clr-gray-hov);
+            }
         }
 
         .user-menu {

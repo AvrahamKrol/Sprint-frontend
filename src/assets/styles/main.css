@@ -12,7 +12,6 @@
 @import "cmps/HomePage";
 @import "cmps/Chat";
 @import "cmps/ImageGallery";
-
 @import "cmps/AppHeader";
 @import "cmps/AppFooter";
 @import "cmps/UserMsg";
@@ -22,6 +21,8 @@
 @import "cmps/Modal";
 @import "cmps/SignupEmailForm";
 @import "cmps/AuthModal";
+@import "cmps/CategoryShowcase";
+@import "cmps/HirePeople.css";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";
