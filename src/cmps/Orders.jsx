@@ -7,11 +7,31 @@ import { getFutureDate } from '../services/util.service'
 export function Orders() {
   const orders = useSelector((storeState) => storeState.orderModule.orders)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
+  
   const [orderFilter, setOrderFilter] = useState('active')
+  const [ filteredOrders, setFilteredOrders ] = useState([])
+
+  
 
   useEffect(() => {
     loadOrders()
-  }, [])
+    getFilteredOrders()
+  }, [orderFilter])
+  
+  function getFilteredOrders(){
+    var userOrders = orders.filter((order) => order.seller?.id === loggedInUser?._id)
+    if(orderFilter==='active') userOrders = userOrders.filter((order) => order.status === 'Pending' || order.status === 'Approved')
+    if(orderFilter==='delivered') userOrders = userOrders.filter((order) => order.status === 'Delivered')
+    if(orderFilter==='complated') userOrders = userOrders.filter((order) => order.status === 'Complated')
+    if(orderFilter==='deleted') userOrders = userOrders.filter((order) => order.status === 'Rejected')
+    if(orderFilter==='late') userOrders = userOrders.filter((order) =>(
+
+      order.createdAt + ((24 * 60 * 60 * 1000) * order.package?.deliveryTime) < Date.now()
+    
+    ))
+    setFilteredOrders(userOrders)  
+    console.log('userOrders',userOrders)
+    }
 
   async function updateStatus(order, status) {
     try {
@@ -26,23 +46,8 @@ export function Orders() {
     }
   }
 
-  function statusColor(status) {
-    switch (status) {
-      case 'Rejected':
-        return '#ff0a50'
 
-      case 'Approved':
-        return '#1DBF73'
-
-      case 'Pending':
-        return '#d96516'
-
-      default:
-        return 'transparent'
-    }
-  }
-
-  if (!orders) return <p>No orders to show</p>
+  if (!orders || !filteredOrders) return <p>No orders to show</p>
 
   return (
     <section className="order-container">
@@ -96,12 +101,11 @@ export function Orders() {
           <p>ACTION</p>
         </li>
 
-        {orders
+        {filteredOrders
           .filter((order) => order.seller?.id === loggedInUser?._id)
           .map((order) => {
             return (
               <li key={order._id} className="order-li">
-                {console.log('O',order)}
                 <div className="clint-name-div">
                   <img
                     className="order-user-img"

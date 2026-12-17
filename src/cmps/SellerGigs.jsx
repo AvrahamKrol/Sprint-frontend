@@ -56,12 +56,7 @@ export function SellerGigs() {
           >
             DRAFT
           </button> */}
-          <button
-            className={gigFilter === 'deleted' ? 'black-color' : ''}
-            onClick={() => setGigFilter('deleted')}
-          >
-            DELETED
-          </button>
+
           <button
             className={gigFilter === 'paused' ? 'black-color' : ''}
             onClick={() => setGigFilter('paused')}
@@ -101,7 +96,16 @@ export function SellerGigs() {
 
                 <div className="seller-list-last-cell">
                   <p>0%</p>
-                  <button className="seller-delete-button">X</button>
+                  <div style={{position:'relative'}}>
+                    <button className="seller-delete-button">
+                      <img src="icons/arrow-down.png" with={20} height={20}/>
+                    </button>
+                    <div className='seller-gig-option'>
+                      <button>Preview</button>
+                      <button>Pause</button>
+                      <button>Delete</button>
+                    </div>
+                  </div>
                 </div>
               </li>
             )
