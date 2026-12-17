@@ -49,11 +49,14 @@
       font-weight: 600;
       padding-block-end: 1rem;
       margin: 0;
+      margin-block-start: .5rem;
     }
 
     .details-avatar {
       border-radius: 50%;
       width: 62px;
+      height: 62px;
+      object-fit: cover;
     }
 
     .seller-overview {
@@ -164,13 +167,13 @@
     padding-block: 52px;
 
     & h3 {
-      font-size: 32px;
+      font-size: 20px;
     }
 
     & p {
-      font-size: 24px;
+      font-size: 16px;
       font-weight: 200;
-      line-height: 40px;
+      line-height: 24px;
     }
 
     @media (max-width: 900px) {
@@ -224,11 +227,78 @@
 
   .details-sidebar {
     grid-column: 2;
-    border: 1px solid #dbdbdb;
-    border-radius: var(--space-sm);
     overflow: hidden;
     position: sticky;
     top: 100px;
+
+    .gig-actions {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      padding-block-end: 12px;
+      margin-block-end: 16px;
+      gap: 12px;
+
+      button {
+        margin: 0;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+      }
+
+      .like-btn {
+        padding: 0;
+        color: #b5b6ba;
+        margin-inline: 6px;
+
+        img {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      .like-count {
+        position: relative;
+        border: 2px solid #dadbdd;
+        padding: 2px 10px;
+        border-radius: 7px;
+        font-size: 14px;
+        line-height: 24px;
+        color: #404145;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: -12px;
+          top: 50%;
+          width: 12px;
+          height: 12px;
+          background: white;
+          border-left: 2px solid #dadbdd;
+          border-bottom: 2px solid #dadbdd;
+          transform: translateY(-50%) rotate(45deg);
+        }
+      }
+
+      .action-btn {
+        border: 1px solid #dadbdd;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 8px 16px;
+
+        img {
+          width: 16px;
+          height: 16px;
+        }
+
+        .more-icon {
+          font-size: 16px;
+          font-weight: bold;
+          letter-spacing: 3px;
+        }
+      }
+    }
 
     @media (max-width:900px) {
       grid-column: 1 / -1;

@@ -1,6 +1,7 @@
 .category-showcase {
   padding-block: 32px;
   overflow: hidden;
+  margin-bottom: 150px;
 
   .category-tabs-wrapper {
     position: relative;

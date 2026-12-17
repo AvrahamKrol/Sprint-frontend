@@ -14,6 +14,7 @@ import { GigOrder } from '../cmps/GigOrder.jsx'
 import { AuthModal } from '../cmps/AuthModal'
 import { getRandomIntInclusive } from '../services/util.service.js'
 import { SellerAbout } from '../cmps/SellerAbout.jsx'
+import { Breadcrumbs } from '../cmps/BreadCrumbs.jsx'
 
 export function GigDetails() {
   const { gigId } = useParams()
@@ -24,6 +25,8 @@ export function GigDetails() {
 
   const owner = {
     ...gig?.owner,
+    imgUrl:
+      'https://res.cloudinary.com/cdttbpyf/image/upload/ar_1:1,c_crop,g_auto:face,w_300/r_max/co_rgb:68D2E7,e_outline:outer:15/12-illustration.webp',
     isAgency: true,
     employees: 13,
     memberSince: 'Jan 2022',
@@ -109,6 +112,7 @@ export function GigDetails() {
   return (
     <section className="gig-details">
       <article className="details-main">
+        <Breadcrumbs tags={gig?.tags} />
         <h1 className="gig-title">{gig && gig.title}</h1>
         <div className="seller-overview">
           <img
@@ -121,7 +125,9 @@ export function GigDetails() {
             <div className="owner-rating">
               <Rating rating={gig?.owner?.rate} />
               <span className="rating-count">{gig?.owner?.rate}</span>
-              <span className="reviews-count">{`${reviewCount} reviews`} </span>
+              <span className="reviews-count">
+                {`(${reviewCount} reviews)`}{' '}
+              </span>
             </div>
           </div>
         </div>
@@ -141,6 +147,21 @@ export function GigDetails() {
         <SellerAbout owner={owner} reviewsCount={reviewCount} />
       </article>
       <article className="details-sidebar">
+        <div className="gig-actions">
+          <button className="like-btn">
+            <img src="/icons/heart-full.svg" alt="like icon" />
+          </button>
+
+          <button className="like-count">1,069</button>
+
+          <button className="action-btn">
+            <img src="/icons/share-icon.svg" alt="Share" />
+          </button>
+
+          <button className="action-btn">
+            <img src="/icons/report-icon.svg" className="more-icon" />
+          </button>
+        </div>
         <GigPackages
           packages={gig?.packages}
           setIsOrderOpen={handlePackageContinue}

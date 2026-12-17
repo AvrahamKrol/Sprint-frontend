@@ -24,6 +24,7 @@
 @import "cmps/CategoryShowcase";
 @import "cmps/HirePeople.css";
 @import "cmps/SellerAbout.css";
+@import "cmps/Breadcrumbs.css";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";

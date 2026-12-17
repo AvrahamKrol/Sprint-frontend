@@ -1,4 +1,6 @@
 .seller-about {
+  grid-column: 1 / -1;
+
   & h2 {
     font-size: 1.25rem;
     margin: 0 0 1.25rem;
@@ -129,6 +131,7 @@
 
     & dt {
       color: #74767e;
+      margin-block-end: 8px;
     }
 
     & dd {
