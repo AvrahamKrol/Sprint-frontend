@@ -34,6 +34,18 @@ export function ImageGallery({ images = [] }) {
         )}
       </div>
 
+      {images.length > 1 && (
+        <div className="gallery-dots">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              className={activeImage === index ? 'active' : ''}
+              onClick={() => setActiveImage(index)}
+            />
+          ))}
+        </div>
+      )}
+
       <div className="thumbnails">
         {images?.map((image, index) => (
           <img

@@ -95,3 +95,35 @@
 .thumbnails .thumbnails img.active {
   opacity: 1;
 }
+
+.gallery-dots {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .thumbnails {
+    display: none;
+  }
+
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+
+    button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: #d1d1d1;
+      cursor: pointer;
+
+      &.active {
+        background-color: #1dbf73;
+      }
+    }
+  }
+}

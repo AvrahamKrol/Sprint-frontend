@@ -16,6 +16,7 @@
     grid-column: 1 / -1;
     grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
     padding-inline: 0;
+    padding-block-start: 0;
 
     .gig-title,
     .seller-overview,
@@ -50,6 +51,11 @@
       padding-block-end: 1rem;
       margin: 0;
       margin-block-start: .5rem;
+
+      @media (max-width:599px) {
+        font-size: 1.5rem;
+        line-height: 32px;
+      }
     }
 
     .details-avatar {
@@ -184,7 +190,8 @@
       .gig-title,
       .seller-overview,
       .loyalty,
-      .gig-about {
+      .gig-about,
+      .breadcrumbs {
         grid-column: 2;
         min-width: 0;
       }
