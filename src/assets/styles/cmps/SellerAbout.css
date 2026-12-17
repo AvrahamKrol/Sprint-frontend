@@ -1,0 +1,189 @@
+.seller-about {
+  & h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1.25rem;
+  }
+
+  & h3,
+  & h4,
+  & p,
+  & dl,
+  & dd {
+    margin: 0;
+  }
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .seller-head {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .seller-logo {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid #e4e5e7;
+    border-radius: 12px;
+  }
+
+  .seller-main {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .seller-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    & h3 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .seller-meta {
+    display: flex;
+    gap: 14px;
+    color: #404145;
+  }
+
+  .seller-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+
+    .count {
+      color: #74767e;
+      font-weight: 400;
+      text-decoration: underline;
+    }
+  }
+
+  .badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .badge-pro {
+    background: #dcdcf8;
+    color: #3b3b9c;
+  }
+
+  .badge-top {
+    background: #ffe8bf;
+    color: #5d3a00;
+  }
+
+  .contact-btn {
+    margin-block: 1.25rem;
+    margin-inline: 0;
+    padding: 10px 22px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #222325;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--clr-black);
+    cursor: pointer;
+
+    &:hover {
+      background: #f5f5f5;
+    }
+  }
+
+  .seller-card {
+    border: 1px solid #e4e5e7;
+    border-radius: 8px;
+  }
+
+  .seller-vetted {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e4e5e7;
+
+    & ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+  }
+
+  .seller-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    padding: 1.5rem;
+
+    & dt {
+      color: #74767e;
+    }
+
+    & dd {
+      font-weight: 600;
+    }
+  }
+
+  .seller-bio {
+    margin-inline: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid #e4e5e7;
+    color: #62646a;
+    line-height: 1.6;
+  }
+
+  .seller-clients {
+    margin-inline: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid #e4e5e7;
+
+    & h4 {
+      margin-block-end: 1rem;
+    }
+
+    & ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    & img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border: 1px solid #e4e5e7;
+      border-radius: 6px;
+    }
+
+    .client-name {
+      font-weight: 600;
+    }
+
+    .client-field {
+      color: #74767e;
+      font-size: 0.875rem;
+    }
+  }
+
+  .star {
+    color: #222325;
+  }
+}

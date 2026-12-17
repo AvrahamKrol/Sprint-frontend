@@ -13,12 +13,34 @@ import { GigPackages } from '../cmps/GigPackages.jsx'
 import { GigOrder } from '../cmps/GigOrder.jsx'
 import { AuthModal } from '../cmps/AuthModal'
 import { getRandomIntInclusive } from '../services/util.service.js'
+import { SellerAbout } from '../cmps/SellerAbout.jsx'
 
 export function GigDetails() {
   const { gigId } = useParams()
   const gig = useSelector((storeState) => storeState.gigModule.gig)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
 
+  const reviewCount = getRandomIntInclusive(300, 10000)
+
+  const owner = {
+    ...gig?.owner,
+    isAgency: true,
+    employees: 13,
+    memberSince: 'Jan 2022',
+    about: `As a Fiverr Top Rated and Vetted Pro software agency, ${gig?.owner?.fullName} builds custom web and mobile applications for startups and businesses worldwide. Our expertise includes SaaS platforms, MVPs, CRM and ERP systems, AI agents, automation, API integrations and Odoo solutions. Our in house developers, tech leads, project managers and QA specialists handle planning through launch, with free project scoping, weekly demos and ongoing support. Message us your requirements to discuss your project and get a clear, honest estimate.`,
+    clients: [
+      { name: 'GSK', field: 'Pharmaceutical', imgUrl: '/img/GSK.webp' },
+      {
+        name: 'Vercel',
+        field: 'Software Development',
+        imgUrl: '/img/versel.webp',
+      },
+    ],
+    vettedFor: ['Mobile App Development', 'Software Development'],
+    lastDelivery: gig?.lastDelivery,
+    loc: gig?.loc,
+    avgResponseTime: gig?.avgResponseTime,
+  }
   const [isOrderOpen, setIsOrderOpen] = useState(false)
   const [selectedPackage, setSelectedPackage] = useState({})
   const [authMode, setAuthMode] = useState(null)
@@ -99,9 +121,7 @@ export function GigDetails() {
             <div className="owner-rating">
               <Rating rating={gig?.owner?.rate} />
               <span className="rating-count">{gig?.owner?.rate}</span>
-              <span className="reviews-count">
-                ({getRandomIntInclusive(300, 10000)} reviews)
-              </span>
+              <span className="reviews-count">{`${reviewCount} reviews`} </span>
             </div>
           </div>
         </div>
@@ -117,6 +137,8 @@ export function GigDetails() {
             <p>{gig.about}</p>
           </div>
         )}
+
+        <SellerAbout owner={owner} reviewsCount={reviewCount} />
       </article>
       <article className="details-sidebar">
         <GigPackages
