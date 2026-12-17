@@ -173,6 +173,9 @@ export function AppHeader() {
                   <div className="user-dropdown">
                     <h4>{user?.fullName}</h4>
                     <p>{user?.username}</p>
+                    <button className="orders-link" onClick={onOrdersClick}>
+                      Orders
+                    </button>
                     <button className="mode" onClick={onSwitchMode}>
                       {!isSellerArea ? 'Switch to Selling' : 'Switch to Buying'}
                     </button>
