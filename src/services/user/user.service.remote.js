@@ -45,7 +45,7 @@ async function login(userCred) {
 async function signup(userCred) {
   if (!userCred.imgUrl)
     userCred.imgUrl =
-      'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
+      'https://res.cloudinary.com/cdttbpyf/image/upload/v1797534584/premium_photo-1664536392896-cd1743f9c02c.avif'
 
   const user = await httpService.post('auth/signup', userCred)
   return saveLoggedinUser(user)

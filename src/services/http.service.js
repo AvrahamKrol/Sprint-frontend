@@ -38,8 +38,8 @@ async function ajax(endpoint, method = 'GET', data = null) {
     )
     console.dir(err)
     if (err.response) {
-      console.log(err.response.data)
-      const errorMsg = err.response.data || 'Something went wrong'
+      const errorMsg =
+        err.response.data?.err || err.response.data || 'Something went wrong'
 
       showErrorMsg(errorMsg)
     }

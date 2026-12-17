@@ -41,7 +41,9 @@ export function AuthModal({ mode, onClose }) {
       if (!isDetails) navigate('/gig')
     } catch (err) {
       const errorMsg =
-        err.response?.data || (isSignup ? 'Cannot sign up' : 'Cannot log in')
+        err.response?.data?.err ||
+        err.response?.data ||
+        (isSignup ? 'Cannot sign up' : 'Cannot log in')
 
       showErrorMsg(errorMsg)
     }

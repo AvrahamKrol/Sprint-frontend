@@ -73,7 +73,9 @@ async function login(userCred) {
 async function signup(userCred) {
   const user = {
     ...userCred,
-    imgUrl: userCred.imgUrl || '',
+    imgUrl:
+      userCred.imgUrl ||
+      'https://res.cloudinary.com/cdttbpyf/image/upload/v1797534584/premium_photo-1664536392896-cd1743f9c02c.avif',
     isSeller: false,
   }
 
