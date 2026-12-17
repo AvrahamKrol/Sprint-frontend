@@ -1,6 +1,6 @@
 .buyer-orders-page {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 45px 0;
   color: #404145;
@@ -145,6 +145,10 @@
 .orders-empty {
   padding: 50px 20px;
   text-align: center;
+
+  &>p {
+    margin-block: 1rem;
+  }
 }
 
 @media (max-width: 750px) {
