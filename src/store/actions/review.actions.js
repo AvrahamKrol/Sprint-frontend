@@ -2,7 +2,7 @@ import { reviewService } from '../../services/review'
 
 import { store } from '../store'
 import {
-  // ADD_REVIEW,
+  ADD_REVIEW,
   REMOVE_REVIEW,
   SET_REVIEWS,
 } from '../reducers/review.reducer'
@@ -17,17 +17,17 @@ export async function loadReviews() {
   }
 }
 
-// export async function addReview(review) {
-// 	try {
-// 		const addedReview = await reviewService.add(review)
-// 		store.dispatch(getActionAddReview(addedReview))
-// 		const { score } = addedReview.byUser
-// 		store.dispatch({ type: SET_SCORE, score })
-// 	} catch (err) {
-// 		console.log('ReviewActions: err in addReview', err)
-// 		throw err
-// 	}
-// }
+export async function addReview(review) {
+  try {
+    const addedReview = await reviewService.add(review)
+    store.dispatch(getActionAddReview(addedReview))
+    const { score } = addedReview.byUser
+    store.dispatch({ type: SET_SCORE, score })
+  } catch (err) {
+    console.log('ReviewActions: err in addReview', err)
+    throw err
+  }
+}
 
 export async function removeReview(reviewId) {
   try {

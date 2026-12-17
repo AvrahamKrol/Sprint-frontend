@@ -6,17 +6,10 @@ export const HirePeople = () => {
   const [canScrollRight, setCanScrollRight] = useState(false)
 
   useEffect(() => {
-    console.log('HirePeople mounted')
     const elImages = imagesRef.current
-    console.log('Element:', elImages)
     if (!elImages) return
 
     const updateScrollState = () => {
-      console.log({
-        clientWidth: elImages.clientWidth,
-        scrollWidth: elImages.scrollWidth,
-        scrollLeft: elImages.scrollLeft,
-      })
       setCanScrollLeft(elImages.scrollLeft > 1)
 
       setCanScrollRight(
