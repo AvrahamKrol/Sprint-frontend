@@ -33,7 +33,7 @@
         content: "";
         background: url(/icons/carousel-arrows-icon.svg) no-repeat;
         background-position: 50% -32px;
-        background-size: 16px 68px;
+        background-size: 16px 65px;
         width: 16px;
         height: 16px;
         display: inline-block;
@@ -47,7 +47,7 @@
         content: "";
         background: url(/icons/carousel-arrows-icon.svg) no-repeat;
         background-position: 50% -49px;
-        background-size: 16px 68px;
+        background-size: 16px 65px;
         width: 16px;
         height: 16px;
         display: inline-block;
