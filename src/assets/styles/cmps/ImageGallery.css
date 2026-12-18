@@ -31,9 +31,9 @@
 
       &::after {
         content: "";
-        background: url(/icons/carousel-arrows-icon.svg) no-repeat;
-        background-position: 50% -32px;
-        background-size: 16px 65px;
+        background: url('/icons/carousel-arrows-icon.svg') no-repeat;
+        background-size: 16px 64px;
+        background-position: 50% 0;
         width: 16px;
         height: 16px;
         display: inline-block;
@@ -45,15 +45,23 @@
 
       &::after {
         content: "";
-        background: url(/icons/carousel-arrows-icon.svg) no-repeat;
-        background-position: 50% -49px;
-        background-size: 16px 65px;
+        background: url('/icons/carousel-arrows-icon.svg') no-repeat;
+        background-position: 50% -16px;
+        background-size: 16px 64px;
         width: 16px;
         height: 16px;
         display: inline-block;
       }
     }
   }
+}
+
+&.prev::after {
+  background-position: 50% 0;
+}
+
+&.next::after {
+  background-position: 50% -16px;
 }
 
 .main-image {
