@@ -14,7 +14,7 @@ import { GigOrder } from '../cmps/GigOrder.jsx'
 import { AuthModal } from '../cmps/AuthModal'
 import { getRandomIntInclusive } from '../services/util.service.js'
 import { SellerAbout } from '../cmps/SellerAbout.jsx'
-import { Breadcrumbs } from '../cmps/BreadCrumbs.jsx'
+import { Breadcrumbs } from '../cmps/Breadcrumbs.jsx'
 
 export function GigDetails() {
   const { gigId } = useParams()
