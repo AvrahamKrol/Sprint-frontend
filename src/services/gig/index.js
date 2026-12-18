@@ -30,7 +30,8 @@ function getGigDetails() {
     description: '',
     imgUrl: '',
     price: 0,
-    tags:[]
+    tags:[],
+    status:'active'
   }
 }
 
