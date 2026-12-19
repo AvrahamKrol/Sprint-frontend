@@ -9,7 +9,7 @@ export const gigService = {
 }
 
 async function query(filterBy = { txt: '' }) {
-  return httpService.get(`gig`, filterBy)
+  return httpService.get('gig', { ...filterBy })
 }
 
 function getById(gigId) {

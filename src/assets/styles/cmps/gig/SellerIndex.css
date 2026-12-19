@@ -8,7 +8,7 @@
 .seller-gigs-container {
     padding: 24px 20px;
     width: 100%;
-    margin: 0 auto; 
+    margin: 0 auto;
     background-color: var(--clr-seller-background);
 }
 
@@ -138,19 +138,19 @@
     display: flex;
     gap: 1em;
 
-    > p {
+    >p {
         display: flex;
         margin: 0;
         align-items: center;
     }
 }
 
-.seller-list-last-cell{
+.seller-list-last-cell {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    >p{
+    >p {
         margin: 0;
     }
 }
@@ -168,41 +168,42 @@
     border: 1px solid var(--clr-seller-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    
+
     &:hover {
         background-color: var(--clr-gray-hov);
     }
 }
 
-.seller-gig-option{
+.seller-gig-option {
     position: absolute;
     top: 102%;
     right: 0;
 
     width: 150px;
-    
-    background-color: var(--clr-white);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, .13); 
 
-    & > button,a{
+    background-color: var(--clr-white);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .13);
+
+    &>button,
+    a {
         display: flex;
         justify-content: center;
-        
+
         width: 100%;
         margin: 0;
         padding: .5em;
 
-        color:var(--clr-black);
+        color: var(--clr-black);
         background-color: var(--clr-white);
         font-size: 14px;
         text-decoration: none;
-        
 
-        &:hover{
+
+        &:hover {
             background-color: var(--clr-gray-hov);
         }
     }
- } 
+}
 
 
 /* only Order css */
@@ -278,10 +279,10 @@
 .order-status {
     display: flex;
     justify-content: center;
-    
+
     width: 80px;
     padding: 5px 10px;
-   
+
     color: var(--clr-black);
     /* background-color: var(--clr-seller-border); */
     border-radius: 8px;
@@ -290,7 +291,7 @@
 
 }
 
-.green-status{
+.green-status {
     color: #168a54;
     background-color: #e8f7ef;
 }
@@ -313,11 +314,18 @@
         white-space: nowrap;
     }
 
+    .approve-btn,
+    .reject-btn {
+        &:hover {
+            border: 2px solid transparent;
+        }
+    }
+
     .approve-btn {
         background-color: var(--clr-white);
 
         &:hover {
-            background-color: var(--clr-gray-hov);
+            background-color: #1DBF73;
         }
     }
 
@@ -325,18 +333,19 @@
         background-color: var(--clr-white);
 
         &:hover {
-           background-color: var(--clr-gray-hov);
+            color: white;
+            background-color: #d95757;
         }
     }
 }
 
 @media (max-width: 850px) {
-    
-    .seller-gigs-container{
+
+    .seller-gigs-container {
         zoom: 0.85;
     }
-     
-    .order-container{
+
+    .order-container {
         zoom: 0.85;
     }
 
@@ -350,11 +359,12 @@
     } */
 }
 
-@media (max-width: 700px){
-    .seller-gigs-container{
+@media (max-width: 700px) {
+    .seller-gigs-container {
         zoom: 0.7;
     }
-    .order-container{
+
+    .order-container {
         zoom: 0.7;
     }
 }
@@ -362,11 +372,11 @@
 
 @media (max-width: 599px) {
 
-    .seller-gigs-container{
+    .seller-gigs-container {
         zoom: 0.5;
     }
 
-    .order-container{
+    .order-container {
         zoom: 0.5;
     }
 

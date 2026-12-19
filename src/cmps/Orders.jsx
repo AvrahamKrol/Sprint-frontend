@@ -109,13 +109,13 @@ export function Orders() {
         {filteredOrders
           .filter((order) => order.seller?.id === loggedInUser?._id)
           .map((order) => {
+            const seller_url =
+              order.seller?.imgUrl ||
+              'https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp'
             return (
               <li key={order._id} className="order-li">
                 <div className="clint-name-div">
-                  <img
-                    className="order-user-img"
-                    src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"
-                  />
+                  <img className="order-user-img" src={seller_url} />
 
                   <p>{order.buyer?.fullName}</p>
                 </div>
