@@ -1,7 +1,7 @@
 .add-gig-form{
     display: grid;
     justify-self: center;
-    width: 60%;
+    width: 70%;
     margin: 2rem;
 
     & > button{
@@ -21,12 +21,24 @@
 
     border: 1px solid;
     border-radius: 5px;
+    padding: 2rem 1rem;
 
-    >div{
-        width: 70%;
-        flex-wrap: wrap;
+}
+ 
+.describe-title-description{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}    
+
+.title-description-div{
+    & > p{
+        min-width:200px;
+        line-height: 21px;
+        margin-bottom: 0;
     }
-    
+ } 
+
  textarea {
   resize: none; 
 
@@ -51,12 +63,22 @@
 
 }
 
-    
-}
-
 .price-category-div{
     display: flex;
+    justify-self: start;
+    flex-wrap: wrap;
     gap: 2em;
+
+    & input,select{
+    padding-inline: 1em;
+    min-height: 38px;
+    
+    color: var(--clr-gray-dark);
+    border:1px solid hsl(0, 0%, 80%);
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: var(--font-main);
+    }
 }
 
 .add-gig-category{
@@ -64,29 +86,30 @@
     gap: 1em;
     align-items: center;
 
-    >select{
-        height: 20px;
-    }
 }
 
 .add-gig-form-details .add-gig-price{
-    display: flex;
-    align-items: center;
-    gap: .5em;
+    width: 150px;
+    color: var(--clr-black);
 
-    >p{
-        margin: 0;
-    }
-    
-    > input{
-    height: 20px;
-    width: 70px;
+    &::placeholder{
+    color: var(--clr-gray-dark);
+    font-family: var(--font-main);
     }
 }
+.upload-img{
+    justify-self: start;
+}
 
-@media (width < 600px){
+@media (width < 1000px){
     .add-gig-form{
         width:100%;
         padding: 1em;
+    }
+}
+
+@media (width < 700px){
+    .describe-title-description{
+        grid-template-columns: 1fr;
     }
 }

@@ -2,19 +2,21 @@ import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { NavLink } from 'react-router-dom'
 
+import { loadGigs, updateGig, removeGig } from '../store/actions/gig.actions'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-
-import { loadGigs, updateGig } from '../store/actions/gig.actions'
 
 export function SellerGigs() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
   const [gigFilter, setGigFilter] = useState('active')
   const [filteredGigs, setFilteredGigs] = useState()
-  const [lastBtnOpen, setLastBtnOpen] = useState(false)
+  const [lastBtnIdx, setLastBtnIdx] = useState()
+  const [lastBtnOpen, setLastBtnOpen] = useState()
+
+  //console.log('F_G',filteredGigs)
 
   useEffect(() => {
-    loadGigs({ txt: '', tag: '', minPrice: 0 })
+    loadGigs()
     getFilteredGigs()
   }, [])
 
@@ -42,6 +44,23 @@ export function SellerGigs() {
     if (gig.status === 'active') updateGig({ ...gig, status: 'paused' })
     if (gig.status === 'paused') updateGig({ ...gig, status: 'active' })
   }
+
+  function toggleLastBtn(gigIdx){
+       setLastBtnIdx(gigIdx)
+       if(lastBtnIdx === gigIdx)setLastBtnOpen(!lastBtnOpen)
+       else setLastBtnOpen(true)
+
+    //  console.log('gigIdx',gigIdx)
+  }
+
+  async function onRemoveGig(gigId) {
+      try {
+        await removeGig(gigId)
+        showSuccessMsg('Gig removed')
+      } catch (err) {
+        showErrorMsg('Cannot remove gig')
+      }
+    }
 
   if (!gigs || !filteredGigs) return
   return (
@@ -80,7 +99,7 @@ export function SellerGigs() {
           <p>ORDERS</p>
           <p>CANCELLATIONS</p>
         </li>
-        {filteredGigs.map((gig) => {
+        {filteredGigs.map((gig,gigIdx) => {
           return (
             <li key={gig._id} className="seller-li black-color">
               <div className="seller-div">
@@ -96,13 +115,13 @@ export function SellerGigs() {
                 <div style={{ position: 'relative' }}>
                   <button
                     className="seller-delete-button"
-                    onClick={() => setLastBtnOpen(!lastBtnOpen)}
+                    onClick={() => toggleLastBtn(gigIdx)}
                   >
                     <img src="icons/arrow-down.png" with={20} height={20} />
                   </button>
 
                   <div
-                    style={!lastBtnOpen ? { display: 'none' } : {}}
+                    style={!lastBtnOpen || lastBtnIdx !== gigIdx  ? { display: 'none' } : {}}
                     className="seller-gig-option"
                   >
                     <a href={`http://localhost:5173/gig/${gig._id}`}>Preview</a>
@@ -111,7 +130,7 @@ export function SellerGigs() {
                       {gig.status === 'active' ? 'Pause' : 'Active'}
                     </button>
 
-                    <button>Delete</button>
+                    <button onClick={()=>onRemoveGig(gig._id)}>Delete</button>
                   </div>
                 </div>
               </div>
