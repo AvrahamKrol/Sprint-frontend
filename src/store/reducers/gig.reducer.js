@@ -4,16 +4,18 @@ export const REMOVE_GIG = 'REMOVE_GIG'
 export const ADD_GIG = 'ADD_GIG'
 
 export const SET_FILTER_BY = 'SET_FILTER_BY'
+export const SET_GIGS_LOADING = 'SET_GIGS_LOADING'
 
 export const UPDATE_GIG = 'UPDATE_GIG'
 export const ADD_GIG_MSG = 'ADD_GIG_MSG'
 
-import { gigService } from "../../services/gig"
+import { gigService } from '../../services/gig'
 
 const initialState = {
   gigs: [],
   gig: null,
   filterBy: gigService.getDefaultFilter(),
+  isLoading: false,
 }
 
 export function gigReducer(state = initialState, action) {
@@ -45,6 +47,9 @@ export function gigReducer(state = initialState, action) {
         ...state,
         filterBy: { ...state.filterBy, ...action.filterBy },
       }
+      break
+    case 'SET_GIGS_LOADING':
+      newState = { ...state, isLoading: action.isLoading }
       break
     case ADD_GIG_MSG:
       if (action.msg && state.gig) {

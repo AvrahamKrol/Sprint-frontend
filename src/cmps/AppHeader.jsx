@@ -18,7 +18,6 @@ export function AppHeader() {
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const [modalMode, setModalMode] = useState(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  console.log(user?.imgUrl)
 
   const navigate = useNavigate()
   const { pathname } = useLocation()

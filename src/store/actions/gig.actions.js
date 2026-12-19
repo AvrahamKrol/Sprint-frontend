@@ -6,17 +6,21 @@ import {
   SET_GIGS,
   SET_GIG,
   SET_FILTER_BY,
+  SET_GIGS_LOADING,
   UPDATE_GIG,
   ADD_GIG_MSG,
 } from '../reducers/gig.reducer'
 
 export async function loadGigs(filterBy) {
   try {
+    store.dispatch(getCmdSetGigIsLoading(true))
     const gigs = await gigService.query(filterBy)
     store.dispatch(getCmdSetGigs(gigs))
   } catch (err) {
     console.log('Cannot load gigs', err)
     throw err
+  } finally {
+    store.dispatch(getCmdSetGigIsLoading(false))
   }
 }
 
@@ -99,6 +103,12 @@ function getCmdSetFilterBy(filterBy) {
   return {
     type: SET_FILTER_BY,
     filterBy,
+  }
+}
+function getCmdSetGigIsLoading(status) {
+  return {
+    type: SET_GIGS_LOADING,
+    isLoading: status,
   }
 }
 function getCmdRemoveGig(gigId) {

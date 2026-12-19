@@ -4,22 +4,23 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 1rem;
-    
+
     overflow: hidden;
 }
 
 .carousel-track {
     display: flex;
     height: 100%;
-    
+
     transition: transform 0.4s ease-in-out;
 }
 
-.like{
+.like {
+    display: none;
     position: absolute;
     top: 1.5em;
-    right:1.5em;
-    
+    right: 1.5em;
+
     width: 30px;
     height: 30px;
 
@@ -34,17 +35,17 @@
     object-fit: cover;
 }
 
-.carousel > button {
+.carousel>button {
     position: absolute;
     display: none;
     align-items: center;
     justify-content: center;
-    
+
     width: 32px;
     height: 32px;
     margin: 12px;
-    
-    color:rgb(110, 108, 108);
+
+    color: rgb(110, 108, 108);
     background-color: #fff;
     border: none;
     border-radius: 50%;
@@ -54,13 +55,13 @@
 
 }
 
-.carousel:hover{
-    button{
-    display: flex;
-    /* transform: translateX(-50%); */
+.carousel:hover {
+    button {
+        display: flex;
+        /* transform: translateX(-50%); */
     }
 }
 
-.carousel:hover .off{
+.carousel:hover .off {
     display: none;
 }

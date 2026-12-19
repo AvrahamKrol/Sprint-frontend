@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useSearchParams } from 'react-router-dom'
 
@@ -15,15 +15,18 @@ import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 import { GigList } from '../cmps/GigList'
 import { Categories } from '../cmps/Categories'
 import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
+import { storageService } from '../services/async-storage.service'
 
 export function GigIndex() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
+  const isLoading = useSelector((storeState) => storeState.gigModule.isLoading)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
 
   const popularGigs = gigs.filter((gig) => gig.likedByUsers?.length > 0)
   const topRatedGigs = gigs.filter((gig) => gig.owner?.level === 'top rated')
 
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const [params, setParams] = useSearchParams()
 
   useEffect(() => {
@@ -36,7 +39,10 @@ export function GigIndex() {
   useEffect(() => {
     const updateParams = cleanParams(filterBy)
     setParams(updateParams)
+
     loadGigs(filterBy)
+      .catch(() => {})
+      .finally(() => setHasLoadedOnce(true))
   }, [filterBy])
 
   function pullParams() {
@@ -80,7 +86,7 @@ export function GigIndex() {
     }
   }
 
-  if (!gigs || !popularGigs || !topRatedGigs) return <p>Loading...</p>
+  if (!hasLoadedOnce) return null
   return (
     <section className="gig-index full">
       <Categories filterBy={filterBy} />
@@ -98,6 +104,7 @@ export function GigIndex() {
       <GigList
         gigs={gigs}
         filterBy={filterBy}
+        isLoading={isLoading}
         onRemoveGig={onRemoveGig}
         onUpdateGig={onUpdateGig}
       />
