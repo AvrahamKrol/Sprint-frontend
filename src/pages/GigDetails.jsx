@@ -92,7 +92,8 @@ export function GigDetails() {
       showSuccessMsg('Order created successfully')
       onClose()
     } catch (err) {
-      const errorMsg = err.response?.data || 'Cannot create order'
+      const errorMsg =
+        err.response?.data?.err || err.response?.data || 'Cannot create order'
       showErrorMsg(errorMsg)
     } finally {
       isSubmittingRef.current = false
