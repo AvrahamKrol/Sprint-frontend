@@ -8,7 +8,7 @@ function getEmptyUser() {
     email: '',
     password: '',
     fullName: '',
-    isAdmin: false,
+    isAdmin: true,
   }
 }
 
