@@ -13,14 +13,14 @@ const STORAGE_KEY = 'gig'
 
 export const gigTags = [
   'Programming & Tech',
+  'Business',
   'Graphics & Design',
   'Digital Marketing',
   'Writing & Translation',
+  'Consulting',
   'Video & Animation',
   'AI Services',
   'Music & Audio',
-  'Business',
-  'Consulting',
 ]
 
 export const gigService = {
