@@ -26,6 +26,7 @@ export function GigDetails() {
   const owner = {
     ...gig?.owner,
     imgUrl:
+      gig?.owner?.imgUrl ||
       'https://res.cloudinary.com/cdttbpyf/image/upload/ar_1:1,c_crop,g_auto:face,w_300/r_max/co_rgb:68D2E7,e_outline:outer:15/12-illustration.webp',
     isAgency: true,
     employees: 13,

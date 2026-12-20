@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import { Carousel } from './Caruosel'
 
 export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
+  const avatarImg =
+    gig?.owner?.imgUrl ||
+    'https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp'
+
   function isCenterDiamondEmpty(level) {
     if (level === 'Level 1') return '/icons/empty-diamond-icon.png'
     if (level === 'Level 2') return '/icons/diamond-icon.png'
@@ -17,11 +21,7 @@ export function GigPreview({ gig, onUpdateGig, onRemoveGig }) {
         {gig.owner && (
           <div className="owner-name-div">
             <div className="owner-name-img">
-              <img
-                className="owner-img"
-                src="https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp"
-                alt=""
-              />
+              <img className="owner-img" src={avatarImg} alt="owner image" />
               <p className="gig-owner">{gig.owner.fullName} </p>
             </div>
 
