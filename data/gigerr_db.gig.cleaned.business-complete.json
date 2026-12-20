@@ -1,0 +1,1539 @@
+[
+  {
+    "_id": "g105",
+    "title": "I will illustrate a custom character",
+    "price": 52,
+    "about": "Need a unique character illustration for your project? I create custom characters based on your ideas, references, and preferred artistic style. Whether you need artwork for a game, book, social media profile, personal project, or brand identity, I will work to bring your concept to life. I pay attention to character details, colors, expressions, clothing, and overall personality. Every illustration is created with your vision in mind. Share your references and ideas, and let's create a character that stands out.",
+    "owner": {
+      "_id": "u105",
+      "fullName": "Noah Kim",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 5
+    },
+    "description": "A detailed custom character illustration in your preferred style.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588172/graphic-main-1.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 52,
+        "deliveryTime": 6,
+        "revisions": 1,
+        "description": "You will get a detailed custom character illustration in your preferred style."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 104,
+        "deliveryTime": 8,
+        "revisions": 3,
+        "description": "You will get a detailed custom character illustration in your preferred style. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 208,
+        "deliveryTime": 10,
+        "revisions": 5,
+        "description": "You will get a detailed custom character illustration in your preferred style. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g110",
+    "title": "I will compose original background music",
+    "price": 48,
+    "about": "Music plays an important role in creating the right atmosphere. I compose original background music designed to complement your videos, presentations, advertisements, podcasts, or creative projects. Whether you need something calm and emotional, uplifting and inspiring, or energetic and cinematic, I will tailor the composition to your content. I focus on creating music that supports your message without distracting from it. Tell me about your project, preferred style, and references, and I will help you find the perfect musical direction.",
+    "owner": {
+      "_id": "u110",
+      "fullName": "Olivia Wilson",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 5
+    },
+    "description": "Original background music composed for your project.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589959/music-main-1.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589737/music-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589736/music-3.webp"
+    ],
+    "tags": [
+      "Music & Audio"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 48,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get original background music composed for your project."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 96,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get original background music composed for your project. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 192,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get original background music composed for your project. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g113",
+    "title": "I will edit short videos for social media",
+    "price": 28,
+    "about": "Want your short videos to capture attention and keep viewers watching? I provide professional video editing for Instagram Reels, TikTok, YouTube Shorts, and other social media platforms. My editing focuses on engaging pacing, clean transitions, captions, and visual details that make your content more appealing. Whether you create educational videos, promotional content, entertaining clips, or personal posts, I will adapt the editing style to your needs. Send me your footage and ideas, and let's create videos ready to publish.",
+    "owner": {
+      "_id": "u113",
+      "fullName": "Chloe Bennett",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 4.9
+    },
+    "description": "Fast-paced edits and captions for reels, shorts, and social posts.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795423028/93967478ad27e7508c490a6304978954d989955b.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589370/video-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589371/video-3.webp"
+    ],
+    "tags": [
+      "Video & Animation",
+      "Digital Marketing"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 28,
+        "deliveryTime": 2,
+        "revisions": 1,
+        "description": "You will get fast-paced edits and captions for reels, shorts, and social posts."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 56,
+        "deliveryTime": 4,
+        "revisions": 3,
+        "description": "You will get fast-paced edits and captions for reels, shorts, and social posts. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 112,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "You will get fast-paced edits and captions for reels, shorts, and social posts. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g116",
+    "title": "I will translate your content into French",
+    "price": 19,
+    "about": "Need accurate and natural French translation? I will translate your content while preserving its original meaning, tone, and context. I can help with website content, articles, product descriptions, business documents, emails, and other written materials. My focus is on producing clear, natural French rather than a literal word-for-word translation. I pay attention to grammar, vocabulary, and consistency to ensure your message reaches its intended audience. Please provide your text and any specific terminology or style preferences before ordering.",
+    "owner": {
+      "_id": "u116",
+      "fullName": "Étienne Moreau",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.9
+    },
+    "description": "Accurate, natural French translation with attention to tone and context.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422982/f341da737cc9a77ba0517cd7053e03109bf8c668.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-3.jpg"
+    ],
+    "tags": [
+      "Writing & Translation"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 19,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get accurate, natural French translation with attention to tone and context."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 38,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get accurate, natural French translation with attention to tone and context. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 76,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get accurate, natural French translation with attention to tone and context. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g118",
+    "title": "I will customize your WordPress website",
+    "price": 60,
+    "about": "Is your WordPress website ready for an upgrade? I can help customize your existing website to better match your brand, business needs, and personal preferences. Whether you need layout improvements, new sections, styling changes, navigation adjustments, or additional functionality, I will work with your requirements to create a more professional result. I focus on responsive layouts, clean design, and a smooth user experience across devices. Share your website and explain what you would like to improve, and we can get started.",
+    "owner": {
+      "_id": "u118",
+      "fullName": "Ravi Shah",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.9
+    },
+    "description": "A customized WordPress site with useful features and a responsive layout.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422969/0aec64877387a639b31828139fc3ac810ced2219.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-1.webp"
+    ],
+    "tags": [
+      "Programming & Tech"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 60,
+        "deliveryTime": 6,
+        "revisions": 1,
+        "description": "You will get a customized WordPress site with useful features and a responsive layout."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 120,
+        "deliveryTime": 8,
+        "revisions": 3,
+        "description": "You will get a customized WordPress site with useful features and a responsive layout. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 240,
+        "deliveryTime": 10,
+        "revisions": 5,
+        "description": "You will get a customized WordPress site with useful features and a responsive layout. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g120",
+    "title": "I will develop a responsive business website",
+    "price": 70,
+    "about": "Your website is often the first impression customers have of your business. I will develop a responsive business website that presents your services professionally and helps visitors understand what you offer. The website will be organized around your goals, audience, and content, with clear navigation and a consistent design. Whether you need a company homepage, service pages, contact section, or a complete business website, I focus on usability and a polished appearance. Let's build an online presence that supports your business.",
+    "owner": {
+      "_id": "u120",
+      "fullName": "Oliver Chen",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 4.9
+    },
+    "description": "A responsive business website designed around your goals and content.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588173/graphic-main-2.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Programming & Tech",
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 70,
+        "deliveryTime": 7,
+        "revisions": 1,
+        "description": "You will get a responsive business website designed around your goals and content."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 140,
+        "deliveryTime": 9,
+        "revisions": 3,
+        "description": "You will get a responsive business website designed around your goals and content. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 280,
+        "deliveryTime": 11,
+        "revisions": 5,
+        "description": "You will get a responsive business website designed around your goals and content. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g111",
+    "title": "I will build a custom portfolio website",
+    "price": 45,
+    "about": "A professional portfolio is a great way to showcase your work and attract new opportunities. I will create a responsive portfolio website that presents your skills, experience, and projects in a clear and engaging way. Whether you are a designer, developer, photographer, or another creative professional, I will tailor the design to your personal identity. I focus on organized content, attractive layouts, and smooth navigation across desktop and mobile devices. Let's build a portfolio that helps you make a strong first impression.",
+    "owner": {
+      "_id": "u111",
+      "fullName": "Amira Hassan",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.8
+    },
+    "description": "A responsive portfolio website that showcases your work and experience.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588173/graphic-main-3.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design",
+      "Programming & Tech"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 45,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get a responsive portfolio website that showcases your work and experience."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 90,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get a responsive portfolio website that showcases your work and experience. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 180,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get a responsive portfolio website that showcases your work and experience. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g114",
+    "title": "I will record a clear professional voiceover",
+    "price": 32,
+    "about": "I provide professional voiceover recordings for videos, presentations, advertisements, online courses, and other media projects. I will work with your script and instructions to create a clear, natural, and engaging narration. Whether you need a friendly conversational tone, confident promotional delivery, or straightforward informative voiceover, I will adapt my performance to your requirements. I aim to deliver audio that communicates your message effectively and fits the style of your project. Please share your script and preferred delivery style before ordering.",
+    "owner": {
+      "_id": "u114",
+      "fullName": "Marcus Lee",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.8
+    },
+    "description": "Studio-quality voiceover for videos, presentations, and advertisements.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589960/music-main-3.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589737/music-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589736/music-3.webp"
+    ],
+    "tags": [
+      "Music & Audio"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 32,
+        "deliveryTime": 2,
+        "revisions": 1,
+        "description": "You will get studio-quality voiceover for videos, presentations, and advertisements."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 64,
+        "deliveryTime": 4,
+        "revisions": 3,
+        "description": "You will get studio-quality voiceover for videos, presentations, and advertisements. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 128,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "You will get studio-quality voiceover for videos, presentations, and advertisements. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g103",
+    "title": "I will edit your videos professionally",
+    "price": 25,
+    "about": "Need your footage turned into a polished and engaging video? I offer professional video editing for social media, business presentations, promotional campaigns, and personal projects. I can help organize your clips, remove unnecessary scenes, improve pacing, and add transitions to create a smooth final result. My focus is on making your video clear, visually appealing, and suitable for your intended audience. Whether you have a specific editing style in mind or need creative guidance, I will work with your vision to bring your content together.",
+    "owner": {
+      "_id": "u103",
+      "fullName": "Liam Jones",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.8
+    },
+    "description": "Clean and engaging video editing for social media or business.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022950/c9b366a2d6add8945098febe1e9ab2de997bc3d7.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589370/video-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589371/video-3.webp"
+    ],
+    "tags": [
+      "Video & Animation",
+      "Digital Marketing"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 25,
+        "deliveryTime": 2,
+        "revisions": 1,
+        "description": "You will get clean and engaging video editing for social media or business."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 50,
+        "deliveryTime": 4,
+        "revisions": 3,
+        "description": "You will get clean and engaging video editing for social media or business. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 100,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "You will get clean and engaging video editing for social media or business. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g112",
+    "title": "I will write engaging blog posts",
+    "price": 22,
+    "about": "Need interesting and informative content for your website or blog? I write original blog posts designed to engage readers and communicate your ideas clearly. I can cover business topics, technology, lifestyle, educational subjects, and many other areas. Each article is organized with a clear structure, informative paragraphs, and a writing style suited to your audience. I focus on making information easy to understand while keeping readers interested. Share your topic, target audience, and preferred tone, and I will create content tailored to your needs.",
+    "owner": {
+      "_id": "u112",
+      "fullName": "Daniel Foster",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.7
+    },
+    "description": "Clear, engaging blog posts researched and written for your audience.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795423049/6f0dbb51666d9b76086892e3a9fac3d7c3878426.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-3.jpg"
+    ],
+    "tags": [
+      "Writing & Translation",
+      "Digital Marketing"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 22,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get clear, engaging blog posts researched and written for your audience."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 44,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get clear, engaging blog posts researched and written for your audience. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 88,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get clear, engaging blog posts researched and written for your audience. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g119",
+    "title": "I will plan social media content for your brand",
+    "price": 27,
+    "about": "Building a consistent social media presence takes planning and fresh ideas. I will create a practical content plan tailored to your brand, audience, and marketing goals. The plan can include post ideas, content themes, suggested topics, and recommendations for different social media platforms. Whether you want to promote your services, increase brand awareness, or keep your audience engaged, I will help organize your content strategy. Tell me about your business and the platforms you use, and let's create a plan that makes content creation easier.",
+    "owner": {
+      "_id": "u119",
+      "fullName": "Zara Ahmed",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.7
+    },
+    "description": "A practical content plan with post ideas for your social channels.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795422974/6b8e85ffe15f5fc21ff3dab01dace2a4366710c7.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-2.webphttps://res.cloudinary.com/cdttbpyf/image/upload/v1797588900/market-2.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-3.jpg"
+    ],
+    "tags": [
+      "Digital Marketing",
+      "Writing & Translation"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 27,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get a practical content plan with post ideas for your social channels."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 54,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get a practical content plan with post ideas for your social channels. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 108,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get a practical content plan with post ideas for your social channels. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g104",
+    "title": "I will write SEO-friendly articles",
+    "price": 18,
+    "about": "Looking for well-written articles that are also optimized for search engines? I create original SEO-friendly content designed to provide useful information and improve your website's content strategy. Each article is organized with relevant headings, natural keyword placement, and readable paragraphs. I focus on writing for real people rather than simply filling text with keywords. Whether you need blog posts, informational articles, or business content, I will adapt the writing style to your topic and audience. Share your keywords and requirements, and let's create valuable content for your website.",
+    "owner": {
+      "_id": "u104",
+      "fullName": "Ava Patel",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.7
+    },
+    "description": "Well-researched, original articles optimized for search.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795022950/a6cd67702f6f025c89861951c88fc9667e1ff623.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-3.jpg"
+    ],
+    "tags": [
+      "Writing & Translation",
+      "Digital Marketing"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 18,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get well-researched, original articles optimized for search."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 36,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get well-researched, original articles optimized for search. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 72,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get well-researched, original articles optimized for search. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g115",
+    "title": "I will create a custom logo for your business",
+    "price": 24,
+    "about": "Your logo is an important part of your brand identity. I will create a custom logo designed to represent your business, project, or personal brand. The design process takes into account your target audience, preferred colors, visual references, and the message you want to communicate. Whether you prefer a clean minimalist look, a modern design, or something more creative, I will work toward a distinctive and recognizable result. Share your ideas and inspiration, and let's create a logo that gives your brand a professional appearance.",
+    "owner": {
+      "_id": "u115",
+      "fullName": "Nina Petrova",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.6
+    },
+    "description": "A distinctive logo design made to fit your business identity.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588173/graphic-main-4.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 24,
+        "deliveryTime": 4,
+        "revisions": 1,
+        "description": "You will get a distinctive logo design made to fit your business identity."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 48,
+        "deliveryTime": 6,
+        "revisions": 3,
+        "description": "You will get a distinctive logo design made to fit your business identity. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 96,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "You will get a distinctive logo design made to fit your business identity. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g108",
+    "title": "I will create social media graphics",
+    "price": 16,
+    "about": "Strong social media visuals help your brand stand out and communicate more effectively. I create custom graphics for social media posts, stories, promotions, announcements, and marketing campaigns. Each design is tailored to your brand's colors, typography, message, and target audience. Whether you need one graphic or a coordinated collection of visuals, I focus on creating attractive and consistent designs that are ready to publish. Share your content, preferred style, and platform requirements, and I will create graphics that fit your online presence.",
+    "owner": {
+      "_id": "u108",
+      "fullName": "Isabella Chen",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.6
+    },
+    "description": "Eye-catching branded graphics for your social media channels.",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588173/graphic-main-5.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588900/market-2.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588900/market-3.webp"
+    ],
+    "tags": [
+      "Digital Marketing",
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 16,
+        "deliveryTime": 2,
+        "revisions": 1,
+        "description": "You will get eye-catching branded graphics for your social media channels."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 32,
+        "deliveryTime": 4,
+        "revisions": 3,
+        "description": "You will get eye-catching branded graphics for your social media channels. Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 64,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "You will get eye-catching branded graphics for your social media channels. Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g101",
+    "title": "I will do programming of llm ai desktop application or bot",
+    "price": 12.16,
+    "about": "Looking for a developer to bring your AI idea to life? I build custom desktop applications and bots powered by large language models (LLMs), tailored to your workflow and your business.Whether you need a smart chatbot, a desktop assistant, or an app that connects to OpenAI, Claude, or open-source models, I deliver clean, well-documented code that is easy to run and extend.What you get:A working LLM-powered desktop app or bot.Integration with the AI model of your choice.Clean, commented source code.Setup instructions and support after delivery.Send me a message with your idea before ordering, and we'll agree on the best package together. Let's build something smart!",
+    "owner": {
+      "_id": "u101",
+      "fullName": "Dudu Da",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "basic/premium",
+      "rate": 4
+    },
+    "description": "Make unique logo...",
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588408/graphic-main-6.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 12.16,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get make unique logo..."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 24,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get make unique logo... Includes additional features and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 49,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get make unique logo... Includes the complete solution with advanced features and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": {
+      "$oid": "6b1f034e6f35c785d6c411fd"
+    },
+    "title": "Islkdaflskdjf",
+    "description": "sldkflsaflskdf",
+    "price": 222,
+    "about": "a different story a different story this happened and was burn I each time . The sky happens burn The sky to bit by bit this happened and and the color of television each time and . above more or less from various people I more or less The sky to bit by bit The sky a different story to a pleasure the port this happened had from various people it tuned from various people happens . was bit by bit The sky it was bit by bit a pleasure a different story as generally The sky and . was . in such cases to above and this happened was had above was as generally a dead channel this happened All happens it the port the port burn it it it as generally bit by bit to each time I a dead channel had It a different story burn It was tuned to a pleasure The sky from various people to was All it the color of television was the story each time The sky tuned burn It as generally was the story tuned the color of television . . bit by bit a dead channel the story in such cases to All a different story was I a dead channel It and and happens a pleasure I happens was the story the port in such cases . had tuned was the story the port It It it in such cases it . It happens and as generally the color of television the story tuned and and tuned . it to the color of television in such cases . it was the color of television bit by bit was a dead channel a pleasure above . a different story happens in such cases burn the story . the port more or less it . . a dead channel was bit by bit it each time to the story was I . a pleasure It bit by bit this happened happens was I ",
+    "owner": {
+      "_id": "6b1eefab333077919449d621",
+      "fullName": "qwe",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 5
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588528/graphic-main-7.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 222,
+        "deliveryTime": 2,
+        "revisions": 2,
+        "description": "sldkflsaflskdf"
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 263,
+        "deliveryTime": 3,
+        "revisions": 2,
+        "description": "sldkflsaflskdf"
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 297,
+        "deliveryTime": 7,
+        "revisions": 7,
+        "description": "sldkflsaflskdf"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": {
+      "$oid": "6b1f08410891729ee48b3fc9"
+    },
+    "title": "w;em;wemr;wlmer",
+    "description": "sadf.,ms d.,sdfm",
+    "price": 1232,
+    "about": "was this happened a dead channel a different story was . a pleasure in such cases The sky happens a different story it happens as generally in such cases the port as generally had was . this happened more or less each time was a different story . from various people was . bit by bit was It All as generally to the port I the color of television to the color of television in such cases The sky from various people as generally . burn was All was to I burn tuned and as generally a different story a pleasure was in such cases each time the story from various people was it above bit by bit It above the port each time happens had and was was happens . the port burn . this happened more or less this happened the port and burn from various people to . . above had was a different story above happens and in such cases a dead channel in such cases the port had The sky it to it as generally above was tuned from various people above was to the story The sky a different story to was above as generally All from various people a different story above It was the color of television it It above a dead channel bit by bit . . the story the color of television The sky each time and the port the color of television the story the color of television a pleasure a dead channel had The sky the color of television the color of television a dead channel to a dead channel above the story It bit by bit each time a different story more or less each time . in such cases was to was each time the port was to I the story . as generally in such cases tuned . in such cases this happened I was tuned was above a different story the color of television it the port bit by bit as generally this happened from various people was happens the port was was to the port it ",
+    "owner": {
+      "_id": "6b1eefab333077919449d621",
+      "fullName": "qwe",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 5
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797195832/a0dtzbz3bhe1obch9gd0.jpg",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webphttps://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-1.webp"
+    ],
+    "tags": [
+      "Programming & Tech"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 1232,
+        "deliveryTime": 1,
+        "revisions": 1,
+        "description": "sadf.,ms d.,sdfm"
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 1276,
+        "deliveryTime": 4,
+        "revisions": 2,
+        "description": "sadf.,ms d.,sdfm"
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 1306,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "sadf.,ms d.,sdfm"
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": {
+      "$oid": "6b1ff42f5c7a67168d96c170"
+    },
+    "title": "I will translate your documents from French to Hebrew professionally",
+    "description": "Need an accurate French to Hebrew translation? I translate documents, websites, emails, and business content with attention to meaning, tone, and natural Hebrew phrasing. Not word-for-word, but text that reads as if it was written in Hebrew.",
+    "price": 321,
+    "about": "above to to to to the port tuned to as generally to this happened The sky . All was I a dead channel was as generally . and it was had each time above . a dead channel the story and to All . . this happened . this happened I . had . had in such cases had bit by bit it the story tuned . the color of television . this happened tuned more or less more or less had was the story a dead channel as generally . tuned more or less The sky a pleasure was . and burn and a dead channel The sky . I happens a dead channel to . was The sky happens the port the story was the story had each time from various people had to The sky tuned the story a dead channel from various people from various people . to The sky a dead channel burn burn each time had to was a different story each time more or less . in such cases each time the story I . the color of television . it bit by bit each time a different story a dead channel a pleasure It was each time . . . happens was to as generally was happens the port had was was was I was bit by bit was from various people . above to the color of television in such cases . tuned was was a pleasure burn in such cases was each time was I . it as generally each time a different story the color of television had . happens more or less more or less All more or less . in such cases bit by bit to . bit by bit the story a pleasure to to the story to a different story was the color of television a dead channel a different story above above It in such cases It I and It each time ",
+    "owner": {
+      "_id": "6b1f0be00891729ee48b3fcb",
+      "fullName": "qwe",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 3
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797256233/felrrnl0s5cfesjgwtma.jpg",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797589085/writing-3.jpg"
+    ],
+    "tags": [
+      "Writing & Translation"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 321,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "Need an accurate French to Hebrew translation? I translate documents, websites, emails, and business content with attention to meaning, tone, and natural Hebrew phrasing. Not word-for-word, but text that reads as if it was written in Hebrew."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 365,
+        "deliveryTime": 3,
+        "revisions": 4,
+        "description": "Need an accurate French to Hebrew translation? I translate documents, websites, emails, and business content with attention to meaning, tone, and natural Hebrew phrasing. Not word-for-word, but text that reads as if it was written in Hebrew."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 374,
+        "deliveryTime": 6,
+        "revisions": 6,
+        "description": "Need an accurate French to Hebrew translation? I translate documents, websites, emails, and business content with attention to meaning, tone, and natural Hebrew phrasing. Not word-for-word, but text that reads as if it was written in Hebrew."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": {
+      "$oid": "6b24186d8010350302ec498f"
+    },
+    "title": "wkefmqwpemfpwqkmefqpwkmef",
+    "description": "qwpekfmpwqkemfwkmef",
+    "price": 23,
+    "about": "had It All had had . a different story each time I happens a different story . the color of television All it and the port The sky the story from various people a different story to this happened I to was a different story happens above All the story tuned . was the color of television The sky each time The sky to a dead channel this happened this happened more or less had . a different story it in such cases was this happened was the story as generally the color of television All as generally . more or less tuned as generally a pleasure tuned as generally this happened and a dead channel was tuned All a different story I . to as generally bit by bit All bit by bit above it . a dead channel All this happened from various people more or less as generally was happens . I this happened as generally tuned the story had it tuned each time was it tuned it was . from various people the story it was was . the story bit by bit I this happened this happened was the story I to . the color of television to I . each time happens from various people All in such cases had I this happened . was . as generally happens happens a dead channel to It a different story happens a dead channel from various people above the color of television to the port the color of television to a different story above more or less . the story bit by bit it It a pleasure from various people the port was a different story above was the color of television it above from various people and had as generally the story as generally I bit by bit was a different story was a dead channel was a dead channel from various people a pleasure it was it burn tuned a dead channel a dead channel happens a dead channel this happened to . I . bit by bit ",
+    "owner": {
+      "_id": "6b24184e8010350302ec498e",
+      "fullName": "ww",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 3
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797527658/arb1dkgcbuher6u3hnuy.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-2.webphttps://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-2.webphttps://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587120/prog-1.webp"
+    ],
+    "tags": [
+      "Programming & Tech"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 23,
+        "deliveryTime": 1,
+        "revisions": 1,
+        "description": "qwpekfmpwqkemfwkmef"
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 71,
+        "deliveryTime": 4,
+        "revisions": 3,
+        "description": "qwpekfmpwqkemfwkmef"
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 101,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": "qwpekfmpwqkemfwkmef"
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "6b24372e0687d2b11cfe2260"
+    },
+    "title": "I will make a special task for you",
+    "description": "The best ever service in your life, try it and never say there is no good service",
+    "price": 2222,
+    "about": "the story a pleasure a dead channel above was was tuned this happened was a dead channel burn . as generally more or less . from various people as generally a dead channel the color of television a dead channel happens I . the port was bit by bit the color of television a different story to was to more or less I was was tuned the story . It it the color of television happens to a pleasure . as generally and the color of television was to a pleasure this happened each time was to tuned All more or less was was was above a different story in such cases It the port burn from various people as generally the story to It was was a pleasure was a pleasure the port a different story . had the color of television to and it a pleasure the story tuned tuned each time from various people each time had more or less was the color of television this happened the story the color of television from various people burn the port The sky in such cases above bit by bit in such cases was burn to I tuned more or less to more or less to the port this happened more or less It I a pleasure more or less had the port . this happened burn a pleasure in such cases All and was . in such cases the port was to the story the story the story this happened had and a pleasure the port . was All burn was the color of television burn I the story the port to I I a dead channel the port All a dead channel it each time It to a different story . in such cases more or less The sky It and a different story was It the story . this happened tuned the color of television happens as generally was tuned a pleasure happens was bit by bit I as generally the story had a dead channel to from various people more or less The sky a pleasure ",
+    "owner": {
+      "_id": "6b2436c10687d2b11cfe225f",
+      "fullName": "Jane",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 3
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797588528/graphic-main-8.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-2.webp",
+      "https://res.cloudinary.com/cdttbpyf/image/upload/v1797587658/graphic-3.webp"
+    ],
+    "tags": [
+      "Graphics & Design"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 2222,
+        "deliveryTime": 2,
+        "revisions": 1,
+        "description": "The best ever service in your life, try it and never say there is no good service"
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 2269,
+        "deliveryTime": 5,
+        "revisions": 4,
+        "description": "The best ever service in your life, try it and never say there is no good service"
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 2290,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "The best ever service in your life, try it and never say there is no good service"
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "6b26c8afb698ce262a1c7c0a"
+    },
+    "title": "",
+    "description": "",
+    "price": 50,
+    "about": "more or less . more or less above The sky a dead channel was to It from various people a pleasure bit by bit a dead channel to . a pleasure this happened burn it and burn burn was . It was a different story from various people the color of television . to It . to the color of television and All happens . each time the port was the color of television tuned this happened was . to each time I was . . it more or less It tuned each time from various people was and was was each time . It from various people this happened it was from various people to more or less the color of television and All the story each time The sky the story as generally The sky a pleasure It It more or less was All a pleasure It from various people more or less to was . . bit by bit bit by bit the port was more or less from various people this happened each time bit by bit to burn to each time it was a dead channel a pleasure All the port a dead channel each time in such cases more or less was each time a different story All it in such cases and The sky from various people as generally as generally tuned a dead channel tuned above a dead channel a dead channel It was happens above burn was was bit by bit to above . the story as generally . the color of television above the story above All the port to the color of television as generally it was from various people was a different story was had it I The sky I each time as generally a different story a different story and The sky a dead channel was the port . bit by bit to The sky and to above more or less . more or less from various people each time to . a different story in such cases . a dead channel . this happened more or less ",
+    "owner": {
+      "_id": "6b1f4338c396375ec5598ff0",
+      "fullName": "daniel.c3165",
+      "imgUrl": "",
+      "level": "Top Rated",
+      "rate": 3
+    },
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797703846/ueignc29janzlg9oljry.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "status": "active",
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 50,
+        "deliveryTime": 1,
+        "revisions": 1,
+        "description": ""
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 91,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": ""
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 102,
+        "deliveryTime": 6,
+        "revisions": 5,
+        "description": ""
+      }
+    ]
+  },
+  {
+    "_id": "g121",
+    "title": "I will create a professional business plan for your company",
+    "price": 45,
+    "about": "A clear, well-structured business plan can help you organize your goals and communicate your vision. I will prepare a professional plan covering your business concept, target customers, services, positioning, and practical next steps.",
+    "owner": {
+      "_id": "u121",
+      "fullName": "Emma Wilson",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.7
+    },
+    "description": "A tailored business plan that presents your idea, market, and growth strategy.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718987/6ba8f92f9dd1c36da6960d5dcf75a4e84af93e12.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 45,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get business plan writing and company planning."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 90,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get business plan writing and company planning. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 180,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get business plan writing and company planning. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g122",
+    "title": "I will provide business consulting and strategic advice",
+    "price": 55,
+    "about": "Get a fresh, practical perspective on your business challenges. I will review your goals, identify opportunities for improvement, and help you build an actionable strategy for operations, growth, and customer experience.",
+    "owner": {
+      "_id": "u122",
+      "fullName": "Lucas Martin",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 4.8
+    },
+    "description": "Practical business consulting with clear recommendations and next steps.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797719022/4b6dd8e9b46705eacdbb3f0d164339172acccf96.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 55,
+        "deliveryTime": 4,
+        "revisions": 1,
+        "description": "You will get business consulting and strategic recommendations."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 110,
+        "deliveryTime": 6,
+        "revisions": 3,
+        "description": "You will get business consulting and strategic recommendations. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 220,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "You will get business consulting and strategic recommendations. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g123",
+    "title": "I will research your market and analyze competitors",
+    "price": 38,
+    "about": "Make better-informed business decisions with focused market research. I will investigate your target audience, industry landscape, and competitors, then organize the findings into a useful report with insights and opportunities.",
+    "owner": {
+      "_id": "u123",
+      "fullName": "Sophia Chen",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.9
+    },
+    "description": "Market research and competitor analysis for informed decisions.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797719019/1a51570c57686a94f8c2243fa2860d061aaab37e.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 38,
+        "deliveryTime": 4,
+        "revisions": 1,
+        "description": "You will get market research, audience insights, and competitor analysis."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 76,
+        "deliveryTime": 6,
+        "revisions": 3,
+        "description": "You will get market research, audience insights, and competitor analysis. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 152,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "You will get market research, audience insights, and competitor analysis. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g124",
+    "title": "I will create a financial analysis and business report",
+    "price": 60,
+    "about": "Turn your business figures into an organized, easy-to-understand report. I can help structure revenue and expense information, review key performance indicators, and present useful findings to support planning and decision-making.",
+    "owner": {
+      "_id": "u124",
+      "fullName": "Ethan Brooks",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 5.0
+    },
+    "description": "A structured financial analysis with clear business insights.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797719014/9fabe4af35f1010d29b3a831136d2e17d5a28590.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 60,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get financial reporting and business performance analysis."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 120,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get financial reporting and business performance analysis. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 240,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get financial reporting and business performance analysis. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g125",
+    "title": "I will design a professional pitch deck for your business",
+    "price": 48,
+    "about": "Present your business idea with confidence using a polished pitch deck. I will organize your message into a clear story, highlight your value proposition, and create professional slides for clients, partners, or potential investors.",
+    "owner": {
+      "_id": "u125",
+      "fullName": "Mia Thompson",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 4.7
+    },
+    "description": "A professional pitch deck that communicates your business idea.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718981/89fbd39263116b303d32a1a300e386b46fcf8ffa.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 48,
+        "deliveryTime": 4,
+        "revisions": 1,
+        "description": "You will get business pitch decks and presentation design."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 96,
+        "deliveryTime": 6,
+        "revisions": 3,
+        "description": "You will get business pitch decks and presentation design. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 192,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "You will get business pitch decks and presentation design. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g126",
+    "title": "I will write a compelling company profile and business description",
+    "price": 32,
+    "about": "Show customers and partners what makes your company valuable. I will write a professional company profile that explains your services, strengths, experience, and business approach in clear, engaging language.",
+    "owner": {
+      "_id": "u126",
+      "fullName": "Noah Williams",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.8
+    },
+    "description": "A polished company profile that communicates your brand and services.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718944/a6580cb8bc04466ffb59fe35928b778850bec8fe.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 32,
+        "deliveryTime": 3,
+        "revisions": 1,
+        "description": "You will get company profiles and professional business copy."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 64,
+        "deliveryTime": 5,
+        "revisions": 3,
+        "description": "You will get company profiles and professional business copy. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 128,
+        "deliveryTime": 7,
+        "revisions": 5,
+        "description": "You will get company profiles and professional business copy. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g127",
+    "title": "I will create a professional business presentation",
+    "price": 40,
+    "about": "Make your business information easier to understand with a clean, engaging presentation. I will organize your content, build a consistent slide structure, and create a presentation suitable for meetings, proposals, and reports.",
+    "owner": {
+      "_id": "u127",
+      "fullName": "Isabella Garcia",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.9
+    },
+    "description": "A clear and professional presentation for your business.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718924/d3278237c38b58d48eaba024873618b95eea6f3c.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 40,
+        "deliveryTime": 4,
+        "revisions": 1,
+        "description": "You will get business presentations and slide design."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 80,
+        "deliveryTime": 6,
+        "revisions": 3,
+        "description": "You will get business presentations and slide design. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 160,
+        "deliveryTime": 8,
+        "revisions": 5,
+        "description": "You will get business presentations and slide design. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g128",
+    "title": "I will build an Excel dashboard for your business data",
+    "price": 50,
+    "about": "Get a clearer view of your business performance with an organized Excel dashboard. I will structure your data, create useful charts and summaries, and make key figures easier to monitor and understand.",
+    "owner": {
+      "_id": "u128",
+      "fullName": "Liam Anderson",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Top Rated",
+      "rate": 5.0
+    },
+    "description": "An easy-to-read Excel dashboard for tracking business information.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718888/ecf9779f456324076857682d26683eb1916242b7.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 50,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get excel dashboards, reports, and data visualization."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 100,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get excel dashboards, reports, and data visualization. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 200,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get excel dashboards, reports, and data visualization. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g129",
+    "title": "I will help set up and organize your business CRM",
+    "price": 65,
+    "about": "Keep customer information and follow-ups organized with a practical CRM setup. I will help structure contacts, sales stages, and workflows to make your customer management process clearer and easier to maintain.",
+    "owner": {
+      "_id": "u129",
+      "fullName": "Ava Robinson",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 1",
+      "rate": 4.7
+    },
+    "description": "A structured CRM setup to support customer and sales management.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797707398/rkze6pubyzgt01k19qwy.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 65,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get crm organization and workflow setup."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 130,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get crm organization and workflow setup. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 260,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get crm organization and workflow setup. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "_id": "g130",
+    "title": "I will develop a growth strategy for your small business",
+    "price": 58,
+    "about": "Build a focused plan for your next stage of growth. I will help clarify your business goals, identify potential growth channels, and outline practical actions for reaching customers and improving your results.",
+    "owner": {
+      "_id": "u130",
+      "fullName": "James Carter",
+      "imgUrl": "https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp",
+      "level": "Level 2",
+      "rate": 4.8
+    },
+    "description": "A practical growth strategy with clear priorities and actions.",
+    "imgUrls": [
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1797718953/aa61ef569a7a055971ce94bae96506623d2f4e32.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795244092/d387c66efa952c73c90213927c3383aeaf0f73a9.webp",
+      "https://res.cloudinary.com/z6rg2bwn/image/upload/v1795239833/Dashboard100.webp"
+    ],
+    "tags": [
+      "Business"
+    ],
+    "packages": [
+      {
+        "type": "basic",
+        "title": "Basic",
+        "price": 58,
+        "deliveryTime": 5,
+        "revisions": 1,
+        "description": "You will get small-business growth planning and strategy."
+      },
+      {
+        "type": "standard",
+        "title": "Standard",
+        "price": 116,
+        "deliveryTime": 7,
+        "revisions": 3,
+        "description": "You will get small-business growth planning and strategy. Includes additional details and more customization."
+      },
+      {
+        "type": "premium",
+        "title": "Premium",
+        "price": 232,
+        "deliveryTime": 9,
+        "revisions": 5,
+        "description": "You will get small-business growth planning and strategy. Includes a comprehensive solution and priority service."
+      }
+    ],
+    "status": "active"
+  }
+]
