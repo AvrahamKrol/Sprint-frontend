@@ -16,7 +16,7 @@
     gap: 0.5em;
     justify-items: center; */
 
-    color: #62646a;
+    color: #dadbdd;
 
     >button {
         position: relative;
@@ -66,7 +66,7 @@
 
 
 @media (width < 700px) {
-    .categories {
+    .categories-container {
         display: none;
     }
 }
