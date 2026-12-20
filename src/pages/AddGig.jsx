@@ -50,7 +50,7 @@ export function AddGig(){
     return <section className="add-gig-container full">
     
     <form className="add-gig-form" onSubmit={onAddGig}>
-        <h1>Create A New Gig</h1>
+        <h1>Create Gig</h1>
         <div className="add-gig-form-details">
 
         <div className="describe-title-description">

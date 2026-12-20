@@ -14,12 +14,12 @@ export function Orders() {
   useEffect(() => {
     loadOrders()
     getFilteredOrders()
-  }, [orderFilter])
+  }, [orderFilter,orders])
 
   function getFilteredOrders() {
-    var userOrders = orders.filter(
-      (order) => order.seller?.id === loggedInUser?._id,
-    )
+    var userOrders= orders.filter(
+      (order) => order.seller?.id === loggedInUser?._id,)
+
     if (orderFilter === 'active')
       userOrders = userOrders.filter(
         (order) => order.status === 'Pending' || order.status === 'Approved',
@@ -79,8 +79,8 @@ export function Orders() {
             DELIVERED
           </button>
           <button
-            className={orderFilter === 'completed' ? 'black-color' : ''}
-            onClick={() => setOrderFilter('completed')}
+            className={orderFilter === 'complated' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('complated')}
           >
             COMPLATED
           </button>
