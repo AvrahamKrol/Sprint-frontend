@@ -15,7 +15,7 @@ export function Categories({ filterBy }) {
   }
 
   return (
-    <section className="categories-container full">
+    <section className="categories-container">
       <div className="categories">
         {gigTags.map((tag) => (
           <button key={tag} onClick={() => handelTagFilter(tag)}>

@@ -16,8 +16,7 @@ export function SellerGigs() {
   //console.log('F_G',filteredGigs)
 
   useEffect(() => {
-    loadGigs()
-    getFilteredGigs()
+    loadGigs({ isOwner: true })
   }, [])
 
   useEffect(() => {
@@ -45,22 +44,22 @@ export function SellerGigs() {
     if (gig.status === 'paused') updateGig({ ...gig, status: 'active' })
   }
 
-  function toggleLastBtn(gigIdx){
-       setLastBtnIdx(gigIdx)
-       if(lastBtnIdx === gigIdx)setLastBtnOpen(!lastBtnOpen)
-       else setLastBtnOpen(true)
+  function toggleLastBtn(gigIdx) {
+    setLastBtnIdx(gigIdx)
+    if (lastBtnIdx === gigIdx) setLastBtnOpen(!lastBtnOpen)
+    else setLastBtnOpen(true)
 
     //  console.log('gigIdx',gigIdx)
   }
 
   async function onRemoveGig(gigId) {
-      try {
-        await removeGig(gigId)
-        showSuccessMsg('Gig removed')
-      } catch (err) {
-        showErrorMsg('Cannot remove gig')
-      }
+    try {
+      await removeGig(gigId)
+      showSuccessMsg('Gig removed')
+    } catch (err) {
+      showErrorMsg('Cannot remove gig')
     }
+  }
 
   if (!gigs || !filteredGigs) return
   return (
@@ -99,7 +98,7 @@ export function SellerGigs() {
           <p>ORDERS</p>
           <p>CANCELLATIONS</p>
         </li>
-        {filteredGigs.map((gig,gigIdx) => {
+        {filteredGigs.map((gig, gigIdx) => {
           return (
             <li key={gig._id} className="seller-li black-color">
               <div className="seller-div">
@@ -121,7 +120,11 @@ export function SellerGigs() {
                   </button>
 
                   <div
-                    style={!lastBtnOpen || lastBtnIdx !== gigIdx  ? { display: 'none' } : {}}
+                    style={
+                      !lastBtnOpen || lastBtnIdx !== gigIdx
+                        ? { display: 'none' }
+                        : {}
+                    }
                     className="seller-gig-option"
                   >
                     <a href={`http://localhost:5173/gig/${gig._id}`}>Preview</a>
@@ -130,7 +133,7 @@ export function SellerGigs() {
                       {gig.status === 'active' ? 'Pause' : 'Active'}
                     </button>
 
-                    <button onClick={()=>onRemoveGig(gig._id)}>Delete</button>
+                    <button onClick={() => onRemoveGig(gig._id)}>Delete</button>
                   </div>
                 </div>
               </div>

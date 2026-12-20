@@ -11,13 +11,14 @@ import { AppHeader } from './cmps/AppHeader'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { BuyerOrders } from './pages/BuyerOrders.jsx'
+import { ScrollToTop } from './cmps/ScrollToTop.jsx'
 
 export function RootCmp() {
   return (
     <div className="main-container">
+      <ScrollToTop />
       <AppHeader />
       <UserMsg />
-
       <main>
         <Routes>
           <Route path="" element={<HomePage />} />
