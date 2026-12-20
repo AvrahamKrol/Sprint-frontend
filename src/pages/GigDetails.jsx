@@ -31,7 +31,7 @@ export function GigDetails() {
     isAgency: true,
     employees: 13,
     memberSince: 'Jan 2022',
-    about: `As a Fiverr Top Rated and Vetted Pro software agency, ${gig?.owner?.fullName} builds custom web and mobile applications for startups and businesses worldwide. Our expertise includes SaaS platforms, MVPs, CRM and ERP systems, AI agents, automation, API integrations and Odoo solutions. Our in house developers, tech leads, project managers and QA specialists handle planning through launch, with free project scoping, weekly demos and ongoing support. Message us your requirements to discuss your project and get a clear, honest estimate.`,
+    about: `As a passionate piano composer and musician, Jane creates beautiful, emotional and captivating piano music for every occasion. Her expertise includes romantic piano melodies, cinematic soundtracks, emotional background music, relaxing compositions and original instrumental pieces. From delicate and intimate melodies to powerful, expressive arrangements, every composition is carefully crafted to capture the right atmosphere and bring your vision to life. Whether you need music for a wedding, film, video, special occasion or personal project, Jane will turn your ideas and emotions into a unique musical experience. Share your vision and let’s create something truly unforgettable.`,
     clients: [
       { name: 'GSK', field: 'Pharmaceutical', imgUrl: '/img/GSK.webp' },
       {
