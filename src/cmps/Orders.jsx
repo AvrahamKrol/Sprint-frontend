@@ -116,7 +116,6 @@ export function Orders() {
             const seller_url =
               order.seller?.imgUrl ||
               'https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp'
-            console.log(seller)
             return (
               <li key={order._id} className="order-li">
                 <div className="clint-name-div">
