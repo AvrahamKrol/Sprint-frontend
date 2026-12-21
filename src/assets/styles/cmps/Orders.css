@@ -1,0 +1,142 @@
+.orders {
+  width: 100%;
+  max-width: 1304px;
+  margin-inline: auto;
+  padding: 24px;
+  background-color: var(--clr-seller-background);
+
+  @media (max-width: 599px) {
+    padding: 16px 12px;
+  }
+}
+
+.order-buyer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  &>p {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.order-buyer-img {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr 1fr 2fr;
+  align-items: center;
+  gap: 16px;
+
+  min-height: 65px;
+  padding-inline: 10px;
+
+  color: var(--clr-black);
+  border-bottom: 1px solid var(--clr-seller-border);
+
+  &>* {
+    min-width: 0;
+    margin: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.order-price {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.order-currency-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.order-status {
+  display: flex;
+  justify-content: center;
+
+  width: 80px;
+  padding: 5px 10px;
+
+  color: var(--clr-black);
+  background-color: var(--clr-seller-border);
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+
+  &.completed {
+    color: #168a54;
+    background-color: #e8f7ef;
+  }
+}
+
+.order-actions {
+  display: flex;
+  justify-self: end;
+  gap: 2px;
+
+  button {
+    padding: 6px 12px;
+    margin: 0;
+
+    color: var(--clr-black);
+    background-color: var(--clr-white);
+    border: 2px solid var(--clr-seller-border);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: transparent;
+    }
+  }
+
+  .btn-primary:hover {
+    background-color: #1DBF73;
+  }
+
+  .btn-danger:hover {
+    color: white;
+    background-color: #d95757;
+  }
+}
+
+@media (max-width: 850px) {
+
+  .seller-gigs-container,
+  .orders {
+    zoom: 0.85;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .seller-gigs-container,
+  .orders {
+    zoom: 0.7;
+  }
+}
+
+@media (max-width: 599px) {
+
+  .seller-gigs-container,
+  .orders {
+    zoom: 0.5;
+  }
+}

@@ -25,6 +25,7 @@
 @import "cmps/HirePeople.css";
 @import "cmps/SellerAbout.css";
 @import "cmps/Breadcrumbs.css";
+@import "cmps/Orders.css";
 
 @import "cmps/gig/GigIndex";
 @import "cmps/gig/GigDetails";

@@ -29,9 +29,9 @@ export async function addOrder(order) {
 
 export async function updateOrder(order) {
   try {
-    const savedOrder = await orderService.update(order)
-    store.dispatch(getCmdUpdateOrder(savedOrder))
-    return savedOrder
+    const updatedOrder = await orderService.update(order)
+    store.dispatch(getCmdUpdateOrder(updatedOrder))
+    return updatedOrder
   } catch (err) {
     console.log('Cannot update order', err)
     throw err
