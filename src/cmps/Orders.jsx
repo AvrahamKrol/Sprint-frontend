@@ -30,8 +30,8 @@ export function Orders() {
       )
     if (orderFilter === 'delivered')
       userOrders = userOrders.filter((order) => order.status === 'Delivered')
-    if (orderFilter === 'complated')
-      userOrders = userOrders.filter((order) => order.status === 'Complated')
+    if (orderFilter === 'Completed')
+      userOrders = userOrders.filter((order) => order.status === 'Completed')
     if (orderFilter === 'deleted')
       userOrders = userOrders.filter((order) => order.status === 'Rejected')
     if (orderFilter === 'late')
@@ -83,10 +83,10 @@ export function Orders() {
             DELIVERED
           </button>
           <button
-            className={orderFilter === 'complated' ? 'black-color' : ''}
-            onClick={() => setOrderFilter('complated')}
+            className={orderFilter === 'Completed' ? 'black-color' : ''}
+            onClick={() => setOrderFilter('Completed')}
           >
-            COMPLATED
+            Completed
           </button>
           <button
             className={orderFilter === 'deleted' ? 'black-color' : ''}
@@ -114,11 +114,11 @@ export function Orders() {
           .filter((order) => order.seller?.id === loggedInUser?._id)
           .map((order) => {
             const seller_url =
-              order.seller?.imgUrl ||
+              order.buyer?.imgUrl ||
               'https://res.cloudinary.com/z6rg2bwn/image/upload/v1794993705/be04c8e5-2fee-4bfb-ad1a-8c2a969a1ffc.webp'
             return (
               <li key={order._id} className="order-li">
-                <div className="clint-name-div">
+                <div className="client-name-div">
                   <img className="order-user-img" src={seller_url} />
 
                   <p>{order.buyer?.fullName}</p>
@@ -140,7 +140,7 @@ export function Orders() {
 
                 <p
                   className={
-                    order?.status === 'Complated'
+                    order?.status === 'Completed'
                       ? 'order-status green-status'
                       : 'order-status'
                   }
@@ -181,9 +181,9 @@ export function Orders() {
                   <div className="order-list-btns-div">
                     <button
                       className="approve-btn"
-                      onClick={() => updateStatus(order, 'Complated')}
+                      onClick={() => updateStatus(order, 'Completed')}
                     >
-                      Complated
+                      Completed
                     </button>
                   </div>
                 )}
